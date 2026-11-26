@@ -111,6 +111,41 @@ window.BOOKS = [
       en: "/books/samples/lo-que-pasa-es-que-asegurar-kubernetes-en-sample.pdf"
     },
     labs: "https://github.com/lfarizav/lo-que-pasa-es-que-asegurar-kubernetes"
+  },
+  {
+    id: "ckne",
+    anchor: "redes",
+    step: 5,
+    /* state "nuevo": written and built, not yet on Amazon. The shelf, the list and the reader
+       show the chapter-1 sample, a "Nuevo" badge and "pronto en Amazon", and no buy links.
+       When the book goes on sale: delete state, fill amazon like the books above. */
+    state: "nuevo",
+    topic: { es: "Redes · CKNE", en: "Networking · CKNE" },
+    hue: "#2a7a78", hueLight: "#6cc0bc",
+    title: {
+      es: "Lo que pasa es que la red de Kubernetes",
+      en: "Here’s What’s Actually Going On with Kubernetes Networking"
+    },
+    short: { es: "La red de Kubernetes", en: "Kubernetes Networking" },
+    subtitle: {
+      es: "Guía completa de redes en Kubernetes en lenguaje sencillo",
+      en: "The complete Kubernetes networking guide in plain language"
+    },
+    cover: { es: "ckne-comico-es", en: "ckne-comico-en" },
+    amazon: null,
+    sample: {
+      es: "/books/samples/lo-que-pasa-es-que-redes-kubernetes-es-sample.pdf",
+      en: "/books/samples/lo-que-pasa-es-que-redes-kubernetes-en-sample.pdf"
+    },
+    labs: "https://github.com/lfarizav/lo-que-pasa-es-que-redes-kubernetes",
+    /* Kubestronaut fact for the reading order (CNCF, cncf.io/training/kubestronaut/, read 2026-11-26). */
+    cert: {
+      es: "CKNE es la 6.ª certificación del título Kubestronaut: obligatoria desde el 15 de febrero de 2027.",
+      en: "CKNE is the 6th certification of the Kubestronaut title: required from February 15, 2027.",
+      url: "https://www.cncf.io/training/kubestronaut/"
+    },
+    scene: false,  /* no living 3D chapter-1 scene yet: the reader hides "Ver en 3D" */
+    reviews: false /* reader reviews open when the book is on sale (worker BOOK_IDS) */
   }
 ];
 

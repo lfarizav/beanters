@@ -30,7 +30,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://beanters.com"
-CSS_V = {"site": "20261031a", "pages": "20261030a", "detail": "20261103b"}
+CSS_V = {"site": "20261031a", "pages": "20261030a", "detail": "20261126a"}
 JS_V = {"site": "20261101a", "counter": "20261031a"}
 BOOKS_V = {"data": "20261103a", "catalog": "20261103a"}
 
@@ -142,9 +142,9 @@ PROJECTS = [
 
 NAV = {
     "es": [("home", "/", "Inicio"), ("courses", "/courses/", "Cursos"), ("talks", "/presentations/", "Presentaciones"),
-           ("projects", "/projects/", "Proyectos"), ("books", "/books/", "Libros")],
+           ("projects", "/projects/", "Proyectos"), ("books", "/books/", "Libros"), ("news", "/news/", "Novedades")],
     "en": [("home", "/en/", "Home"), ("courses", "/en/courses/", "Courses"), ("talks", "/en/presentations/", "Presentations"),
-           ("projects", "/en/projects/", "Projects"), ("books", "/en/books/", "Books")],
+           ("projects", "/en/projects/", "Projects"), ("books", "/en/books/", "Books"), ("news", "/en/news/", "News")],
 }
 UI = {
     "es": dict(skip="Saltar al contenido", brand="Beanters, inicio", main="Principal", langgrp="Idioma de la página", theme="Cambiar a tema oscuro",
@@ -356,17 +356,17 @@ def add(es_url, en_url, es_html, en_html):
 # ---------------------------------------------------------------- books
 SERIES = {"es": "«Lo que pasa es que…»", "en": "“Here’s What’s Actually Going On…”"}
 L = {
-    "es": dict(books="LIBROS", step="PASO {n} DE 4", series="Serie", topic="Tema", author="Autor", editions="Ediciones", formats="Formatos",
+    "es": dict(books="LIBROS", step="PASO {n} DE {total}", series="Serie", topic="Tema", author="Autor", editions="Ediciones", formats="Formatos",
                eds_v="Español e inglés", fmt_v="Kindle, tapa blanda y tapa dura", about="De qué trata", buy="Dónde comprarlo",
                es_ed="Edición en español", en_ed="Edición en inglés", sample="Leer el capítulo 1 gratis (PDF)", labs="Laboratorios del libro",
                more="Los otros libros de la serie", all="Ver toda la colección", whois="Sobre el autor", whom="Más sobre Luis",
-               path="Es el paso {n} de 4 de un recorrido sugerido para convertirse en Kubestronaut, de los fundamentos a la seguridad.",
+               path="Es el paso {n} de {total} de un recorrido sugerido para convertirse en Kubestronaut, de los fundamentos a la seguridad y la red.",
                opens=" (abre Amazon)", auth_page="Página del autor en Amazon"),
-    "en": dict(books="BOOKS", step="STEP {n} OF 4", series="Series", topic="Topic", author="Author", editions="Editions", formats="Formats",
+    "en": dict(books="BOOKS", step="STEP {n} OF {total}", series="Series", topic="Topic", author="Author", editions="Editions", formats="Formats",
                eds_v="Spanish and English", fmt_v="Kindle, paperback and hardcover", about="What it covers", buy="Where to buy it",
                es_ed="Spanish edition", en_ed="English edition", sample="Read chapter 1 free (PDF)", labs="Book labs",
                more="The other books in the series", all="See the whole collection", whois="About the author", whom="More about Luis",
-               path="This is step {n} of 4 in a suggested path to become a Kubestronaut, from the basics to security.",
+               path="This is step {n} of {total} in a suggested path to become a Kubestronaut, from the basics to security and networking.",
                opens=" (opens Amazon)", auth_page="Author page on Amazon"),
 }
 
@@ -382,8 +382,20 @@ def cover_img(b, lang, cls="", w=600, h=960, alt=True, lazy=False):
             'width="%d" height="%d"%s decoding="async"></picture>') % (base, base, esc(a), w, h, ' loading="lazy"' if lazy else "")
 
 
+def on_sale(b):
+    """Books in state "nuevo" (written and built, not yet on Amazon) carry no Amazon links."""
+    return bool(b.get("amazon"))
+
+
+def soon_row(lang):
+    t = BT[lang]
+    return '<p class="dt-soon"><span class="pill pill--accent">%s</span> %s</p>' % (t["nuevoTag"], t["nuevoSoon"])
+
+
 def formats_row(b, ed, lang):
     t = BT[lang]
+    if not on_sale(b):
+        return soon_row(lang)
     a = b["amazon"][ed]
     out = ""
     for i, f in enumerate(("kindle", "paperback", "hardcover")):
@@ -395,7 +407,7 @@ def formats_row(b, ed, lang):
 def book_jsonld(b, lang, url):
     L_ = BT[lang]
     work = []
-    for ed in (lang, "en" if lang == "es" else "es"):
+    for ed in (lang, "en" if lang == "es" else "es") if on_sale(b) else ():
         for f, schema in (("kindle", "EBook"), ("paperback", "Paperback"), ("hardcover", "Hardcover")):
             work.append({"@type": "Book", "name": b["title"][ed], "inLanguage": ed, "bookFormat": "https://schema.org/" + schema, "url": b["amazon"][ed][f]})
     return {
@@ -404,7 +416,7 @@ def book_jsonld(b, lang, url):
         "image": SITE + "/books/assets/covers/%s.jpg" % b["cover"][lang],
         "author": {"@type": "Person", "name": "Luis Felipe Ariza Vesga", "url": SITE + path(lang, "/about/")},
         "isPartOf": {"@type": "BookSeries", "name": "Lo que pasa es que" if lang == "es" else "Here’s What’s Actually Going On", "url": SITE + path(lang, "/books/")},
-        "position": b["step"], "workExample": work,
+        "position": b["step"], **({"workExample": work} if work else {}),
     }
 
 
@@ -417,8 +429,9 @@ def build_book(b):
         other = "en" if lang == "es" else "es"
         series_lede = BT[lang]["heroLede"]
         method = BT[lang]["authorBio2"]
-        line = BOOK_LINES[lang][b["step"] - 1]
-        order = l["path"].format(n=b["step"])
+        order = l["path"].format(n=b["step"], total=len(BOOKS))
+        if b.get("cert"):
+            order += " " + b["cert"][lang]
         eds = ""
         for ed in (lang, other):
             eds += (f'<div class="panel dt-edition"><p class="kicker">{l["es_ed"] if ed == "es" else l["en_ed"]}</p>'
@@ -433,7 +446,7 @@ def build_book(b):
                 continue
             others += (f'<li class="dt-card"><a href="{book_url(o, lang)}">{cover_img(o, lang, w=600, h=960, alt=True, lazy=True)}'
                        f'<span class="dt-card__topic">{esc(o["topic"][lang])}</span><span class="dt-card__title">{esc(o["title"][lang])}</span></a></li>')
-        body = head_block(f'{l["books"]} · {l["step"].format(n=b["step"])}', esc(b["title"][lang]), esc(b["subtitle"][lang])) + f"""
+        body = head_block(f'{l["books"]} · {l["step"].format(n=b["step"], total=len(BOOKS))}', esc(b["title"][lang]), esc(b["subtitle"][lang])) + f"""
   <section class="wrap dt">
     <div class="dt-grid">
       <div>
@@ -442,20 +455,20 @@ def build_book(b):
           <dt>{l['topic']}</dt><dd>{esc(b['topic'][lang])}</dd>
           <dt>{l['author']}</dt><dd>Luis Felipe Ariza Vesga</dd>
           <dt>{l['editions']}</dt><dd>{l['eds_v']}</dd>
-          <dt>{l['formats']}</dt><dd>{l['fmt_v']}</dd>
+          <dt>{l['formats']}</dt><dd>{l['fmt_v'] if on_sale(b) else BT[lang]['nuevoSoon']}</dd>
         </dl>
         <div class="dt-sec">
           <h2>{l['about']}</h2>
           <p class="prose">{esc(series_lede)}</p>
           <p class="prose">{esc(method)}</p>
-          <p class="prose">{esc(order)}</p>
+          <p class="prose">{esc(order)}{(' <a href="%s" target="_blank" rel="noopener">%s</a>' % (b['cert']['url'], BT[lang]['certMore'])) if b.get('cert') else ''}</p>
         </div>
       </div>
       <div class="dt-cover">{cover_img(b, lang)}</div>
     </div>
 
     <div class="dt-sec">
-      <h2>{l['buy']}</h2>
+      <h2>{l['buy'] if on_sale(b) else l['editions']}</h2>
       <div class="dt-editions">{eds}</div>
       <div class="btn-row" style="margin-top:16px">{extras}</div>
       <p class="dt-note">{esc(BT[lang]['footNote'])}</p>
@@ -478,13 +491,15 @@ def build_book(b):
     </div>
   </section>"""
         if lang == "es":
-            desc = "%s. Libro %d de la serie «Lo que pasa es que…» de Luis Felipe Ariza Vesga, en español y en inglés, a la venta en Amazon." % (b["subtitle"]["es"], b["step"])
+            desc = "%s. Libro %d de la serie «Lo que pasa es que…» de Luis Felipe Ariza Vesga, en español y en inglés, %s." % (
+                b["subtitle"]["es"], b["step"], "a la venta en Amazon" if on_sale(b) else BT["es"]["nuevoSoon"].lower())
             title = {"kcna": "Libro: Kubernetes en lenguaje sencillo", "cka": "Libro: Administrar Kubernetes", "ckad": "Libro: Desarrollar en Kubernetes",
-                     "cks": "Libro: Asegurar Kubernetes"}[b["id"]] + " | Beanters"
+                     "cks": "Libro: Asegurar Kubernetes", "ckne": "Libro: La red de Kubernetes"}[b["id"]] + " | Beanters"
         else:
-            desc = "%s. Book %d of the “Here’s What’s Actually Going On…” series by Luis Felipe Ariza Vesga, in Spanish and English, sold on Amazon." % (b["subtitle"]["en"], b["step"])
+            desc = "%s. Book %d of the “Here’s What’s Actually Going On…” series by Luis Felipe Ariza Vesga, in Spanish and English, %s." % (
+                b["subtitle"]["en"], b["step"], "sold on Amazon" if on_sale(b) else BT["en"]["nuevoSoon"].lower())
             title = {"kcna": "Kubernetes in Plain Language: Book", "cka": "Kubernetes Administration Book", "ckad": "Kubernetes App Development Book",
-                     "cks": "Kubernetes Security Book"}[b["id"]] + " | Beanters"
+                     "cks": "Kubernetes Security Book", "ckne": "Kubernetes Networking Book"}[b["id"]] + " | Beanters"
         out[lang] = page(lang, es_url, en_url, title, desc, body, current="books",
                          og_image=SITE + "/books/assets/covers/%s.jpg" % b["cover"][lang], og_type="book", jsonld=[book_jsonld(b, lang, url)])
     add(es_url, en_url, out["es"], out["en"])
@@ -688,7 +703,7 @@ def build_faq():
         ]
         prog_li = "".join("<li>%s: $%s %s, %s</li>" % (n, a[1:], per, hrs) for n, a, per, hrs in progs)
         prog_li += "<li>%s: %s</li>" % (Hm("wsTitle"), (C("wk8").replace("USD · desde, por persona", "desde $199 USD por persona") if es else "from $199 USD per person") + ", " + C("wk9"))
-        books_li = "".join('<li><a href="%s">%s</a></li>' % (book_url(b, lang), esc(b["title"][lang])) for b in BOOKS)
+        books_li = "".join('<li><a href="%s">%s</a></li>' % (book_url(b, lang), esc(b["title"][lang])) for b in BOOKS if on_sale(b))
         courses_li = "".join("<li>%s</li>" % Hm(k) for k in ("c1Title", "c2Title", "c3Title", "c4Title", "c5Title"))
         if es:
             qa = [
@@ -793,7 +808,7 @@ def books_jsonld(lang):
     for b in BOOKS:
         other = "en" if lang == "es" else "es"
         work = []
-        for ed in ("es", "en"):
+        for ed in ("es", "en") if on_sale(b) else ():
             for f, schema in (("kindle", "EBook"), ("paperback", "Paperback"), ("hardcover", "Hardcover")):
                 w = {"@type": "Book", "inLanguage": ed, "bookFormat": "https://schema.org/" + schema, "url": b["amazon"][ed][f]}
                 if ed == "en":
@@ -801,7 +816,7 @@ def books_jsonld(lang):
                 work.append(w)
         graph.append({"@type": "Book", "@id": SITE + "/books/#" + b["id"], "name": b["title"][lang], "alternativeHeadline": b["subtitle"][lang],
                       "url": SITE + book_url(b, lang), "author": {"@id": SITE + "/books/#author"}, "isPartOf": {"@id": SITE + "/books/#series"},
-                      "position": b["step"], "image": SITE + "/books/assets/covers/%s.jpg" % b["cover"][lang], "workExample": work})
+                      "position": b["step"], "image": SITE + "/books/assets/covers/%s.jpg" % b["cover"][lang], **({"workExample": work} if work else {})})
     return '<script type="application/ld+json">\n%s\n</script>' % json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)
 
 
@@ -850,7 +865,7 @@ def build_books():
     en = en.replace('data-set-lang="es" aria-pressed="true"', 'data-set-lang="es" aria-pressed="false"').replace('data-set-lang="en" aria-pressed="false"', 'data-set-lang="en" aria-pressed="true"')
     # story steps in raw HTML
     steps = ""
-    for i, b in enumerate(BOOKS):
+    for i, b in enumerate(BOOKS[:len(BOOK_LINES["en"])]):  # the hero tells only the books it draws
         steps += (f'<li class="story-step" id="story-step-{i}" data-step="{i}" style="--hue:{b["hue"]};--hue-l:{b["hueLight"]}"><p class="story-step__topic"><i aria-hidden="true">{b["step"]}</i>{esc(b["topic"]["en"])}</p>'
                   f'<h2 class="story-step__title">{esc(b["title"]["en"])}</h2><p class="story-step__line">{esc(BOOK_LINES["en"][i])}</p>'
                   f'<a class="story-step__link" href="#{b["anchor"]}" data-goto="{b["anchor"]}">See the book</a></li>\n        ')
@@ -861,13 +876,13 @@ def build_books():
     # internal links stay in English
     en = rewrite_en_links(en)
     # noscript list: English edition links
-    ns = "".join('<li><a href="%s">%s (Kindle)</a></li>\n          ' % (b["amazon"]["en"]["kindle"], esc(b["title"]["en"])) for b in BOOKS)
+    ns = "".join('<li><a href="%s">%s (Kindle)</a></li>\n          ' % (b["amazon"]["en"]["kindle"], esc(b["title"]["en"])) for b in BOOKS if on_sale(b))
     en = re.sub(r'(<noscript>\s*<ul class="noscript-list">\s*).*?(\s*</ul>\s*</noscript>)', lambda m: m.group(1) + ns.rstrip() + m.group(2), en, count=1, flags=re.S)
     FILES[os.path.join(ROOT, "en/books/index.html")] = en
 
 
 EN_MAP = {"/": "/en/", "/courses/": "/en/courses/", "/presentations/": "/en/presentations/", "/projects/": "/en/projects/",
-          "/books/": "/en/books/", "/privacy.html": "/en/privacy.html", "/terms.html": "/en/terms.html", "/about/": "/en/about/", "/faq/": "/en/faq/"}
+          "/books/": "/en/books/", "/news/": "/en/news/", "/privacy.html": "/en/privacy.html", "/terms.html": "/en/terms.html", "/about/": "/en/about/", "/faq/": "/en/faq/"}
 
 
 def rewrite_en_links(s):

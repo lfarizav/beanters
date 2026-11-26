@@ -34,6 +34,7 @@ PAGES = {
     "courses/cellular-networks/index.html": ("/courses/cellular-networks/", "/en/courses/cellular-networks/"),
     "presentations/index.html": ("/presentations/", "/en/presentations/"),
     "projects/index.html": ("/projects/", "/en/projects/"),
+    "news/index.html": ("/news/", "/en/news/"),
     "privacy.html": ("/privacy.html", "/en/privacy.html"),
     "terms.html": ("/terms.html", "/en/terms.html"),
 }

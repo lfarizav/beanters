@@ -1,0 +1,253 @@
+# Novedades shown on /news/ and /en/news/, newest first (the build sorts by date).
+# After editing, run: python3 scripts/build-news.py
+# Fields: id, category, date (YYYY-MM-DD), title{es,en}, summary{es,en},
+#         source_url (https), source_name, verified_on (YYYY-MM-DD), label
+# Categories with a fixed label: kubernetes, certificaciones, proyectos-cncf, mis-proyectos.
+# Any other category value gets its own filter button with that text.
+- id: k8s-1-37-garhwal
+  category: kubernetes
+  date: '2026-08-26'
+  title:
+    es: Kubernetes v1.37 "Garhwal"
+    en: Kubernetes v1.37 "Garhwal"
+  summary:
+    es: 'La versión 1.37 trae 67 mejoras: escalar a cero con HPA (beta), políticas de admisión desde archivos en disco (beta), KYAML y la API metrics.k8s.io pasan a estable.'
+    en: 'Version 1.37 ships 67 enhancements: HPA scale to zero (beta), admission policies loaded from disk manifests (beta), and KYAML plus the metrics.k8s.io API reaching stable.'
+  source_url: https://kubernetes.io/blog/2026/08/26/kubernetes-v1-37-release/
+  source_name: Kubernetes Blog
+  verified_on: '2026-11-26'
+  label: VERIFIED
+  highlights:
+  - es: HorizontalPodAutoscaler puede escalar a cero Pods (beta, activo por defecto)
+    en: HorizontalPodAutoscaler scale to zero (beta, on by default)
+    url: https://kubernetes.io/blog/2026/08/26/kubernetes-v1-37-release/
+  - es: Configuración de admisión basada en manifiestos (beta)
+    en: Manifest-based admission control configuration (beta)
+    url: https://kubernetes.io/blog/2026/08/26/kubernetes-v1-37-release/
+  - es: KYAML pasa a estable
+    en: KYAML graduates to stable
+    url: https://kubernetes.io/blog/2026/08/26/kubernetes-v1-37-release/
+  - es: La API metrics.k8s.io pasa a estable tras casi nueve años en beta
+    en: metrics.k8s.io API graduates to stable after nearly nine years in beta
+    url: https://kubernetes.io/blog/2026/08/26/kubernetes-v1-37-release/
+- id: k8s-1-36-haru
+  category: kubernetes
+  date: '2026-04-22'
+  title:
+    es: Kubernetes v1.36 "Haru"
+    en: Kubernetes v1.36 "Haru"
+  summary:
+    es: 'La versión 1.36 incluye 70 mejoras: autorización fina de la API del kubelet (estable), snapshots de grupos de volúmenes (estable) y planificación por cargas de trabajo (alfa).'
+    en: 'Version 1.36 includes 70 enhancements: fine-grained kubelet API authorization (stable), volume group snapshots (stable) and workload-aware scheduling (alpha).'
+  source_url: https://kubernetes.io/blog/2026/04/22/kubernetes-v1-36-release/
+  source_name: Kubernetes Blog
+  verified_on: '2026-11-26'
+  label: VERIFIED
+  highlights:
+  - es: Autorización fina de la API del kubelet (estable)
+    en: Fine-grained kubelet API authorization (stable)
+    url: https://kubernetes.io/blog/2026/04/22/kubernetes-v1-36-release/
+  - es: Estado de salud de recursos asignados en Pods (beta)
+    en: Resource health status in Pod status (beta)
+    url: https://kubernetes.io/blog/2026/04/22/kubernetes-v1-36-release/
+  - es: Funciones de planificación por carga de trabajo (alfa)
+    en: Workload Aware Scheduling features (alpha)
+    url: https://kubernetes.io/blog/2026/04/22/kubernetes-v1-36-release/
+  - es: VolumeGroupSnapshot llega a estable
+    en: VolumeGroupSnapshot reaches GA
+    url: https://kubernetes.io/blog/2026/04/22/kubernetes-v1-36-release/
+- id: k8s-supported-releases
+  category: kubernetes
+  date: '2026-10-13'
+  title:
+    es: Versiones de Kubernetes con soporte
+    en: Supported Kubernetes releases
+  summary:
+    es: Hoy se mantienen 1.37 (parche 1.37.2, fin de vida 2027-10-28), 1.36 (1.36.6, 2027-06-28) y 1.35 (1.35.10, 2027-02-28). Los últimos parches salieron el 13 de octubre de 2026.
+    en: 'Three minors are supported: 1.37 (patch 1.37.2, end of life 2027-10-28), 1.36 (1.36.6, 2027-06-28) and 1.35 (1.35.10, 2027-02-28). Latest patches shipped on 2026-10-13.'
+  source_url: https://kubernetes.io/releases/
+  source_name: Kubernetes Releases
+  verified_on: '2026-11-26'
+  label: VERIFIED
+- id: k8s-externalips-deprecation
+  category: kubernetes
+  date: '2026-05-14'
+  title:
+    es: Se depreca Service externalIPs
+    en: Service externalIPs deprecated
+  summary:
+    es: El campo .spec.externalIPs de Service queda formalmente obsoleto en 1.36 por riesgos de seguridad (CVE-2020-8554). Una versión futura retirará su soporte en kube-proxy.
+    en: The Service .spec.externalIPs field is formally deprecated in 1.36 because of security risks (CVE-2020-8554). A future minor release is expected to drop its kube-proxy implementation.
+  source_url: https://kubernetes.io/blog/2026/05/14/kubernetes-v1-36-deprecation-and-removal-of-service-externalips/
+  source_name: Kubernetes Blog
+  verified_on: '2026-11-26'
+  label: VERIFIED
+- id: k8s-ipvs-removal
+  category: kubernetes
+  date: '2026-11-16'
+  title:
+    es: Se retirará el backend IPVS de kube-proxy
+    en: kube-proxy IPVS backend scheduled for removal
+  summary:
+    es: SIG Network planea eliminar el modo ipvs en Kubernetes 1.40; está obsoleto desde 1.35. Quien lo use debe migrar a nftables o iptables.
+    en: SIG Network plans to remove the ipvs backend in Kubernetes 1.40; it has been deprecated since 1.35. Users should migrate to nftables or iptables.
+  source_url: https://kubernetes.io/blog/2026/11/16/ipvs-removal/
+  source_name: Kubernetes Blog
+  verified_on: '2026-11-26'
+  label: VERIFIED
+- id: k8s-1-38-sneak-peek
+  category: kubernetes
+  date: '2026-11-23'
+  title:
+    es: Adelanto de Kubernetes v1.38
+    en: Kubernetes v1.38 sneak peek
+  summary:
+    es: 'El equipo adelanta cambios de v1.38: se eliminan variables de entorno de kubectl para WebSockets, los runtimes deben informar el cgroup driver y el soporte cgroup v1 sigue en retirada.'
+    en: 'The release team previews v1.38: kubectl WebSocket opt-out variables go away, container runtimes must report the cgroup driver, and cgroup v1 support keeps being phased out.'
+  source_url: https://kubernetes.io/blog/2026/11/23/kubernetes-v1-38-sneak-peek/
+  source_name: Kubernetes Blog
+  verified_on: '2026-11-26'
+  label: VERIFIED
+- id: cert-ckne-launch
+  category: certificaciones
+  date: '2026-11-10'
+  title:
+    es: Llega la certificación CKNE
+    en: CKNE certification launches
+  summary:
+    es: 'CNCF anunció la disponibilidad global de Certified Kubernetes Network Engineer: examen práctico de 120 minutos sobre redes en Kubernetes, con cinco dominios y una ruta de cinco módulos de formación.'
+    en: 'CNCF announced global availability of Certified Kubernetes Network Engineer: a 120-minute hands-on exam on Kubernetes networking, five domains, and a five-module training pathway.'
+  source_url: https://www.cncf.io/announcements/2026/11/10/cncf-launches-certified-kubernetes-network-engineer-certification-ckne-to-advance-production-ready-networking-skills-for-ai-era/
+  source_name: CNCF
+  verified_on: '2026-11-26'
+  label: VERIFIED
+- id: cert-ckne-exam
+  category: certificaciones
+  date: '2026-11-26'
+  title:
+    es: 'CKNE: dominios y precio del examen'
+    en: 'CKNE: domains and exam price'
+  summary:
+    es: La página de la Linux Foundation lista cinco dominios (15, 25, 20, 25 y 15 %), 2 horas, validez de 2 años y un precio de examen de 445 USD impreso en la página.
+    en: The Linux Foundation page lists five domains (15, 25, 20, 25, 15 percent), 2 hours, 2-year validity, and a printed exam price of 445 USD.
+  source_url: https://training.linuxfoundation.org/certification/certified-kubernetes-network-engineer-ckne/
+  source_name: Linux Foundation Training
+  verified_on: '2026-11-26'
+  label: VERIFIED
+- id: cert-cka-k8s-1-37
+  category: certificaciones
+  date: '2026-11-26'
+  title:
+    es: El examen CKA se basa en Kubernetes v1.37
+    en: The CKA exam is based on Kubernetes v1.37
+  summary:
+    es: La página oficial indica que el examen CKA usa Kubernetes v1.37, dura 2 horas y cuesta 445 USD solo el examen. El PDF de currículo enlazado se llama v1.35.
+    en: The official page says the CKA exam is based on Kubernetes v1.37, lasts 2 hours and costs 445 USD exam only. The linked curriculum PDF is named v1.35.
+  source_url: https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/
+  source_name: Linux Foundation Training
+  verified_on: '2026-11-26'
+  label: VERIFIED
+- id: cert-kaia-ckie-2027
+  category: certificaciones
+  date: '2026-11-10'
+  title:
+    es: CNCF planea KAIA y CKIE para 2027
+    en: CNCF plans KAIA and CKIE for 2027
+  summary:
+    es: 'CNCF indicó que prevé dos certificaciones adicionales en 2027: Kubernetes AI Associate (KAIA) y Certified Kubernetes Inference Engineer (CKIE). Aún no hay examen, currículo ni precio publicados.'
+    en: 'CNCF said it plans two more certifications in 2027: Kubernetes AI Associate (KAIA) and Certified Kubernetes Inference Engineer (CKIE). No exam, curriculum or price is published yet.'
+  source_url: https://www.cncf.io/announcements/2026/11/10/cncf-launches-certified-kubernetes-network-engineer-certification-ckne-to-advance-production-ready-networking-skills-for-ai-era/
+  source_name: CNCF
+  verified_on: '2026-11-26'
+  label: VERIFIED
+- id: cncf-nats-graduation
+  category: proyectos-cncf
+  date: '2026-11-10'
+  title:
+    es: NATS se gradúa en CNCF
+    en: NATS graduates in CNCF
+  summary:
+    es: 'CNCF anunció la graduación de NATS, sistema de mensajería para nube, local y borde. Tuvo auditoría de seguridad de Trail of Bits y cifras de adopción: más de 2.000 empresas y 6.377 contribuyentes.'
+    en: CNCF announced the graduation of NATS, a messaging system for cloud, on-prem and edge. It passed a Trail of Bits security audit and reports over 2,000 adopting companies and 6,377 contributors.
+  source_url: https://www.cncf.io/announcements/2026/11/10/cncf-announces-nats-graduation-solidifying-a-production-ready-foundation-for-messaging-across-cloud-and-edge/
+  source_name: CNCF
+  verified_on: '2026-11-26'
+  label: VERIFIED
+- id: cncf-milestones-2026
+  category: proyectos-cncf
+  date: '2026-11-10'
+  title:
+    es: 'CNCF: nuevos proyectos y subidas de nivel'
+    en: 'CNCF: new projects and maturity moves'
+  summary:
+    es: El balance de CNCF menciona HAMi, CloudNativePG, K8gb, Meshery y Open Cluster Management en incubación, y llm-d, OpenShell y Agent Substrate como nuevos proyectos Sandbox. El portafolio suma 231.
+    en: CNCF lists HAMi, CloudNativePG, K8gb, Meshery and Open Cluster Management at incubation, and llm-d, OpenShell and Agent Substrate as new Sandbox projects. The portfolio totals 231 projects.
+  source_url: https://www.cncf.io/announcements/2026/11/10/cncf-hits-major-milestones-with-global-community-growth-record-industry-investment-and-a-new-generation-of-projects-to-build-ai-systems-in-production/
+  source_name: CNCF
+  verified_on: '2026-11-26'
+  label: VERIFIED
+- id: lfn-stratoweave
+  category: proyectos-cncf
+  date: '2026-07-08'
+  title:
+    es: StratoWeave entra a LF Networking
+    en: StratoWeave joins LF Networking
+  summary:
+    es: Deutsche Telekom aportó StratoWeave, plataforma abierta para automatizar redes complejas multi-proveedor. Entró a LF Networking como proyecto candidato.
+    en: Deutsche Telekom contributed StratoWeave, an open platform for automating large multi-vendor networks. It joined LF Networking as a Candidate project.
+  source_url: https://lfnetworking.org/lf-networking-expands-portfolio-with-new-stratoweave-project-contributed-by-deutsche-telekom-to-advance-open-ai-native-transport-network-automation/
+  source_name: LF Networking
+  verified_on: '2026-11-26'
+  label: VERIFIED
+- id: book-ckne
+  category: mis-proyectos
+  date: '2026-11-24'
+  title:
+    es: 'Nuevo: laboratorios de Lo que pasa es que la red de Kubernetes (CKNE)'
+    en: 'New: labs for the Kubernetes networking book (CKNE)'
+  summary:
+    es: Repositorio público con los laboratorios del nuevo libro de redes en Kubernetes. El libro llegará pronto a Amazon.
+    en: Public repository with the labs of the new Kubernetes networking book. The book is coming to Amazon soon.
+  source_url: https://github.com/lfarizav/lo-que-pasa-es-que-redes-kubernetes
+  source_name: GitHub
+  verified_on: '2026-11-26'
+  label: VERIFIED
+- id: repo-gitops
+  category: mis-proyectos
+  date: '2026-10-29'
+  title:
+    es: 'Laboratorios: Lo que pasa es que GitOps'
+    en: 'Labs: Lo que pasa es que GitOps'
+  summary:
+    es: Repositorio público con los laboratorios del libro sobre GitOps.
+    en: Public repository with the labs of the GitOps book.
+  source_url: https://github.com/lfarizav/lo-que-pasa-es-que-gitops
+  source_name: GitHub
+  verified_on: '2026-11-26'
+  label: VERIFIED
+- id: repo-kyverno
+  category: mis-proyectos
+  date: '2026-10-28'
+  title:
+    es: 'Laboratorios: Lo que pasa es que Kyverno'
+    en: 'Labs: Lo que pasa es que Kyverno'
+  summary:
+    es: Repositorio público con los laboratorios del libro sobre Kyverno.
+    en: Public repository with the labs of the Kyverno book.
+  source_url: https://github.com/lfarizav/lo-que-pasa-es-que-kyverno
+  source_name: GitHub
+  verified_on: '2026-11-26'
+  label: VERIFIED
+- id: repo-topicos
+  category: mis-proyectos
+  date: '2026-11-10'
+  title:
+    es: 'Tópicos especiales: Kubernetes con IA'
+    en: 'Special topics: Kubernetes with AI'
+  summary:
+    es: 'Repositorio público del curso: Kubernetes no tiene que ser complicado si lo combinamos con la IA.'
+    en: 'Public course repository: Kubernetes does not have to be complicated when combined with AI.'
+  source_url: https://github.com/lfarizav/topicos-especiales
+  source_name: GitHub
+  verified_on: '2026-11-26'
+  label: VERIFIED

@@ -15,7 +15,8 @@
     kcna: { dir: "kubernetes", pages: 28 },
     cka: { dir: "administrar", pages: 37, w: 676, h: 1014 },
     ckad: { dir: "desarrollar", pages: 41 },
-    cks: { dir: "asegurar", pages: 35 }
+    cks: { dir: "asegurar", pages: 35 },
+    ckne: { dir: "redes", pages: 35 }
   };
   BOOKS.forEach(function (b) { if (!b.reader && READERS[b.id]) b.reader = READERS[b.id]; });
 
@@ -35,10 +36,10 @@
       heroLede: "Kubernetes explicado con analogías de la vida cotidiana. Cada concepto técnico se cuenta con una historia que cualquiera reconoce, y cada mecanismo se contrasta con la documentación oficial.",
       heroFacts: "Cuatro libros publicados, en español y en inglés: fundamentos, administración, desarrollo y seguridad.",
       ctaCollection: "Ver la colección", ctaSample: "Leer el capítulo 1 gratis (PDF)",
-      colTitle: "La colección", colSub: "Los libros en color ya están en Amazon, en español y en inglés. Los demás se publicarán más adelante.",
+      colTitle: "La colección", colSub: "Los libros en color ya están en Amazon, en español y en inglés, salvo los marcados «Nuevo», que llegan pronto. Los demás se publicarán más adelante.",
       viewGroup: "Vista de la colección", tabList: "Colección", tabShelf: "Estante",
-      shelfHint: "Los lomos de color ya están en Amazon; los pálidos se publicarán más adelante. Elija un lomo para ver su portada y su edición.",
-      orderTitle: "Orden de lectura", orderSub: "Un recorrido sugerido para convertirte en Kubestronaut, de los fundamentos a la seguridad.",
+      shelfHint: "Los lomos de color ya están en Amazon, salvo los marcados «Nuevo», que llegan pronto; los pálidos se publicarán más adelante. Elija un lomo para ver su portada y su edición.",
+      orderTitle: "Orden de lectura", orderSub: "Un recorrido sugerido para convertirte en Kubestronaut, de los fundamentos a la seguridad y la red.",
       authorTitle: "Sobre el autor",
       authorBio1: "Ingeniero de telecomunicaciones con doctorado y autor de libros técnicos sobre Kubernetes, GitOps, seguridad, redes 5G privadas y Linux.",
       authorBio2: "Su método es el mismo en toda la serie: contar cada concepto con una historia cotidiana, publicarlo a la vez en español y en inglés, y contrastar cada comportamiento con la documentación oficial. La analogía nunca reemplaza el rigor.",
@@ -54,6 +55,7 @@
       sample: "Leer el capítulo 1 gratis (PDF)", labs: "Laboratorios del libro",
       coverAlt: "Portada de ", step: "Paso ", amazonOpens: " (abre Amazon)", openBook: "Abrir el libro",
       statePublished: "publicado en Amazon", stateGhost: "aún no publicado", langRowes: "Edición en español", langRowen: "Edición en inglés", ghostTag: "Próximamente", ghostState: "Aún no publicado",
+      nuevoTag: "Nuevo", nuevoSoon: "Pronto en Amazon", stateNuevo: "nuevo, pronto en Amazon", certMore: "Requisitos en la CNCF",
       ghostMsg: "Este libro se publicará más adelante. Vote por el que quiere ver pronto en Amazon.",
       noSample: "Sin muestra disponible por ahora",
       vote: "Votar", voted: "Voto registrado", voteBusy: "Enviando…",
@@ -77,10 +79,10 @@
       heroLede: "Kubernetes explained through everyday analogies. Every technical concept is told as a story anyone recognizes, and every mechanism is checked against the official documentation.",
       heroFacts: "Four published books, in Spanish and English: basics, administration, development and security.",
       ctaCollection: "See the collection", ctaSample: "Read chapter 1 free (PDF)",
-      colTitle: "The collection", colSub: "The books in color are on Amazon, in Spanish and English. The others will be published later.",
+      colTitle: "The collection", colSub: "The books in color are on Amazon, in Spanish and English, except those marked “New”, which are coming soon. The others will be published later.",
       viewGroup: "Collection view", tabList: "Collection", tabShelf: "Shelf",
-      shelfHint: "The colored spines are on Amazon; the pale ones will be published later. Pick a spine to see its cover and edition.",
-      orderTitle: "Reading order", orderSub: "A suggested path to become a Kubestronaut, from the basics to security.",
+      shelfHint: "The colored spines are on Amazon, except those marked “New”, which are coming soon; the pale ones will be published later. Pick a spine to see its cover and edition.",
+      orderTitle: "Reading order", orderSub: "A suggested path to become a Kubestronaut, from the basics to security and networking.",
       authorTitle: "About the author",
       authorBio1: "Telecommunications engineer with a doctorate and author of technical books on Kubernetes, GitOps, security, private 5G networks and Linux.",
       authorBio2: "His method is the same across the series: tell every concept through an everyday story, publish it in Spanish and English at the same time, and check every behavior against the official documentation. The analogy never replaces rigor.",
@@ -96,6 +98,7 @@
       sample: "Read chapter 1 free (PDF)", labs: "Book labs",
       coverAlt: "Cover of ", step: "Step ", amazonOpens: " (opens Amazon)", openBook: "Open the book",
       statePublished: "published on Amazon", stateGhost: "not yet published", langRowes: "Spanish edition", langRowen: "English edition", ghostTag: "Coming soon", ghostState: "Not yet published",
+      nuevoTag: "New", nuevoSoon: "Coming soon to Amazon", stateNuevo: "new, coming soon to Amazon", certMore: "Requirements at the CNCF",
       ghostMsg: "This book will be published later. Vote for the one you want to see soon on Amazon.",
       noSample: "No sample available yet",
       vote: "Vote", voted: "Vote recorded", voteBusy: "Sending…",
@@ -135,12 +138,18 @@
       '</div><div class="book__shadow"></div></div>';
   }
 
+  /* A book in state "nuevo" (written and built, not yet on Amazon) has no buy links:
+     it shows a "Nuevo" badge and "pronto en Amazon" instead. */
+  function soonHTML() {
+    return '<p class="item__soon"><span class="item__new">' + t("nuevoTag") + "</span>" + t("nuevoSoon") + "</p>";
+  }
+
   function itemHTML(b, lang, idPrefix) {
-    var a = b.amazon[lang], L = state.lang;
-    var formats = [["kindle", "buy buy--main"], ["paperback", "buy"], ["hardcover", "buy"]].map(function (f) {
+    var a = b.amazon && b.amazon[lang], L = state.lang;
+    var formats = a ? [["kindle", "buy buy--main"], ["paperback", "buy"], ["hardcover", "buy"]].map(function (f) {
       return '<a class="' + f[1] + '" href="' + a[f[0]] + '" target="_blank" rel="noopener" aria-label="' +
         esc(t(f[0]) + ", " + b.title[lang] + t("amazonOpens")) + '">' + t(f[0]) + "</a>";
-    }).join("");
+    }).join("") : "";
     var extra = "";
     if (b.sample && b.sample[lang]) {
       extra += '<a class="extra-link" href="' + b.sample[lang] + '" type="application/pdf"><span class="dot" aria-hidden="true"></span>' + t("sample") + "</a>";
@@ -160,7 +169,7 @@
             '<button type="button" data-edition="es" aria-pressed="' + (lang === "es") + '">ES</button>' +
             '<button type="button" data-edition="en" aria-pressed="' + (lang === "en") + '">EN</button>' +
           '</div></div>' +
-        '<div class="item__buy">' + formats + '</div>' +
+        (formats ? '<div class="item__buy">' + formats + '</div>' : soonHTML()) +
         (extra ? '<div class="item__extra">' + extra + '</div>' : "") +
       '</div>';
   }
@@ -173,7 +182,7 @@
     snapDrafts();
     host.innerHTML = BOOKS.map(function (b) {
       return '<article class="item" id="' + b.anchor + '" style="' + hueVars(b) + '" aria-labelledby="c-' + b.id + '-title">' +
-        itemHTML(b, state.edition[b.id], "c-") + reviewsHTML(b) + "</article>";
+        itemHTML(b, state.edition[b.id], "c-") + (b.reviews === false ? "" : reviewsHTML(b)) + "</article>";
     }).join("") + GHOSTS.map(function (g) {
       return '<article class="item item--ghost" aria-labelledby="c-' + g.id + '-title">' + ghostHTML(g, state.lang, "c-") + "</article>";
     }).join("");
@@ -187,7 +196,7 @@
     var el = document.getElementById(b.anchor);
     if (!el) return;
     snapDrafts();
-    el.innerHTML = itemHTML(b, state.edition[id], "c-") + reviewsHTML(b);
+    el.innerHTML = itemHTML(b, state.edition[id], "c-") + (b.reviews === false ? "" : reviewsHTML(b));
     syncReviews(id);
     bindTilt(el);
   }
@@ -196,13 +205,16 @@
     var host = document.getElementById("steps");
     if (!host) return;
     var L = state.lang;
-    host.style.cssText = BOOKS.map(function (b, i) { return "--s" + (i + 1) + ":" + b.hue; }).join(";");
+    host.style.cssText = "--n:" + BOOKS.length + ";" + BOOKS.map(function (b, i) { return "--s" + (i + 1) + ":" + b.hue; }).join(";");
     host.innerHTML = BOOKS.map(function (b) {
+      /* b.cert: a certification fact for this step (text plus its official source), shown under the link. */
+      var cert = b.cert ? '<p class="step__cert">' + esc(b.cert[L]) + ' <a href="' + esc(b.cert.url) + '" target="_blank" rel="noopener">' + t("certMore") + "</a></p>" : "";
       return '<li class="step" style="' + hueVars(b) + '"><a href="#' + b.anchor + '">' +
         '<span class="step__n" aria-hidden="true">' + b.step + '</span>' +
         picture(b.cover[L], "", "step__cover") +
         '<span class="step__topic"><span class="sr-only">' + t("step") + b.step + ": </span>" + b.topic[L] + "</span>" +
-        '<span class="step__title">' + esc(b.title[L]) + "</span></a></li>";
+        '<span class="step__title">' + esc(b.title[L]) + "</span>" +
+        (b.state === "nuevo" ? '<span class="item__new">' + t("nuevoTag") + "</span>" : "") + "</a>" + cert + "</li>";
     }).join("");
   }
 
@@ -221,7 +233,8 @@
         BOOKS.concat(GHOSTS).map(function (b, i) {
           var key = b.id + ":" + lang, ghost = i >= BOOKS.length;
           return '<button type="button" class="spine' + (ghost ? " spine--ghost" : "") + '" style="' + (ghost ? "" : hueVars(b) + ";") + "--sh:" + (238 + (i % 4) * 12) + "px;--sw:" + (44 + (i % 2) * 6) + 'px" data-pick="' + key + '" aria-pressed="' + (shelfPick === key) + '" aria-controls="shelf-detail" lang="' + lang + '"' +
-            ' title="' + esc(b.title[lang]) + '" aria-label="' + esc(b.title[lang] + ", " + t(ghost ? "stateGhost" : "statePublished") + ", " + t("langRow" + lang)) + '">' +
+            ' title="' + esc(b.title[lang]) + '" aria-label="' + esc(b.title[lang] + ", " + t(ghost ? "stateGhost" : b.state === "nuevo" ? "stateNuevo" : "statePublished") + ", " + t("langRow" + lang)) + '">' +
+            (b.state === "nuevo" ? '<span class="spine__new" aria-hidden="true">' + t("nuevoTag") + "</span>" : "") +
             '<span class="spine__t">' + esc(b.short[lang]) + '</span><span class="spine__l">' + lang.toUpperCase() + "</span></button>";
         }).join("") + "</div>";
     }).join("");
@@ -564,14 +577,14 @@
     var css = document.getElementById("rd-css");
     if (!css) {
       css = document.createElement("link");
-      css.id = "rd-css"; css.rel = "stylesheet"; css.href = READER_BASE + "reader.css?v=20261030d";
+      css.id = "rd-css"; css.rel = "stylesheet"; css.href = READER_BASE + "reader.css?v=20261126a";
       css._ready = new Promise(function (ok) { css.onload = css.onerror = ok; });
       document.head.appendChild(css);
     }
-    Promise.all([import(READER_BASE + "reader.js?v=20261030d"), css._ready]).then(function (r) {
+    Promise.all([import(READER_BASE + "reader.js?v=20261126a"), css._ready]).then(function (r) {
       r[0].open({ book: b, edition: p[1], uiLang: state.lang, origin: el, kind: kind || "cover", coverSrc: COVERS + b.cover[p[1]] + ".webp",
         labels: { kindle: t("kindle"), paperback: t("paperback"), hardcover: t("hardcover"), amazonOpens: t("amazonOpens"),
-          sample: t("sample"), labs: t("labs"), series: t("heroTitle"), by: t("heroBy") } });
+          sample: t("sample"), labs: t("labs"), series: t("heroTitle"), by: t("heroBy"), nuevoTag: t("nuevoTag"), nuevoSoon: t("nuevoSoon") } });
     });
   }
   document.addEventListener("keydown", function (e) {

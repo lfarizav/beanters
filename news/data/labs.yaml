@@ -1,0 +1,97 @@
+# One card per book with a public labs repository (section "Laboratorios" on /news/).
+# After editing, run: python3 scripts/build-news.py
+# Fields: book_id, title{es,en}, series, published_on_amazon (true/false),
+#         labs_repo (https), repo_updated_at (YYYY-MM-DD), lab_count, is_new (true/false)
+# Optional: amazon_url (https; one link, or one per language such as {en: ...}; the Amazon
+#           button appears only where it is set; set it only for a live edition),
+#           explorer_url (https; shows the "Explorador interactivo" link on that card).
+# evidence: who confirmed the Amazon state and when (kept here, never sent to the page).
+- book_id: kcna-kcsa-cloud-native-and-security-associate
+  title:
+    es: Lo que pasa es que Kubernetes
+    en: Here's What's Actually Going On with Kubernetes
+  series: lo-que-pasa-es-que
+  published_on_amazon: true
+  labs_repo: https://github.com/lfarizav/lo-que-pasa-es-que-kubernetes
+  repo_updated_at: '2026-09-11T03:26:04Z'
+  lab_count: 4
+  is_new: false
+  evidence: 'On Amazon: Luis confirmed 2026-11-26. Links: the Kindle URLs already public in books/assets/js/books-data.js (coordinator, 2026-11-26)'
+  amazon_url:
+    es: https://www.amazon.com/dp/B0HJKPLLMN
+    en: https://www.amazon.com/dp/B0HJFKYX8Z
+- book_id: cka-comico
+  title:
+    es: Lo que pasa es que administrar Kubernetes
+    en: Here's What's Actually Going On with Kubernetes Administration
+  series: lo-que-pasa-es-que
+  published_on_amazon: true
+  labs_repo: https://github.com/lfarizav/lo-que-pasa-es-que-administrar-kubernetes
+  repo_updated_at: '2026-10-03T02:37:57Z'
+  lab_count: 5
+  is_new: false
+  evidence: 'On Amazon: Luis confirmed 2026-11-26. Links: the Kindle URLs already public in books/assets/js/books-data.js (coordinator, 2026-11-26)'
+  amazon_url:
+    es: https://www.amazon.com/dp/B0HLXX1RQJ
+    en: https://www.amazon.com/dp/B0HLXXJBKW
+- book_id: ckad-comico
+  title:
+    es: Lo que pasa es que desarrollar en Kubernetes
+    en: Here's What's Actually Going On with Kubernetes Application Development
+  series: lo-que-pasa-es-que
+  published_on_amazon: true
+  labs_repo: https://github.com/lfarizav/lo-que-pasa-es-que-desarrollar-en-kubernetes
+  repo_updated_at: '2026-10-10T02:03:38Z'
+  lab_count: 5
+  is_new: false
+  evidence: 'On Amazon: Luis confirmed 2026-11-26 (corrects his earlier answer). Links: the Kindle URLs already public in books/assets/js/books-data.js'
+  amazon_url:
+    es: https://www.amazon.com/dp/B0HMS8J1X2
+    en: https://www.amazon.com/dp/B0GX2X91VP
+- book_id: cks-comico
+  title:
+    es: Lo que pasa es que asegurar Kubernetes
+    en: Here's What's Actually Going On with Kubernetes Security
+  series: lo-que-pasa-es-que
+  published_on_amazon: true
+  labs_repo: https://github.com/lfarizav/lo-que-pasa-es-que-asegurar-kubernetes
+  repo_updated_at: '2026-10-12T00:44:10Z'
+  lab_count: 6
+  is_new: false
+  evidence: 'On Amazon: Luis confirmed 2026-11-26. Links: the Kindle URLs already public in books/assets/js/books-data.js (coordinator, 2026-11-26)'
+  amazon_url:
+    es: https://www.amazon.com/dp/B0HNR8PQ1L
+    en: https://www.amazon.com/dp/B0HNR47KKX
+- book_id: ckne-comico
+  title:
+    es: Lo que pasa es que la red de Kubernetes
+    en: Here's What's Actually Going On with Kubernetes Networking
+  series: lo-que-pasa-es-que
+  published_on_amazon: false
+  labs_repo: https://github.com/lfarizav/lo-que-pasa-es-que-redes-kubernetes
+  repo_updated_at: '2026-11-24T13:27:08Z'
+  lab_count: 6
+  is_new: true
+  evidence: Not on Amazon (no ISBN), Luis 2026-11-26
+- book_id: kca-comico
+  title:
+    es: Lo que pasa es que Kyverno
+    en: Here's What's Actually Going On with Kyverno
+  series: lo-que-pasa-es-que
+  published_on_amazon: false
+  labs_repo: https://github.com/lfarizav/lo-que-pasa-es-que-kyverno
+  repo_updated_at: '2026-10-28T14:07:52Z'
+  lab_count: 5
+  is_new: true
+  evidence: Title from books/kca-comico/book.yaml, 5 lab-part files in books/kca-comico/labs/, repo public and pushedAt from gh repo view 2026-11-26; not on Amazon
+- book_id: cgoa-comico
+  title:
+    es: Lo que pasa es que GitOps
+    en: Here's What's Actually Going On with GitOps
+  series: lo-que-pasa-es-que
+  published_on_amazon: false
+  labs_repo: https://github.com/lfarizav/lo-que-pasa-es-que-gitops
+  repo_updated_at: '2026-10-29T03:46:36Z'
+  lab_count: 5
+  is_new: true
+  evidence: Title from books/cgoa-comico/book.yaml, 5 lab-part files in books/cgoa-comico/labs/, repo public and pushedAt from gh repo view 2026-11-26; not on Amazon

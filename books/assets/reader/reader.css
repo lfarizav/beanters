@@ -273,3 +273,7 @@
   .rd[data-phase="leaving"] .rd__stage { transform: none; transition-duration: .2s; }
   .rd__hand { display: none; }
 }
+
+/* Book not on Amazon yet (state "nuevo"): badge and "pronto en Amazon" instead of buy links. */
+.rd__buy-soon { margin: 0; font: 600 14px/1.4 var(--sans, system-ui, sans-serif); color: var(--rd-ink); text-align: center; }
+.rd__buy-new { display: inline-block; margin-right: 6px; padding: 3px 10px; border-radius: 999px; background: var(--rd-ink, #0d1b2a); color: #fff; font-size: 12px; letter-spacing: .02em; }

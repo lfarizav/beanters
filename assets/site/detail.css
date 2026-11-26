@@ -79,3 +79,6 @@
   .dt-facts { grid-template-columns: 1fr; gap: 2px; }
   .dt-facts dd { margin-bottom: 10px; }
 }
+
+/* Book not on Amazon yet (state "nuevo" in books-data.js): badge and "pronto en Amazon". */
+.dt-soon { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-weight: 600; color: var(--ink); }

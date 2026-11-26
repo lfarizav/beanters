@@ -1,0 +1,38 @@
+# Books being written for certifications that do not exist yet (section "Próximamente").
+# After editing, run: python3 scripts/build-news.py
+# Fields: id, certification{name,acronym}, title{es,en}, status{es,en}, release_note{es,en},
+#         source_url (https), verified_on (YYYY-MM-DD)
+# When the book is published, add amazon_url (https): the card then shows the title and the
+# Amazon button instead of the "in progress" note. No HTML change is needed.
+- id: kaia-book
+  certification:
+    name: Kubernetes AI Associate
+    acronym: KAIA
+  status:
+    es: En elaboración
+    en: In progress
+  release_note:
+    es: Se publicará en Amazon cuando CNCF lance la certificación (CNCF la planea para 2027).
+    en: It will be published on Amazon once CNCF releases the certification (CNCF plans it for 2027).
+  source_url: https://www.cncf.io/announcements/2026/11/10/cncf-launches-certified-kubernetes-network-engineer-certification-ckne-to-advance-production-ready-networking-skills-for-ai-era/
+  verified_on: '2026-11-26'
+  title:
+    es: Libro para la certificación KAIA (Kubernetes AI Associate)
+    en: Book for the KAIA certification (Kubernetes AI Associate)
+  source_name: CNCF
+- id: ckie-book
+  certification:
+    name: Certified Kubernetes Inference Engineer
+    acronym: CKIE
+  status:
+    es: En elaboración
+    en: In progress
+  release_note:
+    es: Se publicará en Amazon cuando CNCF lance la certificación (CNCF la planea para 2027).
+    en: It will be published on Amazon once CNCF releases the certification (CNCF plans it for 2027).
+  source_url: https://www.cncf.io/announcements/2026/11/10/cncf-launches-certified-kubernetes-network-engineer-certification-ckne-to-advance-production-ready-networking-skills-for-ai-era/
+  verified_on: '2026-11-26'
+  title:
+    es: Libro para la certificación CKIE (Certified Kubernetes Inference Engineer)
+    en: Book for the CKIE certification (Certified Kubernetes Inference Engineer)
+  source_name: CNCF

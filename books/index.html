@@ -29,9 +29,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400&display=swap">
 <link rel="stylesheet" href="/assets/site/site.css?v=20261031a">
-<link rel="stylesheet" href="/books/assets/css/books.css?v=20261101e">
+<link rel="stylesheet" href="/books/assets/css/books.css?v=20261126a">
 <link rel="stylesheet" href="/books/assets/hero/story.css?v=20261030d">
-<link rel="stylesheet" href="/assets/site/detail.css?v=20261103b">
+<link rel="stylesheet" href="/assets/site/detail.css?v=20261126a">
 
 <script>
   /* Theme before first paint. The language is fixed by the URL: this page is Spanish whatever is stored. */
@@ -93,6 +93,9 @@
         },
         {
           "@id": "https://beanters.com/books/#cks"
+        },
+        {
+          "@id": "https://beanters.com/books/#ckne"
         }
       ]
     },
@@ -319,6 +322,21 @@
           "name": "Here's What's Actually Going On with Kubernetes Security"
         }
       ]
+    },
+    {
+      "@type": "Book",
+      "@id": "https://beanters.com/books/#ckne",
+      "name": "Lo que pasa es que la red de Kubernetes",
+      "alternativeHeadline": "Guía completa de redes en Kubernetes en lenguaje sencillo",
+      "url": "https://beanters.com/books/redes/",
+      "author": {
+        "@id": "https://beanters.com/books/#author"
+      },
+      "isPartOf": {
+        "@id": "https://beanters.com/books/#series"
+      },
+      "position": 5,
+      "image": "https://beanters.com/books/assets/covers/ckne-comico-es.jpg"
     }
   ]
 }
@@ -339,6 +357,7 @@
       <a href="/presentations/"><span data-only="es">Presentaciones</span><span data-only="en">Presentations</span></a>
       <a href="/projects/"><span data-only="es">Proyectos</span><span data-only="en">Projects</span></a>
       <a href="/books/" aria-current="page" data-i18n="navBooks">Libros</a>
+      <a href="/news/"><span data-only="es">Novedades</span><span data-only="en">News</span></a>
     </nav>
     <div class="nav__tools">
       <div class="seg seg--sm" role="group" aria-label="Idioma de la página" data-i18n-attr="aria-label:langGroup">
@@ -422,7 +441,7 @@
       <div class="section__head">
         <div>
           <h2 id="col-title" data-i18n="colTitle">La colección</h2>
-          <p class="section__sub" data-i18n="colSub">Los libros en color ya están en Amazon, en español y en inglés. Los demás se publicarán más adelante.</p>
+          <p class="section__sub" data-i18n="colSub">Los libros en color ya están en Amazon, en español y en inglés, salvo los marcados «Nuevo», que llegan pronto. Los demás se publicarán más adelante.</p>
         </div>
         <div class="seg" role="tablist" aria-label="Vista de la colección" data-i18n-attr="aria-label:viewGroup">
           <button type="button" role="tab" id="tab-shelf" aria-controls="panel-shelf" aria-selected="true" data-i18n="tabShelf">Estante</button>
@@ -433,7 +452,7 @@
       <div id="panel-shelf" role="tabpanel" aria-labelledby="tab-shelf" tabindex="0">
         <div class="shelf-panel">
           <div class="shelf" id="shelf"></div>
-          <p class="shelf__hint" data-i18n="shelfHint">Los lomos de color ya están en Amazon; los pálidos se publicarán más adelante. Elija un lomo para ver su portada y su edición.</p>
+          <p class="shelf__hint" data-i18n="shelfHint">Los lomos de color ya están en Amazon, salvo los marcados «Nuevo», que llegan pronto; los pálidos se publicarán más adelante. Elija un lomo para ver su portada y su edición.</p>
           <div class="shelf__detail" id="shelf-detail"></div>
         </div>
       </div>
@@ -461,7 +480,7 @@
           <p class="section__sub" data-i18n="pagesSub">Cada libro tiene su propia página, con el tema, las ediciones y los enlaces de compra.</p>
         </div>
       </div>
-      <ul class="dt-cards"><li class="dt-card"><a href="/books/kubernetes/"><picture><source type="image/webp" srcset="/books/assets/covers/kcna-kcsa-cloud-native-and-security-associate-es.webp"><img src="/books/assets/covers/kcna-kcsa-cloud-native-and-security-associate-es.jpg" alt="Portada de Lo que pasa es que Kubernetes" width="600" height="960" loading="lazy" decoding="async"></picture><span class="dt-card__topic">Fundamentos · KCNA y KCSA</span><span class="dt-card__title">Lo que pasa es que Kubernetes</span><span class="dt-card__sub">Guía completa de Kubernetes en lenguaje sencillo</span></a></li><li class="dt-card"><a href="/books/administrar/"><picture><source type="image/webp" srcset="/books/assets/covers/cka-comico-es.webp"><img src="/books/assets/covers/cka-comico-es.jpg" alt="Portada de Lo que pasa es que administrar Kubernetes" width="600" height="960" loading="lazy" decoding="async"></picture><span class="dt-card__topic">Administrar · CKA</span><span class="dt-card__title">Lo que pasa es que administrar Kubernetes</span><span class="dt-card__sub">Guía completa de administración de Kubernetes en lenguaje sencillo</span></a></li><li class="dt-card"><a href="/books/desarrollar/"><picture><source type="image/webp" srcset="/books/assets/covers/ckad-comico-es.webp"><img src="/books/assets/covers/ckad-comico-es.jpg" alt="Portada de Lo que pasa es que desarrollar en Kubernetes" width="600" height="960" loading="lazy" decoding="async"></picture><span class="dt-card__topic">Desarrollar · CKAD</span><span class="dt-card__title">Lo que pasa es que desarrollar en Kubernetes</span><span class="dt-card__sub">Guía completa de desarrollo de aplicaciones en Kubernetes en lenguaje sencillo</span></a></li><li class="dt-card"><a href="/books/asegurar/"><picture><source type="image/webp" srcset="/books/assets/covers/cks-comico-es.webp"><img src="/books/assets/covers/cks-comico-es.jpg" alt="Portada de Lo que pasa es que asegurar Kubernetes" width="600" height="960" loading="lazy" decoding="async"></picture><span class="dt-card__topic">Asegurar · CKS</span><span class="dt-card__title">Lo que pasa es que asegurar Kubernetes</span><span class="dt-card__sub">Guía completa de seguridad en Kubernetes en lenguaje sencillo</span></a></li></ul>
+      <ul class="dt-cards"><li class="dt-card"><a href="/books/kubernetes/"><picture><source type="image/webp" srcset="/books/assets/covers/kcna-kcsa-cloud-native-and-security-associate-es.webp"><img src="/books/assets/covers/kcna-kcsa-cloud-native-and-security-associate-es.jpg" alt="Portada de Lo que pasa es que Kubernetes" width="600" height="960" loading="lazy" decoding="async"></picture><span class="dt-card__topic">Fundamentos · KCNA y KCSA</span><span class="dt-card__title">Lo que pasa es que Kubernetes</span><span class="dt-card__sub">Guía completa de Kubernetes en lenguaje sencillo</span></a></li><li class="dt-card"><a href="/books/administrar/"><picture><source type="image/webp" srcset="/books/assets/covers/cka-comico-es.webp"><img src="/books/assets/covers/cka-comico-es.jpg" alt="Portada de Lo que pasa es que administrar Kubernetes" width="600" height="960" loading="lazy" decoding="async"></picture><span class="dt-card__topic">Administrar · CKA</span><span class="dt-card__title">Lo que pasa es que administrar Kubernetes</span><span class="dt-card__sub">Guía completa de administración de Kubernetes en lenguaje sencillo</span></a></li><li class="dt-card"><a href="/books/desarrollar/"><picture><source type="image/webp" srcset="/books/assets/covers/ckad-comico-es.webp"><img src="/books/assets/covers/ckad-comico-es.jpg" alt="Portada de Lo que pasa es que desarrollar en Kubernetes" width="600" height="960" loading="lazy" decoding="async"></picture><span class="dt-card__topic">Desarrollar · CKAD</span><span class="dt-card__title">Lo que pasa es que desarrollar en Kubernetes</span><span class="dt-card__sub">Guía completa de desarrollo de aplicaciones en Kubernetes en lenguaje sencillo</span></a></li><li class="dt-card"><a href="/books/asegurar/"><picture><source type="image/webp" srcset="/books/assets/covers/cks-comico-es.webp"><img src="/books/assets/covers/cks-comico-es.jpg" alt="Portada de Lo que pasa es que asegurar Kubernetes" width="600" height="960" loading="lazy" decoding="async"></picture><span class="dt-card__topic">Asegurar · CKS</span><span class="dt-card__title">Lo que pasa es que asegurar Kubernetes</span><span class="dt-card__sub">Guía completa de seguridad en Kubernetes en lenguaje sencillo</span></a></li><li class="dt-card"><a href="/books/redes/"><picture><source type="image/webp" srcset="/books/assets/covers/ckne-comico-es.webp"><img src="/books/assets/covers/ckne-comico-es.jpg" alt="Portada de Lo que pasa es que la red de Kubernetes" width="600" height="960" loading="lazy" decoding="async"></picture><span class="dt-card__topic">Redes · CKNE</span><span class="dt-card__title">Lo que pasa es que la red de Kubernetes</span><span class="dt-card__sub">Guía completa de redes en Kubernetes en lenguaje sencillo</span></a></li></ul>
     </div>
   </section>
   <!-- book-pages:end -->
@@ -471,7 +490,7 @@
       <div class="section__head">
         <div>
           <h2 id="order-title" data-i18n="orderTitle">Orden de lectura</h2>
-          <p class="section__sub" data-i18n="orderSub">Un recorrido sugerido para convertirte en Kubestronaut, de los fundamentos a la seguridad.</p>
+          <p class="section__sub" data-i18n="orderSub">Un recorrido sugerido para convertirte en Kubestronaut, de los fundamentos a la seguridad y la red.</p>
         </div>
       </div>
       <ol class="steps" id="steps"></ol>
@@ -512,6 +531,7 @@
       <a href="/" data-i18n="navHome">Inicio</a>
       <a href="/courses/" data-i18n="navCourses">Cursos</a>
       <a href="/books/" data-i18n="navBooks">Libros</a>
+      <a href="/news/"><span data-only="es">Novedades</span><span data-only="en">News</span></a>
       <a href="/about/" data-i18n="footAbout">Sobre Luis</a>
       <a href="/faq/" data-i18n="footFaq">Preguntas frecuentes</a>
     </nav>
@@ -531,10 +551,10 @@
   </div>
 </footer>
 
-<script src="/books/assets/js/books-data.js?v=20261103a"></script>
-<script src="/books/assets/js/catalog.js?v=20261103b"></script>
+<script src="/books/assets/js/books-data.js?v=20261126a"></script>
+<script src="/books/assets/js/catalog.js?v=20261126a"></script>
 <script src="/assets/site/counter.js?v=20261031a" defer></script>
 <script src="/books/assets/hero/geometry.js"></script>
-<script src="/books/assets/hero/story.js?v=20261030d"></script>
+<script src="/books/assets/hero/story.js?v=20261126a"></script>
 </body>
 </html>

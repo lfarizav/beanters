@@ -9,6 +9,9 @@
   var C = window.Catalog, INK = window.CLUSTER_INK, BOOKS = window.BOOKS;
   var root = document.querySelector("[data-story]");
   if (!root || !C || !INK || !BOOKS) return;
+  /* The drawing has one layer per book it tells; books added later stay in the list and the
+     shelf until they get their own layer in geometry.js. */
+  BOOKS = BOOKS.slice(0, INK.layers.length);
 
   var T = {
     es: {

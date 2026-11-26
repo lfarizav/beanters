@@ -15,7 +15,7 @@ const STR = {
     sample: "Muestra: capítulo 1", close: "Cerrar la muestra", prev: "Página anterior", next: "Página siguiente",
     page: (x, n) => `Página ${x} de ${n}`, pages: (a, b, n) => `Páginas ${a} y ${b} de ${n}`,
     cover: "Portada", end: "Fin de la muestra", endTitle: "Fin de la muestra: capítulo 1",
-    endText: "El libro completo continúa en Amazon.", skip: "Saltar la demostración",
+    endText: "El libro completo continúa en Amazon.", endTextSoon: "El libro completo llegará pronto a Amazon.", skip: "Saltar la demostración",
     view3d: "Ver en 3D", view3dLabel: "Ver la escena del capítulo 1 en 3D",
     edition: { es: "Edición en español", en: "Edición en inglés" }
   },
@@ -23,7 +23,7 @@ const STR = {
     sample: "Sample: chapter 1", close: "Close the sample", prev: "Previous page", next: "Next page",
     page: (x, n) => `Page ${x} of ${n}`, pages: (a, b, n) => `Pages ${a} and ${b} of ${n}`,
     cover: "Cover", end: "End of the sample", endTitle: "End of the sample: chapter 1",
-    endText: "The full book continues on Amazon.", skip: "Skip the demo",
+    endText: "The full book continues on Amazon.", endTextSoon: "The full book is coming soon to Amazon.", skip: "Skip the demo",
     view3d: "View in 3D", view3dLabel: "View the chapter 1 scene in 3D",
     edition: { es: "Spanish edition", en: "English edition" }
   }
@@ -111,7 +111,7 @@ class Reader {
     root.innerHTML =
       '<div class="rd__backdrop"></div>' +
       '<div class="rd__top"><p class="rd__meta" id="rd-title"><span lang="' + ed + '">' + esc(b.title[ed]) + '</span> <span>· ' + esc(s.sample) + '</span></p>' +
-        '<button type="button" class="rd__btn rd__3dbtn" aria-label="' + esc(s.view3dLabel) + '">' + ICON.cube + '<span aria-hidden="true">' + esc(s.view3d) + '</span></button>' +
+        '<button type="button" class="rd__btn rd__3dbtn" aria-label="' + esc(s.view3dLabel) + '"' + (b.scene === false ? " hidden" : "") + '>' + ICON.cube + '<span aria-hidden="true">' + esc(s.view3d) + '</span></button>' +
         '<button type="button" class="rd__btn rd__close" aria-label="' + esc(s.close) + '">' + ICON.close + '</button></div>' +
       '<div class="rd__stage"><div class="rd__book">' +
         '<div class="rd__under"><i class="rd__edge rd__edge--l"></i><i class="rd__edge rd__edge--r"></i></div>' +
@@ -162,14 +162,16 @@ class Reader {
     end.className = "rd__pg rd__end";
     end.innerHTML = '<div class="rd__end-in"><div class="rd__end-mark"></div>' +
       '<p class="rd__end-kicker" lang="' + ed + '">' + esc(b.title[ed]) + '</p>' +
-      '<h3>' + esc(this.s.endTitle) + '</h3><p class="rd__end-text">' + esc(this.s.endText) + '</p>' +
+      '<h3>' + esc(this.s.endTitle) + '</h3><p class="rd__end-text">' + esc(b.amazon ? this.s.endText : this.s.endTextSoon) + '</p>' +
       '<div class="rd__end-buy">' + buy + '</div><p class="rd__end-ed">' + esc(this.s.edition[ed]) + '</p></div>';
     this.pages.push(end);
     this.endLinks = Array.from(end.querySelectorAll("a"));
   }
 
   buyLinks(cls, tab) {
-    const b = this.b, ed = this.ed, a = b.amazon[ed], lab = this.lab;
+    const b = this.b, ed = this.ed, a = b.amazon && b.amazon[ed], lab = this.lab;
+    /* Not on Amazon yet (state "nuevo"): a badge and "pronto en Amazon" instead of buy links. */
+    if (!a) return '<p class="' + cls + '-soon"><span class="' + cls + '-new">' + esc(lab.nuevoTag || "") + "</span> " + esc(lab.nuevoSoon || "") + "</p>";
     return [["kindle", " " + cls + "--main"], ["paperback", ""], ["hardcover", ""]].map(([k, c]) =>
       '<a class="' + cls + c + '" href="' + esc(a[k]) + '" target="_blank" rel="noopener"' + (tab ? ' tabindex="' + tab + '"' : "") + ' aria-label="' +
       esc((lab[k] || k) + ", " + b.title[ed] + (lab.amazonOpens || "")) + '">' + esc(lab[k] || k) + "</a>").join("");

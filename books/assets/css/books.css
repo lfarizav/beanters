@@ -292,3 +292,21 @@ fieldset.rv__stars legend { padding: 0; font-size: 14px; color: var(--ink); }
 .rv__hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
 .rv__row { margin-top: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .rv__msg { font-size: 14px; color: var(--body); min-width: 0; flex: 1 1 200px; }
+
+/* ---------- Book not on Amazon yet (state "nuevo") ---------- */
+.item__soon { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 15px; font-weight: 600; color: var(--ink); }
+.item__new {
+  display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: var(--r-pill);
+  background: var(--ink); color: var(--ground); font-size: 13px; font-weight: 650; letter-spacing: .01em;
+}
+.step .item__new { margin-top: -4px; }
+.step__cert { margin-top: 4px; max-width: 24ch; font-size: 13px; line-height: 1.5; color: var(--body); }
+.step__cert a { color: var(--link); font-weight: 600; }
+.steps { grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); }
+.steps::before { left: calc(50% / var(--n, 4)); right: calc(50% / var(--n, 4)); background: linear-gradient(90deg, var(--s1), var(--s2), var(--s3), var(--s4), var(--s5, var(--s4))); }
+@media (max-width: 860px) {
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* "Nuevo" mark at the top of a spine: the book has a sample but is not on Amazon yet. */
+.spine__new { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); padding: 2px 5px; border-radius: 4px; background: #fff; color: #0d1b2a; font: 700 9px/1.2 var(--sans); letter-spacing: .04em; text-transform: uppercase; z-index: 1; }
+.spine:has(.spine__new) .spine__t { top: 30px; }
