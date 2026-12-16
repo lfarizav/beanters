@@ -12,7 +12,7 @@ tags, the JSON-LD and the "one page per book" card list.
 
 Every sentence comes from text already published on the site: the Spanish and English
 strings are read from the existing pages (their data-i18n keys and SITE_I18N
-dictionaries, books-data.js, catalog.js, story.js). Nothing is written from memory.
+dictionaries, books-data.js, catalog.js, stage/copy.json). Nothing is written from memory.
 
     python3 scripts/site_pages.py          # write the pages
     python3 scripts/site_pages.py --check  # exit 1 if the files on disk are stale
@@ -97,17 +97,14 @@ HOME, CRS, PRS, PRJ = "index.html", "courses/index.html", "presentations/index.h
 def load_books():
     data = node_json("const window={};" + read("books/assets/js/books-data.js").replace("\nwindow.COVER_PATH", "\nvoid 0;//") +
                      ";console.log(JSON.stringify(window.BOOKS))")
-    story = read("books/assets/hero/story.js")
-    blocks = re.findall(r"lines:\s*\[(.*?)\]", story, re.S)
-    lines = {"es": json.loads("[" + blocks[0] + "]"), "en": json.loads("[" + blocks[1] + "]")}
     cat = read("books/assets/js/catalog.js")
     start = cat.index("  var T = {")
     end = cat.index("\n  };\n", start) + 5
     T = node_json("const " + cat[start:end].strip().lstrip("var ") + ";console.log(JSON.stringify(T))")
-    return data, lines, T
+    return data, T
 
 
-BOOKS, BOOK_LINES, BT = load_books()
+BOOKS, BT = load_books()
 
 # slug -> data for talks and projects. Keys point at the existing pages' strings.
 TALKS = [
@@ -795,6 +792,164 @@ def cards_section(lang):
             f'      <ul class="dt-cards">{cards}</ul>\n    </div>\n  </section>\n  {CARDS_END}')
 
 
+# ---------------------------------------------------------------- the stage block (scenes 1 and 2 of /books/)
+STAGE_START, STAGE_END = "<!-- stage:start -->", "<!-- stage:end -->"
+TOPIC_IDS = ("cloud", "ai", "telco", "meet")
+
+
+def _layout_orders():
+    js = ('import("%s/books/assets/stage/layouts.js").then(m=>console.log(JSON.stringify({day:m.DAY_ORDER,word:m.WORD_ORDER})))' % ROOT)
+    return json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
+
+
+def webp_size(path):
+    """Width and height of a .webp (VP8, VP8L or VP8X) from its header."""
+    with open(path, "rb") as f:
+        d = f.read(40)
+    kind = d[12:16]
+    if kind == b"VP8 ":
+        return int.from_bytes(d[26:28], "little") & 0x3FFF, int.from_bytes(d[28:30], "little") & 0x3FFF
+    if kind == b"VP8L":
+        v = int.from_bytes(d[21:25], "little")
+        return (v & 0x3FFF) + 1, ((v >> 14) & 0x3FFF) + 1
+    if kind == b"VP8X":
+        return int.from_bytes(d[24:27], "little") + 1, int.from_bytes(d[27:30], "little") + 1
+    sys.exit("unknown webp header in " + path)
+
+
+_ALL = None
+
+
+def all_books():
+    """id -> data for the 21 series books (published and coming soon); Specialty Coffee is not part of the stage."""
+    global _ALL
+    if _ALL is None:
+        data = node_json("const window={};" + read("books/assets/js/books-data.js").replace("\nwindow.COVER_PATH", "\nvoid 0;//") +
+                         ";console.log(JSON.stringify([].concat(window.BOOKS,window.GHOSTS)))")
+        _ALL = {b["id"]: b for b in data}
+    return _ALL
+
+
+OPENING = {
+    "es": {"h1": "Lo que pasa es que lo difícil se entiende con lo de todos los días.", "title": "Apertura: tres cabezas con un agujero negro, de las que caen los libros de la serie",
+           "src": "/books/assets/opening/index.html?v=20261215a", "topics": "Los tres temas", "lede": "Cloud-native, AI-native y Telco: tres temas, una serie."},
+    "en": {"h1": "What happens is that hard things make sense through everyday things.", "title": "Opening: three heads with a black hole each, and the books of the series falling into them",
+           "src": "/books/assets/opening/index.html?v=20261215a&amp;lang=en", "topics": "The three topics", "lede": "Cloud-native, AI-native and Telco: three topics, one series."},
+}
+
+
+def opening_block(lang):
+    o = OPENING[lang]
+    return f"""<section class="opening" id="hero" aria-labelledby="hero-title">
+    <h1 class="sr-only" id="hero-title">{esc(o["h1"])}</h1>
+    <iframe class="opening__frame" title="{esc(o["title"])}" src="{o["src"]}" data-opening></iframe>
+    <noscript><p class="sr-only">{esc(o["lede"])}</p></noscript>
+  </section>
+  """
+
+
+def stage_block(lang):
+    copy = json.loads(read("books/assets/stage/copy.json"))[lang]
+    orders = _layout_orders()
+    books = all_books()
+    prefix = copy["hero"]["prefix"]
+    # Spanish breaks "Lo que pasa / es que" on a narrow screen; the break is a block-level space below 760 px
+    prefix_html = esc(prefix).replace("pasa es", 'pasa<span class="s1__br"> </span>es', 1) if lang == "es" else esc(prefix)
+
+    def word(b):
+        t = b["title"][lang]
+        return t[len(prefix) + 1:] if t.startswith(prefix + " ") else t
+
+    def img(b, cls, extra=""):
+        base = b["cover"][lang] + "-256"
+        w, h = webp_size(os.path.join(ROOT, "books/assets/covers", base + ".webp"))
+        return f'<img class="{cls}"{extra} src="/books/assets/covers/{base}.webp" alt="" width="{w}" height="{h}" style="--r:{w / h:.4f}">'
+
+    first = books[orders["word"][0]]
+    stills = "".join(img(books[orders["word"][q % 21]], "s1__still", f' data-q="{q}" loading="lazy"') for q in (-2, -1, 0, 1, 2))
+    sample = first["sample"][lang]
+    n_of = {t: 0 for t in TOPIC_IDS}
+    lis = {t: "" for t in TOPIC_IDS}
+    labels = {("cloud", "ai"): "cloud_ai", ("ai", "telco"): "ai_telco", ("cloud", "telco"): "cloud_telco", ("cloud", "ai", "telco"): "all"}
+    for bid in orders["day"]:
+        b = books[bid]
+        areas = b["areas"]
+        for t in TOPIC_IDS:
+            if t == "meet":
+                if len(areas) < 2:
+                    continue
+            elif t not in areas:
+                continue
+            n_of[t] += 1
+            published = bool(b.get("anchor"))
+            state = ""
+            if b.get("state") == "nuevo":
+                state = f'<span class="bk__state" data-copy="state.new">{esc(copy["state"]["new"])}</span>'
+            elif not published:
+                state = f'<span class="bk__state" data-copy="state.preparing">{esc(copy["state"]["preparing"])}</span>'
+            story = ""
+            if t != "cloud" and b.get("story"):
+                story = f'<span class="bk__story">{esc(b["story"][lang])}</span>'
+            lab = ""
+            if t == "meet":
+                lab = re.sub(r'\S+-\S+', lambda m: f'<span class="nb">{m.group(0)}</span>', esc(copy["labels"][labels[tuple(a for a in TOPIC_IDS if a in areas)]]))
+            lis[t] += (f'<li><a class="bk" data-book="{bid}" href="#{b.get("anchor") or bid}">{img(b, "bk__img", " loading=\"lazy\"")}'
+                       f'<span class="bk__t">{esc(word(b))}</span>{story}{state}<span class="bk__lab">{lab}</span></a></li>')
+    topics = ""
+    for t in TOPIC_IDS:
+        c = copy["topics"][t]
+        topics += (f'\n        <li class="tp" data-topic="{t}">\n          <h3 class="tp__name"><button type="button" class="tp__btn" data-topic-go="{t}">'
+                   f'<i aria-hidden="true">(</i><span data-copy="topics.{t}.name">{esc(c["name"])}</span><i aria-hidden="true">)</i></button>'
+                   f'<span class="tp__n">{n_of[t]}</span></h3>\n          <p class="tp__line" data-copy="topics.{t}.line">{esc(c["line"])}</p>\n'
+                   f'          <ul class="tp__books">{lis[t]}</ul>\n        </li>')
+    st = copy["still"]
+    return f"""{STAGE_START}
+  {opening_block(lang)}<div class="stage" id="stage" data-stage data-mode="still">
+    <script>
+      /* Live mode only where it can run: no reduced motion, a tall enough window and WebGL2. Everything else keeps the still layout. */
+      (function () {{
+        try {{
+          if (!matchMedia("(prefers-reduced-motion: reduce)").matches && innerHeight >= 640 && document.createElement("canvas").getContext("webgl2"))
+            document.getElementById("stage").setAttribute("data-mode", "live");
+        }} catch (e) {{}}
+      }})();
+    </script>
+    <span class="stage__anchor" id="temas"></span>
+    <div class="stage__pin">
+      <canvas class="stage__canvas" aria-hidden="true"></canvas>
+      <section class="s1" aria-hidden="true">
+        <div class="s1__title">
+          <span class="sr-only" data-copy="hero.title_sr">{esc(copy["hero"]["title_sr"])}</span>
+          <span class="s1__vis" aria-hidden="true">
+            <span class="s1__prefix" data-copy="hero.prefix">{prefix_html}</span>
+            <span class="s1__slot"><span class="s1__word"><i>(</i><span data-word>{esc(word(first))}</span><i>)</i></span></span>
+          </span>
+        </div>
+        <div class="zone" data-zone="hero">
+          <a class="s1__front" tabindex="-1" aria-hidden="true" href="#{first["anchor"]}"></a>
+          {stills}
+        </div>
+        <div class="zone" data-zone="ring"></div>
+        <div class="s1__foot">
+          <p class="s1__lede" data-copy="hero.lede">{esc(copy["hero"]["lede"])}</p>
+          <div class="s1__cta"><a class="btn btn--primary" href="#coleccion" data-copy="hero.cta_collection">{esc(copy["hero"]["cta_collection"])}</a>
+            <a class="btn btn--quiet" id="hero-sample" href="{sample}" data-copy="hero.cta_sample">{esc(copy["hero"]["cta_sample"])}</a></div>
+        </div>
+      </section>
+      <section class="s2" aria-labelledby="topics-title">
+        <h2 class="s2__title" id="topics-title" data-copy="topics.title">{esc(copy["topics"]["title"])}</h2>
+        <ol class="s2__list">{topics}
+        </ol>
+        <p class="s2__cap" aria-hidden="true"></p>
+        <div class="zone" data-zone="topics"></div>
+      </section>
+      <button type="button" class="stage__still" data-still aria-pressed="false" title="{esc(st["turn_on"])}"><span data-copy="still.label">{esc(st["label"])}</span></button>
+    </div>
+  </div>
+  {STAGE_END}"""
+
+
+
 def books_jsonld(lang):
     graph = [
         {"@type": "Person", "@id": SITE + "/books/#author", "name": "Luis Felipe Ariza Vesga",
@@ -840,6 +995,7 @@ def build_books():
         es = re.sub(re.escape(CARDS_START) + r".*?" + re.escape(CARDS_END), lambda m: section, es, flags=re.S)
     else:
         es = es.replace('  <section class="section" id="orden"', "  " + section + '\n\n  <section class="section" id="orden"', 1)
+    es = re.sub(re.escape(STAGE_START) + r".*?" + re.escape(STAGE_END), lambda m: stage_block("es"), es, count=1, flags=re.S)
     es = books_head(es, "es")
     FILES[es_path] = es
 
@@ -848,12 +1004,12 @@ def build_books():
     d = dict(BT["en"])
     en = BEN.translate(en, d)
     en = en.replace('<html lang="es">', '<html lang="en">', 1)
-    en = re.sub(r"<title>.*?</title>", "<title>Kubernetes Books: Here’s What’s Actually Going On | Beanters</title>", en, count=1, flags=re.S)
-    desc_en = ("The “Here’s What’s Actually Going On…” series by Luis Felipe Ariza Vesga: Kubernetes explained through everyday analogies, in Spanish and English. "
-               "Basics, administration, development and security.")
+    en = re.sub(r"<title>.*?</title>", "<title>Here’s What’s Actually Going On: cloud, AI and telecom books | Beanters</title>", en, count=1, flags=re.S)
+    desc_en = ("The “Here’s What’s Actually Going On…” series by Luis Felipe Ariza Vesga: cloud, artificial intelligence and telecommunications topics "
+               "explained through everyday stories, in Spanish and English. Four Kubernetes books are already on Amazon; the others are coming soon.")
     en = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + H.escape(desc_en) + m.group(2), en, count=1)
-    en = re.sub(r'(<meta property="og:title" content=")[^"]*(")', lambda m: m.group(1) + "“Here’s What’s Actually Going On…”: Kubernetes books" + m.group(2), en, count=1)
-    en = re.sub(r'(<meta property="og:description" content=")[^"]*(")', lambda m: m.group(1) + "Kubernetes explained through everyday analogies, in Spanish and English. Four published books: basics, administration, development and security." + m.group(2), en, count=1)
+    en = re.sub(r'(<meta property="og:title" content=")[^"]*(")', lambda m: m.group(1) + "“Here’s What’s Actually Going On…”: cloud, AI and telecom" + m.group(2), en, count=1)
+    en = re.sub(r'(<meta property="og:description" content=")[^"]*(")', lambda m: m.group(1) + "Cloud, AI and telecommunications topics explained through everyday stories, in Spanish and English. Four Kubernetes books are already on Amazon; the others are coming soon." + m.group(2), en, count=1)
     en = re.sub(r'(<meta property="og:url" content=")[^"]*(")', lambda m: m.group(1) + SITE + "/en/books/" + m.group(2), en, count=1)
     en = en.replace('<meta property="og:locale" content="es_ES">', '<meta property="og:locale" content="en_US">')
     en = en.replace('<meta property="og:locale:alternate" content="en_US">', '<meta property="og:locale:alternate" content="es_ES">')
@@ -863,16 +1019,9 @@ def build_books():
     en = re.sub(r"<script>\s*/\* Theme (?:and language )?before first paint.*?</script>", lambda m: BEN.PREPAINT_EN, en, count=1, flags=re.S)
     # toggle
     en = en.replace('data-set-lang="es" aria-pressed="true"', 'data-set-lang="es" aria-pressed="false"').replace('data-set-lang="en" aria-pressed="false"', 'data-set-lang="en" aria-pressed="true"')
-    # story steps in raw HTML
-    steps = ""
-    for i, b in enumerate(BOOKS[:len(BOOK_LINES["en"])]):  # the hero tells only the books it draws
-        steps += (f'<li class="story-step" id="story-step-{i}" data-step="{i}" style="--hue:{b["hue"]};--hue-l:{b["hueLight"]}"><p class="story-step__topic"><i aria-hidden="true">{b["step"]}</i>{esc(b["topic"]["en"])}</p>'
-                  f'<h2 class="story-step__title">{esc(b["title"]["en"])}</h2><p class="story-step__line">{esc(BOOK_LINES["en"][i])}</p>'
-                  f'<a class="story-step__link" href="#{b["anchor"]}" data-goto="{b["anchor"]}">See the book</a></li>\n        ')
-    en = re.sub(r'(<ol class="story__steps">\s*).*?(\s*</ol>)', lambda m: m.group(1) + steps.rstrip() + m.group(2), en, count=1, flags=re.S)
-    en = en.replace('aria-label="Recorrido por la serie"', 'aria-label="Tour of the series"')
     en = en.replace('href="/books/samples/lo-que-pasa-es-que-kubernetes-es-sample.pdf"', 'href="/books/samples/lo-que-pasa-es-que-kubernetes-en-sample.pdf"')
     en = re.sub(re.escape(CARDS_START) + r".*?" + re.escape(CARDS_END), lambda m: cards_section("en"), en, count=1, flags=re.S)
+    en = re.sub(re.escape(STAGE_START) + r".*?" + re.escape(STAGE_END), lambda m: stage_block("en"), en, count=1, flags=re.S)
     # internal links stay in English
     en = rewrite_en_links(en)
     # noscript list: English edition links

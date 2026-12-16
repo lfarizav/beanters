@@ -215,7 +215,6 @@
 .vote__count { font-size: 14.5px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
 .vote__status:empty { display: none; }
 .vote__status { margin-top: 10px; font-size: 14.5px; line-height: 1.5; color: var(--muted); max-width: 46ch; }
-.ghost__nosample { margin-top: 14px; font-size: 13.5px; color: var(--muted); }
 
 /* ---------- Author ---------- */
 .author { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: start; background: var(--surface); border-radius: var(--r-panel); box-shadow: var(--sh-panel); padding: clamp(24px, 4vw, 48px); }
@@ -310,3 +309,8 @@ fieldset.rv__stars legend { padding: 0; font-size: 14px; color: var(--ink); }
 /* "Nuevo" mark at the top of a spine: the book has a sample but is not on Amazon yet. */
 .spine__new { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); padding: 2px 5px; border-radius: 4px; background: #fff; color: #0d1b2a; font: 700 9px/1.2 var(--sans); letter-spacing: .04em; text-transform: uppercase; z-index: 1; }
 .spine:has(.spine__new) .spine__t { top: 30px; }
+
+/* Books without a sample: story line and the invitation to write by email. */
+.item__story { margin-top: 12px; font-family: var(--serif); font-style: italic; font-size: 16px; line-height: 1.55; color: var(--body); max-width: 46ch; }
+.ghost__invite { margin-top: 16px; font-size: 16px; line-height: 1.6; color: var(--body); max-width: 46ch; }
+.ghost__mail { display: inline-block; font-weight: 650; color: var(--link); overflow-wrap: anywhere; user-select: text; }

@@ -1,0 +1,89 @@
+/* Photo opening. Fonts self-hosted (fonts/): Fraunces (display serif, SIL OFL 1.1) and Instrument Sans (UI grotesk, SIL OFL 1.1); licences in fonts/OFL-*.txt. */
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 300 700; font-display: swap; src: url(../fonts/fraunces-latin.woff2) format("woff2"); }
+@font-face { font-family: "Fraunces"; font-style: italic; font-weight: 300 700; font-display: swap; src: url(../fonts/fraunces-italic-latin.woff2) format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; src: url(../fonts/instrument-sans-latin.woff2) format("woff2"); }
+
+:root {
+  --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --cream: #f4ede3;   /* headline line 1, topic names */
+  --bone: #d9c8ab;    /* headline line 2 (warm, from the ring light) */
+  --sand: #cdbfa8;    /* small meta (round 4: lifted from #bcac93, label index >= 4.5:1 at 1440x900) */
+  --ink: #15110d;
+  --m: clamp(20px, 4.2vw, 88px);   /* page margin: nav, headline */
+  --ground: #000; --line: rgba(244, 237, 227, 0.16); --link: rgba(244, 237, 227, 0.80); --ring: #f0dfc2; --ring-glow: rgba(255, 205, 150, 0.55);
+  color-scheme: dark;
+}
+/* light theme: its own photo (white ground); ink on paper, the ring stays warm but never glows */
+html[data-theme="light"] { --cream: #17130f; --bone: #6a4a26; --sand: #4b4239; --ink: #f6f3ee; --ground: #f1f0ee; --line: rgba(23, 19, 15, 0.14);
+  --link: rgba(23, 19, 15, 0.78); --ring: #b88a4e; --ring-glow: rgba(184, 138, 78, 0); color-scheme: light; }
+/* no script: the theme follows the system (the still picks its light sources by the same media query) */
+@media (prefers-color-scheme: light) { html:not([data-theme]) { --cream: #17130f; --bone: #6a4a26; --sand: #4b4239; --ink: #f6f3ee; --ground: #f1f0ee; --line: rgba(23, 19, 15, 0.14);
+  --link: rgba(23, 19, 15, 0.78); --ring: #b88a4e; --ring-glow: rgba(184, 138, 78, 0); color-scheme: light; } }
+html, body { height: 100%; margin: 0; }
+/* light: past the photo's edges the live layer draws the photo's own fitted ground (shaders.js ground()); the still path gets the same tones */
+html[data-theme="light"] .stage { background: linear-gradient(90deg, #fafafa, #dfe0df); }
+body { background: var(--ground); overflow: hidden; -webkit-font-smoothing: antialiased; }
+.stage { position: relative; width: 100%; height: 100svh; min-height: 480px; overflow: hidden; background: var(--ground); }
+#live, .still, .still img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.still img { object-fit: cover; object-position: 60% 42%; }
+@media (max-aspect-ratio: 5/4) { .still img { object-position: 30% 50%; } }
+#live { visibility: hidden; touch-action: pan-y; }
+html[data-mode="live"] #live, html[data-mode="still-frame"] #live { visibility: visible; }
+html[data-mode="live"] .still, html[data-mode="still-frame"] .still { visibility: hidden; }
+
+/* ---- nav pill ---- */
+.nav { position: absolute; z-index: 3; top: var(--nav-top, 20px); left: var(--m); right: var(--m); height: 54px; box-sizing: border-box; display: flex; align-items: center; gap: 34px;
+  border-bottom: 1px solid var(--line); font-family: var(--sans); }
+.brand { display: inline-flex; align-items: center; gap: 11px; color: var(--cream); text-decoration: none; font: 600 22px/1 var(--serif); font-variation-settings: "opsz" 36, "SOFT" 60; letter-spacing: -0.012em; }
+/* the mark is one of the photo's holes: a black disc in a thin warm ring */
+.brand .mark { width: 16px; height: 16px; border-radius: 50%; background: #000; box-shadow: 0 0 0 1.5px var(--ring), 0 0 9px 1px var(--ring-glow); }
+.links { display: flex; gap: 30px; margin-left: auto; counter-reset: nl; }
+.links a { color: var(--link); text-decoration: none; font: 500 13px/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; padding: 8px 0; border-bottom: 1px solid transparent; transition: color 0.2s ease, border-color 0.2s ease; }
+.links a:hover, .links a:focus-visible { color: var(--cream); border-bottom-color: var(--ring); }
+.cta { display: inline-flex; align-items: center; gap: 10px; height: 38px; padding: 0 6px 0 18px; border-radius: 999px; border: 1px solid var(--ring); color: var(--cream); text-decoration: none;
+  font: 600 13px/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; transition: background 0.2s ease; }
+.cta svg { width: 26px; height: 26px; padding: 5px; box-sizing: border-box; border-radius: 50%; background: var(--cream); color: var(--ground); transition: transform 0.25s ease; }
+.cta:hover { background: color-mix(in srgb, var(--ring) 14%, transparent); } .cta:hover svg { transform: translateX(3px); }
+.nav a:focus-visible, .topic:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+@media (max-width: 760px) { .links { display: none; } .nav { gap: 12px; } .cta { margin-left: auto; } }
+
+/* ---- headline: an editorial serif, warm; it lives in the band above the hair and no book ever enters that band (js keep-out) ---- */
+.headline { position: absolute; z-index: 2; margin: 0; left: var(--m); right: var(--m); top: var(--hl-top, 96px);
+  font: 600 var(--hl-fs, clamp(30px, 3.1vw, 68px))/1.02 var(--serif); letter-spacing: -0.022em; color: var(--cream); pointer-events: none;
+  font-variation-settings: "opsz" 144, "SOFT" 40; font-optical-sizing: auto; text-wrap: balance; }
+.headline .a, .headline .k { display: block; width: max-content; max-width: 100%; }
+.headline .k { color: var(--bone); font-style: italic; font-weight: 380; letter-spacing: -0.012em; font-variation-settings: "opsz" 144, "SOFT" 100; margin: 0.04em 0 0 auto; text-align: right; }
+.headline .dot { position: relative; display: inline-block; color: transparent; }
+.headline .dot::after { content: ""; position: absolute; left: 50%; bottom: 0.03em; width: 0.16em; height: 0.16em; margin-left: -0.11em; border-radius: 50%; background: #000;
+  box-shadow: 0 0 0 0.03em var(--ring), 0 0 0.12em 0.02em var(--ring-glow); }
+@media (max-aspect-ratio: 5/4) { .headline .k { margin-left: 0; text-align: left; } }
+@media (max-aspect-ratio: 5/4) { .headline { font-size: var(--hl-fs, clamp(28px, 7vw, 46px)); } }
+
+/* ---- topic labels: one grid for the three, deliberate weight contrast: index (grotesk, bold, small), name (serif display), count (grotesk caps) ---- */
+.topic { position: absolute; z-index: 2; left: var(--tx, 20%); top: var(--ty, 84%); transform: translate(-50%, -50%); margin: 0; padding: 8px 12px; border: 0; background: none;
+  display: grid; justify-items: center; row-gap: 7px; color: var(--cream); cursor: default; opacity: var(--to, 1); transition: opacity 0.4s ease; white-space: nowrap; }
+.topic .i { font: italic 400 15px/1 var(--serif); letter-spacing: 0.02em; color: var(--sand); display: inline-flex; align-items: center; gap: 10px; font-variation-settings: "opsz" 24; }
+/* a small hole between two hairlines: the label belongs to the hole of its head */
+.topic .i::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #000; box-shadow: 0 0 0 1px var(--ring); order: 2; }
+.topic .i::after { content: ""; width: 28px; height: 1px; background: linear-gradient(90deg, var(--ring), transparent); order: 3; opacity: 0.7; }
+.topic .n { font: 520 clamp(24px, 1.9vw, 40px)/1 var(--serif); letter-spacing: -0.018em; font-variation-settings: "opsz" 96, "SOFT" 20; }
+.topic .c { font: 500 clamp(11px, 0.72vw, 14px)/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--sand); }
+/* light: the labels sit where the dark page has them (on the chests), over grey shirts, collars and neck shadows; a soft paper plate under the
+   text (feathered edge, no blur filter) keeps the ink >= 4.5:1 at every moment (tools/contrast.py). Dark: no plate (the shirts are black). */
+html[data-theme="light"] .topic::before { content: ""; position: absolute; z-index: -1; inset: 2px -6px; border-radius: 28px; background: rgba(245, 242, 237, 0.90);
+  box-shadow: 0 0 22px 16px rgba(245, 242, 237, 0.90); pointer-events: none; }
+@media (prefers-color-scheme: light) { html:not([data-theme]) .topic::before { content: ""; position: absolute; z-index: -1; inset: 2px -6px; border-radius: 28px;
+  background: rgba(245, 242, 237, 0.90); box-shadow: 0 0 22px 16px rgba(245, 242, 237, 0.90); pointer-events: none; } }
+html:not([data-ready]) .topic:nth-of-type(1) { --tx: 19%; } html:not([data-ready]) .topic:nth-of-type(2) { --tx: 56%; } html:not([data-ready]) .topic:nth-of-type(3) { --tx: 83%; }
+
+/* the headline writes itself per character as the first books are born (live path only: html.intro set by the inline script); shown anyway after 5 s */
+html.intro .headline { opacity: 0; animation: hlFallback 0.01s linear 5s forwards; }
+html.intro .headline.rv { opacity: 1; animation: none; }
+.headline .w { display: inline-block; white-space: nowrap; }
+.headline.rv .ch { display: inline-block; opacity: 0; animation: chIn 700ms cubic-bezier(0.2, 0.7, 0.1, 1) forwards; animation-delay: calc(var(--d, 0s) + var(--i, 0) * 18ms); }
+@keyframes chIn { from { opacity: 0; transform: translateY(0.22em); } to { opacity: 1; transform: none; } }   /* no filter: 70 blurred layers would be redrawn over the canvas */
+@keyframes hlFallback { to { opacity: 1; } }
+html.intro .nav, html.intro .topic > span { animation: fadeIn 900ms ease-out 1.2s both; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .headline, .nav, .topic > span { animation: none !important; } }

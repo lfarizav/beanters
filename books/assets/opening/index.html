@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beanters: libros. Lo que pasa es que lo difícil se entiende con lo de todos los días</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark light">
+<script>(function(){var d=document.documentElement,q=/[?&]theme=(light|dark)/.exec(location.search),t=q&&q[1];if(!t){try{t=localStorage.getItem("bk-theme")}catch(e){}}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme",t)})()</script>
+<script>if(!/[?&](still|t)=/.test(location.search)&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
+<link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/photo.css">
+</head>
+<body>
+<main class="stage" id="stage">
+  <!-- The still is the default and the fallback (reduced motion, no WebGL, script blocked): the photo with real covers, rendered by the same renderer.
+       Light sources follow the system without JS; a stored or ?theme choice that differs from the system rewrites them (script below). -->
+  <picture class="still" id="still">
+    <source data-theme="light" media="(prefers-color-scheme: light) and (max-aspect-ratio: 5/4)" type="image/avif" srcset="img/still-light-tall-780.avif 780w, img/still-light-tall-1170.avif 1170w" sizes="100vw">
+    <source data-theme="light" media="(prefers-color-scheme: light) and (max-aspect-ratio: 5/4)" type="image/webp" srcset="img/still-light-tall-780.webp 780w, img/still-light-tall-1170.webp 1170w" sizes="100vw">
+    <source data-theme="light" media="(prefers-color-scheme: light)" type="image/avif" srcset="img/still-light-wide-1280.avif 1280w, img/still-light-wide-1920.avif 1920w, img/still-light-wide-2720.avif 2720w" sizes="100vw">
+    <source data-theme="light" media="(prefers-color-scheme: light)" type="image/webp" srcset="img/still-light-wide-1280.webp 1280w, img/still-light-wide-1920.webp 1920w, img/still-light-wide-2720.webp 2720w" sizes="100vw">
+    <source media="(max-aspect-ratio: 5/4)" type="image/avif" srcset="img/still-tall-780.avif 780w, img/still-tall-1170.avif 1170w" sizes="100vw">
+    <source media="(max-aspect-ratio: 5/4)" type="image/webp" srcset="img/still-tall-780.webp 780w, img/still-tall-1170.webp 1170w" sizes="100vw">
+    <source type="image/avif" srcset="img/still-wide-1280.avif 1280w, img/still-wide-1920.avif 1920w, img/still-wide-2720.avif 2720w" sizes="100vw">
+    <source type="image/webp" srcset="img/still-wide-1280.webp 1280w, img/still-wide-1920.webp 1920w, img/still-wide-2720.webp 2720w" sizes="100vw">
+    <img alt="" src="img/still-wide-1920.webp" width="2720" height="1530" decoding="async" fetchpriority="high">
+  </picture>
+  <script>(function(){var L=document.documentElement.getAttribute("data-theme")==="light",S=matchMedia("(prefers-color-scheme: light)").matches;if(L===S)return;
+  document.querySelectorAll("#still source").forEach(function(s){var m=s.getAttribute("media")||"",lt=s.getAttribute("data-theme")==="light";
+  if(lt!==L){s.remove();return}if(lt)s.setAttribute("media",m.indexOf("aspect")>0?"(max-aspect-ratio: 5/4)":"all")});
+  if(L)document.querySelector("#still img").src="img/still-light-wide-1920.webp"})()</script>
+  <canvas id="live" aria-hidden="true"></canvas>
+  <header class="nav" id="nav" style="display:none"></header>
+
+  <div class="headline" id="headline" aria-hidden="true"><span class="a" data-en="What happens is that">Lo que pasa es que</span> <span class="k" data-en="hard things make sense through everyday things.">lo difícil se entiende con lo de todos los días<span class="dot">.</span></span></div>
+
+  <!-- topic labels on the chests: placed by js/main.js from data/photo-geom*.json (chest). data-topic is the hook for the topics scene. -->
+  <button type="button" class="topic" id="topic-0" data-topic="cloud-native" data-head="0"><span class="i">01</span><span class="n">Cloud-native</span><span class="c" data-en="books">19 libros</span></button>
+  <button type="button" class="topic" id="topic-1" data-topic="ai-native" data-head="1"><span class="i">02</span><span class="n">AI-native</span><span class="c" data-en="books">5 libros</span></button>
+  <button type="button" class="topic" id="topic-2" data-topic="telco" data-head="2"><span class="i">03</span><span class="n">Telco</span><span class="c" data-en="books">3 libros</span></button>
+</main>
+<script type="module" src="js/main.js"></script>
+<script>
+/* topic labels: go to scene 2 of the parent page (live: the same jump as its own topic buttons; still: scroll to the list) */
+(function () {
+  var map = { "cloud-native": "cloud", "ai-native": "ai", "telco": "telco" };
+  document.querySelectorAll(".topic").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var P = window.parent; if (!P || P === window) return;
+      var t = map[b.getAttribute("data-topic")], d = P.document;
+      var go = d.querySelector('.stage[data-mode="live"] [data-topic-go="' + t + '"]');
+      if (go) { go.click(); return; }
+      var el = d.querySelector('.tp[data-topic="' + t + '"]') || d.getElementById("topics-title");
+      if (el) el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -277,3 +277,11 @@
 /* Book not on Amazon yet (state "nuevo"): badge and "pronto en Amazon" instead of buy links. */
 .rd__buy-soon { margin: 0; font: 600 14px/1.4 var(--sans, system-ui, sans-serif); color: var(--rd-ink); text-align: center; }
 .rd__buy-new { display: inline-block; margin-right: 6px; padding: 3px 10px; border-radius: 999px; background: var(--rd-ink, #0d1b2a); color: #fff; font-size: 12px; letter-spacing: .02em; }
+
+/* Book without a sample yet: "Próximamente" state, story line and the invitation by email. */
+.rd__d-topic--soon { padding: 4px 12px; border-radius: 999px; background: var(--hue); color: #fff; letter-spacing: .04em; }
+.rd__d-story { margin: 0; font-family: var(--serif, Georgia, serif); font-style: italic; font-size: calc(var(--pw) * .03); line-height: 1.45; color: #3b4a5c; }
+.rd__d-invite { margin: 0; font-size: calc(var(--pw) * .028); line-height: 1.5; color: var(--rd-ink); }
+.rd__d-mail { display: block; margin-top: 4px; font-weight: 650; color: #00708a; overflow-wrap: anywhere; user-select: text; }
+.rd__d-mail:hover { text-decoration: underline; }
+.rd__d-mail:focus-visible { outline: 2px solid var(--cyan, #00d9ff); outline-offset: 3px; border-radius: 4px; }

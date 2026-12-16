@@ -110,8 +110,8 @@ class Reader {
     root.toggleAttribute("data-detail", this.detail);
     root.innerHTML =
       '<div class="rd__backdrop"></div>' +
-      '<div class="rd__top"><p class="rd__meta" id="rd-title"><span lang="' + ed + '">' + esc(b.title[ed]) + '</span> <span>· ' + esc(s.sample) + '</span></p>' +
-        '<button type="button" class="rd__btn rd__3dbtn" aria-label="' + esc(s.view3dLabel) + '"' + (b.scene === false ? " hidden" : "") + '>' + ICON.cube + '<span aria-hidden="true">' + esc(s.view3d) + '</span></button>' +
+      '<div class="rd__top"><p class="rd__meta" id="rd-title"><span lang="' + ed + '">' + esc(b.title[ed]) + '</span> <span>· ' + esc(b.ghost ? (this.lab.soonTag || "") : s.sample) + '</span></p>' +
+        '<button type="button" class="rd__btn rd__3dbtn" aria-label="' + esc(s.view3dLabel) + '"' + (b.scene === false || b.ghost ? " hidden" : "") + '>' + ICON.cube + '<span aria-hidden="true">' + esc(s.view3d) + '</span></button>' +
         '<button type="button" class="rd__btn rd__close" aria-label="' + esc(s.close) + '">' + ICON.close + '</button></div>' +
       '<div class="rd__stage"><div class="rd__book">' +
         '<div class="rd__under"><i class="rd__edge rd__edge--l"></i><i class="rd__edge rd__edge--r"></i></div>' +
@@ -188,11 +188,15 @@ class Reader {
     const labs = b.labs ? '<a class="rd__d-labs" href="' + esc(b.labs) + '" target="_blank" rel="noopener">' + esc(lab.labs || "") + '</a>' : "";
     const html =
       '<div class="rd__d">' +
-        '<p class="rd__d-topic"><i aria-hidden="true">' + esc(b.step) + '</i>' + esc(b.topic ? b.topic[this.L] : "") + '</p>' +
+        (b.ghost ? '<p class="rd__d-topic rd__d-topic--soon">' + esc(lab.soonTag || "") + '</p>'
+          : '<p class="rd__d-topic"><i aria-hidden="true">' + esc(b.step) + '</i>' + esc(b.topic ? b.topic[this.L] : "") + '</p>') +
         '<h3 class="rd__d-title" lang="' + ed + '">' + esc(b.title[ed]) + '</h3>' +
         '<p class="rd__d-sub" lang="' + ed + '">' + esc(b.subtitle ? b.subtitle[ed] : "") + '</p>' +
-        sample + '<div class="rd__d-buy">' + this.buyLinks("rd__buy") + '</div>' + labs +
-        '<p class="rd__d-ed">' + esc(this.s.edition[ed]) + '</p>' +
+        (b.ghost && b.story ? '<p class="rd__d-story" lang="' + this.L + '">' + esc(b.story[this.L]) + '</p>' : "") +
+        sample + (b.ghost
+          ? '<p class="rd__d-invite">' + esc(lab.inviteLead || "") + '<a class="rd__d-mail" href="' + esc(lab.mailHref || "") + '">' + esc(lab.mail || "") + '</a></p>'
+          : '<div class="rd__d-buy">' + this.buyLinks("rd__buy") + '</div>') + labs +
+        (b.ghost ? "" : '<p class="rd__d-ed">' + esc(this.s.edition[ed]) + '</p>') +
       '</div>';
     /* The 3D copy is only seen during the flight; once open, a flat copy aligned on top
        takes pointer and keyboard input (hit-testing inside preserve-3d is unreliable). */

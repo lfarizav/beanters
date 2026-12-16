@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Libros de Kubernetes: Lo que pasa es que… | Beanters</title>
-<meta name="description" content="Serie «Lo que pasa es que…» de Luis Felipe Ariza Vesga: Kubernetes explicado con analogías cotidianas, en español y en inglés. Fundamentos, administración, desarrollo y seguridad.">
+<title>Lo que pasa es que…: libros de nube, IA y telecomunicaciones | Beanters</title>
+<meta name="description" content="Serie «Lo que pasa es que…» de Luis Felipe Ariza Vesga: temas de la nube, la inteligencia artificial y las telecomunicaciones explicados con historias cotidianas, en español y en inglés. Cuatro libros de Kubernetes ya están en Amazon; los demás llegarán próximamente.">
 <meta name="author" content="Luis Felipe Ariza Vesga">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
@@ -17,8 +17,8 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Beanters">
-<meta property="og:title" content="«Lo que pasa es que…»: libros de Kubernetes">
-<meta property="og:description" content="Kubernetes explicado con analogías cotidianas, en español y en inglés. Cuatro libros publicados: fundamentos, administración, desarrollo y seguridad.">
+<meta property="og:title" content="«Lo que pasa es que…»: nube, IA y telecomunicaciones">
+<meta property="og:description" content="Temas de la nube, la inteligencia artificial y las telecomunicaciones explicados con historias cotidianas, en español y en inglés. Cuatro libros de Kubernetes ya están en Amazon; los demás llegarán próximamente.">
 <meta property="og:url" content="https://beanters.com/books/">
 <meta property="og:image" content="https://beanters.com/books/assets/covers/kcna-kcsa-cloud-native-and-security-associate-es.jpg">
 <meta property="og:locale" content="es_ES">
@@ -29,8 +29,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400&display=swap">
 <link rel="stylesheet" href="/assets/site/site.css?v=20261031a">
-<link rel="stylesheet" href="/books/assets/css/books.css?v=20261126a">
-<link rel="stylesheet" href="/books/assets/hero/story.css?v=20261030d">
+<link rel="stylesheet" href="/books/assets/css/books.css?v=20261215b">
+<link rel="stylesheet" href="/books/assets/stage/stage.css?v=20261215e">
 <link rel="stylesheet" href="/assets/site/detail.css?v=20261126a">
 
 <script>
@@ -48,8 +48,7 @@
 <script type="importmap">
 {
   "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.min.js",
-    "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.js": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.min.js"
+    "three": "/assets/vendor/three-0.186.1/three.module.min.js"
   }
 }
 </script>
@@ -405,43 +404,82 @@
 
 <main id="main">
 
-  <!-- HERO: self-contained module in assets/hero/ (story.css, story.js, scene.js, geometry.js).
-       WebGL scroll story on capable desktops, SVG ink story everywhere else. -->
-  <section class="story" id="hero" data-story data-layer="-1" aria-labelledby="hero-title">
-    <div class="story__intro">
-      <p class="hero__by" data-i18n="heroBy">Una serie de Luis Felipe Ariza Vesga</p>
-      <h1 id="hero-title" class="hero__title" data-i18n="heroTitle">«Lo que pasa es que…»</h1>
-      <p class="hero__lede" data-i18n="heroLede">Kubernetes explicado con analogías de la vida cotidiana. Cada concepto técnico se cuenta con una historia que cualquiera reconoce, y cada mecanismo se contrasta con la documentación oficial.</p>
-      <p class="hero__facts" data-i18n="heroFacts">Cuatro libros publicados, en español y en inglés: fundamentos, administración, desarrollo y seguridad.</p>
-      <div class="hero__cta">
-        <a class="btn btn--primary" href="#coleccion" data-i18n="ctaCollection">Ver la colección</a>
-        <a class="btn btn--quiet" id="hero-sample" href="/books/samples/lo-que-pasa-es-que-kubernetes-es-sample.pdf" data-i18n="ctaSample">Leer el capítulo 1 gratis (PDF)</a>
-      </div>
-    </div>
-    <div class="story__track">
-      <div class="story__pin">
-        <div class="story__stage">
-          <div class="story__poster"><div class="story__paper"><div class="story__drawing"></div></div></div>
-          <canvas aria-hidden="true"></canvas>
-          <div class="story__page" aria-live="polite"></div>
-        </div>
-        <div class="capsule-wrap"><div class="capsule" role="group" aria-label="Recorrido por la serie"></div></div>
-      </div>
-      <ol class="story__steps">
-        <li class="story-step" id="story-step-0" data-step="0" style="--hue:#a3472a;--hue-l:#e08a62"><p class="story-step__topic"><i aria-hidden="true">1</i>Fundamentos</p><h2 class="story-step__title">Lo que pasa es que Kubernetes</h2><p class="story-step__line">Primero el contorno: qué es un clúster y cómo encajan sus piezas.</p><a class="story-step__link" href="#kubernetes" data-goto="kubernetes">Ver el libro</a></li>
-        <li class="story-step" id="story-step-1" data-step="1" style="--hue:#2f6a9a;--hue-l:#7fb2de"><p class="story-step__topic"><i aria-hidden="true">2</i>Administrar</p><h2 class="story-step__title">Lo que pasa es que administrar Kubernetes</h2><p class="story-step__line">Después, el plano de control y los nodos: operar y mantener el clúster.</p><a class="story-step__link" href="#administrar" data-goto="administrar">Ver el libro</a></li>
-        <li class="story-step" id="story-step-2" data-step="2" style="--hue:#8c6420;--hue-l:#d9a650"><p class="story-step__topic"><i aria-hidden="true">3</i>Desarrollar</p><h2 class="story-step__title">Lo que pasa es que desarrollar en Kubernetes</h2><p class="story-step__line">Luego las cargas: pods y Deployments que llevan sus aplicaciones al clúster.</p><a class="story-step__link" href="#desarrollar" data-goto="desarrollar">Ver el libro</a></li>
-        <li class="story-step" id="story-step-3" data-step="3" style="--hue:#5b7535;--hue-l:#9cbc6c"><p class="story-step__topic"><i aria-hidden="true">4</i>Asegurar</p><h2 class="story-step__title">Lo que pasa es que asegurar Kubernetes</h2><p class="story-step__line">Por último, las cercas: políticas y controles que protegen cada capa.</p><a class="story-step__link" href="#asegurar" data-goto="asegurar">Ver el libro</a></li>
-      </ol>
-    </div>
+  <!-- stage:start -->
+  <section class="opening" id="hero" aria-labelledby="hero-title">
+    <h1 class="sr-only" id="hero-title">Lo que pasa es que lo difícil se entiende con lo de todos los días.</h1>
+    <iframe class="opening__frame" title="Apertura: tres cabezas con un agujero negro, de las que caen los libros de la serie" src="/books/assets/opening/index.html?v=20261215a" data-opening></iframe>
+    <noscript><p class="sr-only">Cloud-native, AI-native y Telco: tres temas, una serie.</p></noscript>
   </section>
+  <div class="stage" id="stage" data-stage data-mode="still">
+    <script>
+      /* Live mode only where it can run: no reduced motion, a tall enough window and WebGL2. Everything else keeps the still layout. */
+      (function () {
+        try {
+          if (!matchMedia("(prefers-reduced-motion: reduce)").matches && innerHeight >= 640 && document.createElement("canvas").getContext("webgl2"))
+            document.getElementById("stage").setAttribute("data-mode", "live");
+        } catch (e) {}
+      })();
+    </script>
+    <span class="stage__anchor" id="temas"></span>
+    <div class="stage__pin">
+      <canvas class="stage__canvas" aria-hidden="true"></canvas>
+      <section class="s1" aria-hidden="true">
+        <div class="s1__title">
+          <span class="sr-only" data-copy="hero.title_sr">Lo que pasa es que: temas técnicos contados con historias cotidianas</span>
+          <span class="s1__vis" aria-hidden="true">
+            <span class="s1__prefix" data-copy="hero.prefix">Lo que pasa<span class="s1__br"> </span>es que</span>
+            <span class="s1__slot"><span class="s1__word"><i>(</i><span data-word>Kubernetes</span><i>)</i></span></span>
+          </span>
+        </div>
+        <div class="zone" data-zone="hero">
+          <a class="s1__front" tabindex="-1" aria-hidden="true" href="#kubernetes"></a>
+          <img class="s1__still" data-q="-2" loading="lazy" src="/books/assets/covers/atr-comico-es-256.webp" alt="" width="256" height="329" style="--r:0.7781"><img class="s1__still" data-q="-1" loading="lazy" src="/books/assets/covers/afcn-comico-es-256.webp" alt="" width="256" height="329" style="--r:0.7781"><img class="s1__still" data-q="0" loading="lazy" src="/books/assets/covers/kcna-kcsa-cloud-native-and-security-associate-es-256.webp" alt="" width="256" height="410" style="--r:0.6244"><img class="s1__still" data-q="1" loading="lazy" src="/books/assets/covers/lfcs-comico-es-256.webp" alt="" width="256" height="329" style="--r:0.7781"><img class="s1__still" data-q="2" loading="lazy" src="/books/assets/covers/cgoa-comico-es-256.webp" alt="" width="256" height="329" style="--r:0.7781">
+        </div>
+        <div class="zone" data-zone="ring"></div>
+        <div class="s1__foot">
+          <p class="s1__lede" data-copy="hero.lede">Cada tema técnico, explicado con una historia que usted ya conoce.</p>
+          <div class="s1__cta"><a class="btn btn--primary" href="#coleccion" data-copy="hero.cta_collection">Ver la colección</a>
+            <a class="btn btn--quiet" id="hero-sample" href="/books/samples/lo-que-pasa-es-que-kubernetes-es-sample.pdf" data-copy="hero.cta_sample">Capítulo 1 gratis</a></div>
+        </div>
+      </section>
+      <section class="s2" aria-labelledby="topics-title">
+        <h2 class="s2__title" id="topics-title" data-copy="topics.title">Tres temas, una serie</h2>
+        <ol class="s2__list">
+        <li class="tp" data-topic="cloud">
+          <h3 class="tp__name"><button type="button" class="tp__btn" data-topic-go="cloud"><i aria-hidden="true">(</i><span data-copy="topics.cloud.name">Cloud-native</span><i aria-hidden="true">)</i></button><span class="tp__n">19</span></h3>
+          <p class="tp__line" data-copy="topics.cloud.line">Contenedores, Kubernetes y la nube: cómo se arman y se cuidan las aplicaciones.</p>
+          <ul class="tp__books"><li><a class="bk" data-book="kcna" href="#kubernetes"><img class="bk__img" loading="lazy" src="/books/assets/covers/kcna-kcsa-cloud-native-and-security-associate-es-256.webp" alt="" width="256" height="410" style="--r:0.6244"><span class="bk__t">Kubernetes</span><span class="bk__lab"></span></a></li><li><a class="bk" data-book="cka" href="#administrar"><img class="bk__img" loading="lazy" src="/books/assets/covers/cka-comico-es-256.webp" alt="" width="256" height="410" style="--r:0.6244"><span class="bk__t">administrar Kubernetes</span><span class="bk__lab"></span></a></li><li><a class="bk" data-book="ckad" href="#desarrollar"><img class="bk__img" loading="lazy" src="/books/assets/covers/ckad-comico-es-256.webp" alt="" width="256" height="410" style="--r:0.6244"><span class="bk__t">desarrollar en Kubernetes</span><span class="bk__lab"></span></a></li><li><a class="bk" data-book="cks" href="#asegurar"><img class="bk__img" loading="lazy" src="/books/assets/covers/cks-comico-es-256.webp" alt="" width="256" height="410" style="--r:0.6244"><span class="bk__t">asegurar Kubernetes</span><span class="bk__lab"></span></a></li><li><a class="bk" data-book="ckne" href="#redes"><img class="bk__img" loading="lazy" src="/books/assets/covers/ckne-comico-es-256.webp" alt="" width="256" height="410" style="--r:0.6244"><span class="bk__t">la red de Kubernetes</span><span class="bk__state" data-copy="state.new">Nuevo</span><span class="bk__lab"></span></a></li><li><a class="bk" data-book="cgoa-comico" href="#cgoa-comico"><img class="bk__img" loading="lazy" src="/books/assets/covers/cgoa-comico-es-256.webp" alt="" width="256" height="329" style="--r:0.7781"><span class="bk__t">GitOps</span><span class="bk__state" data-copy="state.preparing">Próximamente</span><span class="bk__lab"></span></a></li><li><a class="bk" data-book="kca-comico" href="#kca-comico"><img class="bk__img" loading="lazy" src="/books/assets/covers/kca-comico-es-256.webp" alt="" width="256" height="329" style="--r:0.7781"><span class="bk__t">Kyverno</span><span class="bk__state" data-copy="state.preparing">Próximamente</span><span class="bk__lab"></span></a></li><li><a class="bk" data-book="lfcs-comico" href="#lfcs-comico"><img class="bk__img" loading="lazy" src="/books/assets/covers/lfcs-comico-es-256.webp" alt="" width="256" height="329" style="--r:0.7781"><span class="bk__t">Linux</span><span class="bk__state" data-copy="state.preparing">Próximamente</span><span class="bk__lab"></span></a></li><li><a class="bk" data-book="pca-comico" href="#pca-comico"><img class="bk__img" loading="lazy" src="/books/assets/covers/pca-comico-es-256.webp" alt="" width="256" height="329" style="--r:0.7781"><span class="bk__t">Prometheus</span><span class="bk__state" data-copy="state.preparing">Próximamente</span><span class="bk__lab"></span></a></li><li><a class="bk" data-book="ica-comico" href="#ica-comico"><img class="bk__img" loading="lazy" src="/books/assets/covers/ica-comico-es-256.webp" alt="" width="256" height="329" style="--r:0.7781"><span class="bk__t">Istio</span><span class="bk__state" data-copy="state.preparing">Próximamente</span><span class="bk__lab"></span></a></li><li><a class="bk" data-book="cca-comico" href="#cca-comico"><img class="bk__img" loading="lazy" src="/books/assets/covers/cca-comico-es-256.webp" alt="" width="256" height="329" style="--r:0.7781"><span class="bk__t">Cilium</span><span class="bk__state" data-copy="state.preparing">Próximamente</span><span class="bk__lab"></span></a></li><li><a class="bk" data-book="capa-comico" href="#capa-comico"><img class="bk__img" loading="lazy" src="/books/assets/covers/capa-comico-es-256.webp" alt="" width="256" height="329" style="--r:0.7781"><span class="bk__t">Argo</span><span class="bk__state" data-copy="state.preparing">Próximamente</span><span class="bk__lab"></span></a></li><li><a class="bk" data-book="cba-comico" href="#cba-comico"><img class="bk__img" loading="lazy" src="/books/assets/covers/cba-comico-es-256.webp" alt="" width="256" height="329" style="--r:0.7781"><span class="bk__t">Backstage</span><span class="bk__state" data-copy="state.preparing">Próximamente</span><span class="bk__lab"></span></a></li><li><a class="bk" data-book="otca-comico" href="#otca-comico"><img class="bk__img" loading="lazy" src="/books/assets/covers/otca-comico-es-256.webp" alt="" width="256" height="329" style="--r:0.7781"><span class="bk__t">OpenTelemetry</span><span class="bk__state" data-copy="state.preparing">Próximamente</span><span class="bk__lab"></span></a></li><li><a class="bk" data-book="iac-comico" href="#iac-comico"><img class="bk__img" loading="lazy" src="/books/assets/covers/iac-comico-es-256.webp" alt="" width="256" height="329" style="--r:0.7781"><span class="bk__t">la infraestructura como código</span><span class="bk__state" data-copy="state.preparing">Próximamente</span><span class="bk__lab"></span></a></li><li><a class="bk" data-book="canonical-telco-comico" href="#canonical-telco-comico"><img class="bk__img" loading="lazy" src="/books/assets/covers/canonical-telco-comico-es-256.webp" alt="" width="256" height="329" style="--r:0.7781"><span class="bk__t">la nube privada de telco</span><span class="bk__state" data-copy="state.preparing">Próximamente</span><span class="bk__lab"></span></a></li><li><a class="bk" data-book="afcn-comico" href="#afcn-comico"><img class="bk__img" loading="lazy" src="/books/assets/covers/afcn-comico-es-256.webp" alt="" width="256" height="329" style="--r:0.7781"><span class="bk__t">la IA en la nube nativa</span><span class="bk__state" data-copy="state.preparing">Próximamente</span><span class="bk__lab"></span></a></li><li><a class="bk" data-book="aiko-comico" href="#aiko-comico"><img class="bk__img" loading="lazy" src="/books/assets/covers/aiko-comico-es-256.webp" alt="" width="256" height="329" style="--r:0.7781"><span class="bk__t">la IA que opera Kubernetes</span><span class="bk__state" data-copy="state.preparing">Próximamente</span><span class="bk__lab"></span></a></li><li><a class="bk" data-book="atr-comico" href="#atr-comico"><img class="bk__img" loading="lazy" src="/books/assets/covers/atr-comico-es-256.webp" alt="" width="256" height="329" style="--r:0.7781"><span class="bk__t">los Agentes Telco</span><span class="bk__state" data-copy="state.preparing">Próximamente</span><span class="bk__lab"></span></a></li></ul>
+        </li>
+        <li class="tp" data-topic="ai">
+          <h3 class="tp__name"><button type="button" class="tp__btn" data-topic-go="ai"><i aria-hidden="true">(</i><span data-copy="topics.ai.name">AI-native</span><i aria-hidden="true">)</i></button><span class="tp__n">5</span></h3>
+          <p class="tp__line" data-copy="topics.ai.line">Inteligencia artificial y agentes: cómo se construyen y se usan en el trabajo.</p>
+          <ul class="tp__books"><li><a class="bk" data-book="afcn-comico" href="#afcn-comico"><img class="bk__img" loading="lazy" src="/books/assets/covers/afcn-comico-es-256.webp" alt="" width="256" height="329" style="--r:0.7781"><span class="bk__t">la IA en la nube nativa</span><span class="bk__story">La droguería del barrio y el dependiente que prepara solo cada fórmula.</span><span class="bk__state" data-copy="state.preparing">Próximamente</span><span class="bk__lab"></span></a></li><li><a class="bk" data-book="aiko-comico" href="#aiko-comico"><img class="bk__img" loading="lazy" src="/books/assets/covers/aiko-comico-es-256.webp" alt="" width="256" height="329" style="--r:0.7781"><span class="bk__t">la IA que opera Kubernetes</span><span class="bk__story">Una clínica veterinaria: el paciente que no habla y los auxiliares que lo examinan.</span><span class="bk__state" data-copy="state.preparing">Próximamente</span><span class="bk__lab"></span></a></li><li><a class="bk" data-book="atr-comico" href="#atr-comico"><img class="bk__img" loading="lazy" src="/books/assets/covers/atr-comico-es-256.webp" alt="" width="256" height="329" style="--r:0.7781"><span class="bk__t">los Agentes Telco</span><span class="bk__story">Una panadería de dos sedes y el aprendiz que por fin entiende la receta.</span><span class="bk__state" data-copy="state.preparing">Próximamente</span><span class="bk__lab"></span></a></li><li><a class="bk" data-book="aft-comico" href="#aft-comico"><img class="bk__img" loading="lazy" src="/books/assets/covers/aft-comico-es-256.webp" alt="" width="256" height="329" style="--r:0.7781"><span class="bk__t">la IA en telco</span><span class="bk__story">Una empresa familiar de buses: el chofer, el copiloto, la radio y el garaje.</span><span class="bk__state" data-copy="state.preparing">Próximamente</span><span class="bk__lab"></span></a></li><li><a class="bk" data-book="aef-comico" href="#aef-comico"><img class="bk__img" loading="lazy" src="/books/assets/covers/aef-comico-es-256.webp" alt="" width="256" height="329" style="--r:0.7781"><span class="bk__t">la ingeniería agéntica</span><span class="bk__story">Una remodelación con un maestro de obra, su libreta y una cuadrilla por oficios.</span><span class="bk__state" data-copy="state.preparing">Próximamente</span><span class="bk__lab"></span></a></li></ul>
+        </li>
+        <li class="tp" data-topic="telco">
+          <h3 class="tp__name"><button type="button" class="tp__btn" data-topic-go="telco"><i aria-hidden="true">(</i><span data-copy="topics.telco.name">Telco</span><i aria-hidden="true">)</i></button><span class="tp__n">3</span></h3>
+          <p class="tp__line" data-copy="topics.telco.line">Redes móviles y 5G: cómo llega una llamada o un dato hasta su teléfono.</p>
+          <ul class="tp__books"><li><a class="bk" data-book="canonical-telco-comico" href="#canonical-telco-comico"><img class="bk__img" loading="lazy" src="/books/assets/covers/canonical-telco-comico-es-256.webp" alt="" width="256" height="329" style="--r:0.7781"><span class="bk__t">la nube privada de telco</span><span class="bk__story">Un barrio que construye su propio acueducto en vez de pagarle a la ciudad.</span><span class="bk__state" data-copy="state.preparing">Próximamente</span><span class="bk__lab"></span></a></li><li><a class="bk" data-book="atr-comico" href="#atr-comico"><img class="bk__img" loading="lazy" src="/books/assets/covers/atr-comico-es-256.webp" alt="" width="256" height="329" style="--r:0.7781"><span class="bk__t">los Agentes Telco</span><span class="bk__story">Una panadería de dos sedes y el aprendiz que por fin entiende la receta.</span><span class="bk__state" data-copy="state.preparing">Próximamente</span><span class="bk__lab"></span></a></li><li><a class="bk" data-book="aft-comico" href="#aft-comico"><img class="bk__img" loading="lazy" src="/books/assets/covers/aft-comico-es-256.webp" alt="" width="256" height="329" style="--r:0.7781"><span class="bk__t">la IA en telco</span><span class="bk__story">Una empresa familiar de buses: el chofer, el copiloto, la radio y el garaje.</span><span class="bk__state" data-copy="state.preparing">Próximamente</span><span class="bk__lab"></span></a></li></ul>
+        </li>
+        <li class="tp" data-topic="meet">
+          <h3 class="tp__name"><button type="button" class="tp__btn" data-topic-go="meet"><i aria-hidden="true">(</i><span data-copy="topics.meet.name">Donde se cruzan</span><i aria-hidden="true">)</i></button><span class="tp__n">5</span></h3>
+          <p class="tp__line" data-copy="topics.meet.line">La IA dentro de la nube y de las redes, y el libro que une los tres temas.</p>
+          <ul class="tp__books"><li><a class="bk" data-book="canonical-telco-comico" href="#canonical-telco-comico"><img class="bk__img" loading="lazy" src="/books/assets/covers/canonical-telco-comico-es-256.webp" alt="" width="256" height="329" style="--r:0.7781"><span class="bk__t">la nube privada de telco</span><span class="bk__story">Un barrio que construye su propio acueducto en vez de pagarle a la ciudad.</span><span class="bk__state" data-copy="state.preparing">Próximamente</span><span class="bk__lab"><span class="nb">Cloud-native</span> + Telco</span></a></li><li><a class="bk" data-book="afcn-comico" href="#afcn-comico"><img class="bk__img" loading="lazy" src="/books/assets/covers/afcn-comico-es-256.webp" alt="" width="256" height="329" style="--r:0.7781"><span class="bk__t">la IA en la nube nativa</span><span class="bk__story">La droguería del barrio y el dependiente que prepara solo cada fórmula.</span><span class="bk__state" data-copy="state.preparing">Próximamente</span><span class="bk__lab"><span class="nb">Cloud-native</span> + <span class="nb">AI-native</span></span></a></li><li><a class="bk" data-book="aiko-comico" href="#aiko-comico"><img class="bk__img" loading="lazy" src="/books/assets/covers/aiko-comico-es-256.webp" alt="" width="256" height="329" style="--r:0.7781"><span class="bk__t">la IA que opera Kubernetes</span><span class="bk__story">Una clínica veterinaria: el paciente que no habla y los auxiliares que lo examinan.</span><span class="bk__state" data-copy="state.preparing">Próximamente</span><span class="bk__lab"><span class="nb">Cloud-native</span> + <span class="nb">AI-native</span></span></a></li><li><a class="bk" data-book="atr-comico" href="#atr-comico"><img class="bk__img" loading="lazy" src="/books/assets/covers/atr-comico-es-256.webp" alt="" width="256" height="329" style="--r:0.7781"><span class="bk__t">los Agentes Telco</span><span class="bk__story">Una panadería de dos sedes y el aprendiz que por fin entiende la receta.</span><span class="bk__state" data-copy="state.preparing">Próximamente</span><span class="bk__lab">Los tres temas</span></a></li><li><a class="bk" data-book="aft-comico" href="#aft-comico"><img class="bk__img" loading="lazy" src="/books/assets/covers/aft-comico-es-256.webp" alt="" width="256" height="329" style="--r:0.7781"><span class="bk__t">la IA en telco</span><span class="bk__story">Una empresa familiar de buses: el chofer, el copiloto, la radio y el garaje.</span><span class="bk__state" data-copy="state.preparing">Próximamente</span><span class="bk__lab"><span class="nb">AI-native</span> + Telco</span></a></li></ul>
+        </li>
+        </ol>
+        <p class="s2__cap" aria-hidden="true"></p>
+        <div class="zone" data-zone="topics"></div>
+      </section>
+      <button type="button" class="stage__still" data-still aria-pressed="false" title="Detener el movimiento de la página"><span data-copy="still.label">Quieto</span></button>
+    </div>
+  </div>
+  <!-- stage:end -->
 
   <section class="section" id="coleccion" aria-labelledby="col-title">
     <div class="wrap">
       <div class="section__head">
         <div>
           <h2 id="col-title" data-i18n="colTitle">La colección</h2>
-          <p class="section__sub" data-i18n="colSub">Los libros en color ya están en Amazon, en español y en inglés, salvo los marcados «Nuevo», que llegan pronto. Los demás se publicarán más adelante.</p>
+          <p class="section__sub" data-i18n="colSub">Cuatro libros ya están en Amazon, en español y en inglés. El marcado «Nuevo» llega pronto a Amazon. Los demás llegarán próximamente.</p>
         </div>
         <div class="seg" role="tablist" aria-label="Vista de la colección" data-i18n-attr="aria-label:viewGroup">
           <button type="button" role="tab" id="tab-shelf" aria-controls="panel-shelf" aria-selected="true" data-i18n="tabShelf">Estante</button>
@@ -452,12 +490,17 @@
       <div id="panel-shelf" role="tabpanel" aria-labelledby="tab-shelf" tabindex="0">
         <div class="shelf-panel">
           <div class="shelf" id="shelf"></div>
-          <p class="shelf__hint" data-i18n="shelfHint">Los lomos de color ya están en Amazon, salvo los marcados «Nuevo», que llegan pronto; los pálidos se publicarán más adelante. Elija un lomo para ver su portada y su edición.</p>
+          <p class="shelf__hint" data-i18n="shelfHint">Elija un lomo para ver su portada y su edición. Los cuatro de Amazon tienen enlace de compra; los pálidos llegarán próximamente.</p>
           <div class="shelf__detail" id="shelf-detail"></div>
         </div>
       </div>
       <div id="panel-list" role="tabpanel" aria-labelledby="tab-list" tabindex="0" hidden>
         <div class="collection" id="collection"></div>
+      </div>
+
+      <div class="also" id="also" aria-labelledby="also-title">
+        <h3 class="also__title" id="also-title" data-i18n="alsoTitle">También de Luis</h3>
+        <div class="also__item" id="also-item"></div>
       </div>
 
       <noscript>
@@ -524,7 +567,7 @@
         <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M11 8v16h5.4c3.3 0 5.6-1.8 5.6-4.7 0-2-1.2-3.4-3-3.9 1.4-.6 2.3-1.8 2.3-3.4C21.3 9.5 19.3 8 16.2 8H11Z" fill="var(--nav-mark-ink)"/><circle cx="24.5" cy="24.5" r="2.5" fill="var(--cyan)"/></svg>
         <span>Beanters</span>
       </a>
-      <p class="footer__note" data-i18n="footNote">Las muestras gratuitas contienen solo el capítulo 1. Los libros publicados se venden completos en Amazon; los demás aún no están a la venta.</p>
+      <p class="footer__note" data-i18n="footNote">Las muestras gratuitas contienen solo el capítulo 1. Los cuatro libros de Amazon se venden completos; los demás llegarán próximamente.</p>
     </div>
     <nav class="footer__col" aria-label="Sitio" data-i18n-attr="aria-label:footSite">
       <h2 data-i18n="footSite">Sitio</h2>
@@ -551,10 +594,21 @@
   </div>
 </footer>
 
-<script src="/books/assets/js/books-data.js?v=20261126a"></script>
-<script src="/books/assets/js/catalog.js?v=20261126a"></script>
+<script src="/books/assets/js/books-data.js?v=20261215a"></script>
+<script src="/books/assets/js/catalog.js?v=20261215c"></script>
 <script src="/assets/site/counter.js?v=20261031a" defer></script>
-<script src="/books/assets/hero/geometry.js"></script>
-<script src="/books/assets/hero/story.js?v=20261126a"></script>
+<script>
+  /* The opening lives in an iframe: when the theme switch changes the page theme, give it the same theme (it picks its photo at load). */
+  (function () {
+    var f = document.querySelector("[data-opening]"); if (!f) return;
+    var cur = document.documentElement.getAttribute("data-theme");
+    new MutationObserver(function () {
+      var t = document.documentElement.getAttribute("data-theme");
+      if (t === cur) return; cur = t;
+      var u = new URL(f.getAttribute("src"), location.href); u.searchParams.set("theme", t || "dark"); f.setAttribute("src", u.pathname + u.search);
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  })();
+</script>
+<script type="module" src="/books/assets/stage/stage.js?v=20261215b"></script>
 </body>
 </html>

@@ -1,0 +1,60 @@
+{
+  "es": {
+    "hero": {
+      "prefix": "Lo que pasa es que",
+      "title_sr": "Lo que pasa es que: temas técnicos contados con historias cotidianas",
+      "lede": "Cada tema técnico, explicado con una historia que usted ya conoce.",
+      "cta_collection": "Ver la colección",
+      "cta_sample": "Capítulo 1 gratis"
+    },
+    "arc": { "line": "Un animal desaparecido en cada portada." },
+    "topics": {
+      "title": "Tres temas, una serie",
+      "cloud": { "name": "Cloud-native", "line": "Contenedores, Kubernetes y la nube: cómo se arman y se cuidan las aplicaciones." },
+      "ai": { "name": "AI-native", "line": "Inteligencia artificial y agentes: cómo se construyen y se usan en el trabajo." },
+      "telco": { "name": "Telco", "line": "Redes móviles y 5G: cómo llega una llamada o un dato hasta su teléfono." },
+      "meet": { "name": "Donde se cruzan", "line": "La IA dentro de la nube y de las redes, y el libro que une los tres temas." }
+    },
+    "labels": {
+      "cloud_ai": "Cloud-native + AI-native",
+      "ai_telco": "AI-native + Telco",
+      "cloud_telco": "Cloud-native + Telco",
+      "all": "Los tres temas"
+    },
+    "state": { "preparing": "Próximamente", "new": "Nuevo" },
+    "still": {
+      "label": "Quieto",
+      "turn_on": "Detener el movimiento de la página",
+      "turn_off": "Activar el movimiento de la página"
+    }
+  },
+  "en": {
+    "hero": {
+      "prefix": "Here’s What’s Actually Going On with",
+      "title_sr": "Here’s What’s Actually Going On with: technical topics told as everyday stories",
+      "lede": "Every technical topic, explained with a story you already know.",
+      "cta_collection": "See the collection",
+      "cta_sample": "Chapter 1 free"
+    },
+    "arc": { "line": "A vanished animal on every cover." },
+    "topics": {
+      "title": "Three topics, one series",
+      "cloud": { "name": "Cloud-native", "line": "Containers, Kubernetes and the cloud: how apps are built and looked after." },
+      "ai": { "name": "AI-native", "line": "Artificial intelligence and agents: how they are built and used at work." },
+      "telco": { "name": "Telco", "line": "Mobile networks and 5G: how a call or a piece of data reaches your phone." },
+      "meet": { "name": "Where they meet", "line": "AI inside the cloud and the networks, and the book that joins all three." }
+    },
+    "labels": {
+      "cloud_ai": "Cloud-native + AI-native",
+      "ai_telco": "AI-native + Telco",
+      "cloud_telco": "Cloud-native + Telco",
+      "all": "All three topics"
+    },
+    "state": { "preparing": "Coming soon", "new": "New" },
+    "still": {
+      "label": "Still",
+      "turn_on": "Stop the page motion",
+      "turn_off": "Turn the page motion on"
+    }
+  }
+}
