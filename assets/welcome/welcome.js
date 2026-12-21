@@ -560,6 +560,8 @@ function start() {
 /* After the page has loaded and painted, in an idle slot. */
 function later() {
   const go = () => (window.requestIdleCallback ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 300));
-  if (document.readyState === "complete") go(); else addEventListener("load", go, { once: true });
+  /* In the holiday season the fireworks card (assets/fiestas) goes first. */
+  const turn = () => (window.__fiestas && !window.__fiestas.done ? addEventListener("fiestas:end", go, { once: true }) : go());
+  if (document.readyState === "complete") turn(); else addEventListener("load", turn, { once: true });
 }
 later();

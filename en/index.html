@@ -535,6 +535,17 @@
 <script src="/assets/site/site.js?v=20261103b"></script>
 <script src="/assets/site/counter.js?v=20261031a" defer></script>
 <script type="module" src="/assets/figures/areas/areas.js?v=20261030b"></script>
-<script type="module" src="/assets/welcome/welcome.js?v=20261030e"></script>
+<script>
+  /* Holiday fireworks: only from 1 December to 6 January (or with ?navidad=1). Nothing is downloaded otherwise. */
+  (function () {
+    var d = new Date(), m = d.getMonth();
+    if (!(m === 11 || (m === 0 && d.getDate() <= 6) || /[?&]navidad=/.test(location.search))) return;
+    window.__fiestas = { tema: "telco" };
+    var s = document.createElement("script"); s.type = "module"; s.src = "/assets/fiestas/fiestas.js?v=20261221b";
+    s.onerror = function () { window.__fiestas.done = true; dispatchEvent(new Event("fiestas:end")); };
+    document.head.appendChild(s);
+  })();
+</script>
+<script type="module" src="/assets/welcome/welcome.js?v=20261221a"></script>
 </body>
 </html>
