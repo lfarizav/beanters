@@ -211,6 +211,8 @@ def head_fixes(s, es_url, en_url):
 
 
 def fix_toggle(s):
+    for es, en in (("Cambiar a tema oscuro", "Switch to dark theme"), ("Abrir menú", "Open menu"), ("Idioma de la página", "Page language"), ("Beanters, inicio", "Beanters, home")):
+        s = s.replace('aria-label="%s"' % es, 'aria-label="%s"' % en)
     s = s.replace('data-set-lang="es" aria-pressed="true"', 'data-set-lang="es" aria-pressed="false"')
     return s.replace('data-set-lang="en" aria-pressed="false"', 'data-set-lang="en" aria-pressed="true"')
 

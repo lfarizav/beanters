@@ -18,7 +18,7 @@
 .ar-pin[data-side="r"] { --tx: calc(-100% + 14px); align-items: flex-end; }
 .ar-pin[data-side="r"] i { margin-right: 13px; }
 .ar-pin[data-on] { opacity: 1; }
-.ar-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 36px; margin-top: 2px; padding: 0 calc(clamp(24px, 3.4vw, 40px) * 0.45); }
+.ar-bar { display: flex; align-items: center; justify-content: flex-end; gap: 10px; min-height: 36px; margin-top: 2px; padding: 0 calc(clamp(24px, 3.4vw, 40px) * 0.45); }
 .ar .ar-cap { margin: 0; font-family: var(--sans, system-ui); font-size: 13px; line-height: 1.35; color: var(--muted); min-width: 0; }
 .ar .ar-cap b { font-weight: 650; color: var(--link); font-variant-numeric: tabular-nums; margin-right: 2px; }
 .ar-pause { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: var(--r-pill, 999px); background: var(--track); color: var(--muted); cursor: pointer; }

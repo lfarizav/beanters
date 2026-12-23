@@ -40,10 +40,9 @@
   background: var(--surface); transform: rotate(45deg);
   box-shadow: 1px -1px 0 0 var(--hairline);
 }
-.bw-bubble[data-who="drone"] { font-weight: 600; }
 
 .bw-close {
-  position: absolute; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%;
+  position: absolute; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
   display: grid; place-items: center; cursor: pointer; pointer-events: auto;
   background: var(--surface); color: var(--muted);
   box-shadow: var(--sh-card), 0 0 0 1px var(--hairline);

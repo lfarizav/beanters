@@ -20,4 +20,4 @@
 .sf-dial button[aria-pressed="true"]{background:var(--anatomy-strong);color:var(--anatomy-card);border-color:var(--anatomy-strong)}
 .sf-dial button:focus-visible{outline:2px solid var(--anatomy-lit);outline-offset:2px}
 .sf-idea{margin:8px 0 0;text-align:center;color:var(--anatomy-strong);font-size:15px;line-height:1.5;min-height:1.6em}
-@media (max-width:639px){.sf-card{padding:36px 8px 32px}.sf-dial{display:none}.sf [data-corner="hint"],.sf [data-corner="readout"]{display:none}.sf [data-corner="title"]{max-width:62%;overflow:hidden;text-overflow:ellipsis}}
+@media (max-width:639px){.sf-card{padding:52px 8px 32px}.sf-dial{display:none}.sf [data-corner="hint"],.sf [data-corner="readout"]{display:none}.sf [data-corner="title"]{max-width:62%;white-space:normal;text-align:right;line-height:1.35}}

@@ -32,17 +32,17 @@ BANNED = [("\u2014", "em-dash"), ("h" + "eritage", "internal project name")]
 
 SCHEMA = {
     "novedades": {
-        "required": ["id", "category", "date", "title", "summary", "source_url", "source_name", "verified_on"],
+        "required": ["id", "category", "date", "title", "summary", "verified_on"],
         "bilingual": ["title", "summary"],
-        "optional": ["label", "highlights"],
+        "optional": ["source_url", "source_name", "label", "highlights"],
         "dates": ["date", "verified_on"],
         "urls": ["source_url"],
         "sort": lambda it: (str(it.get("date", "")), str(it.get("id", ""))),
     },
     "labs": {
-        "required": ["book_id", "title", "series", "published_on_amazon", "labs_repo", "repo_updated_at", "lab_count", "is_new"],
+        "required": ["book_id", "title", "series", "published_on_amazon", "repo_updated_at", "lab_count", "is_new"],
         "bilingual": ["title"],
-        "optional": ["amazon_url", "explorer_url"],
+        "optional": ["labs_repo", "amazon_url", "explorer_url"],
         "internal": ["evidence"],
         "dates": ["repo_updated_at"],
         "urls": ["labs_repo", "amazon_url", "explorer_url"],

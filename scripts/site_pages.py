@@ -30,8 +30,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://beanters.com"
-CSS_V = {"site": "20261223a", "pages": "20261030a", "detail": "20261126a"}
-JS_V = {"site": "20261223a", "counter": "20261031a"}
+CSS_V = {"site": "20261223d", "pages": "20261223d", "detail": "20261126a"}
+JS_V = {"site": "20261223c", "counter": "20261031a"}
 BOOKS_V = {"data": "20261103a", "catalog": "20261103a"}
 
 
@@ -87,7 +87,7 @@ PROFILE = json.loads(read("scripts/profile.json"))
 
 def tx(rel, key, lang):
     """The site's own sentence for key, in the requested language (raw HTML)."""
-    if rel == "index.html" and key in PROFILE[lang]:
+    if rel in (HOME, PRS) and key in PROFILE[lang]:
         return PROFILE[lang][key]
     if lang == "es":
         return es_text(rel, key)
@@ -114,52 +114,53 @@ BOOKS, BT = load_books()
 
 # slug -> data for talks and projects. Keys point at the existing pages' strings.
 TALKS = [
-    dict(slug="from-chaos-to-control", year="2026", ico="venue", venue="pm4", badge="pm5", abs="pm6", pills="pm7",
+    dict(slug="from-chaos-to-control", year="2026", ico="venue", venue="pm4", badge="pm5", abs="pm6", short="pmS1",
          title="From Chaos to Control: A Prescription for Managing Apps on Private Cellular Networks",
-         tags=["KubeCon", "Kubernetes", "5G SA", "Helm", "FluxCD", "pm7", "Cloud native", "GitOps"],
          link=("https://raw.githubusercontent.com/lfarizav/techtalk-slides/main/kubecon%202026/FromChaostoControlAPrescriptionforManagingAppsonPrivateCellularNetworksLuisArizaBeanters.pdf", "pm8"),
-         doc_title={"es": "From Chaos to Control, KubeCon Europe 2026", "en": "From Chaos to Control, KubeCon Europe 2026"}),
-    dict(slug="cloud-native-platforms", year="2026", venue="pm10", abs="pm11",
+         doc_title={"es": "From Chaos to Control, KubeCon Europe 2026", "en": "From Chaos to Control at KubeCon Europe 2026"}),
+    # No slides button: the PDF is not in the slides repository (404). Add the link back when it is.
+    dict(slug="cloud-native-platforms", year="2026", venue="pm10", abs="pm11", short="pmS2",
          title="From Cloud-Native Apps to Cloud-Native Platforms",
-         tags=["pm12", "IDP", "GitOps", "pm13", "Cloud native"],
-         link=("https://raw.githubusercontent.com/lfarizav/techtalk-slides/main/kubecon%202026/2026-03-26_From%20Cloud-Native%20Apps%20to%20Cloud-Native%20Platforms.pdf", "pm14"),
-         doc_title={"es": "From Cloud-Native Apps to Cloud-Native Platforms", "en": "From Cloud-Native Apps to Cloud-Native Platforms"}),
+         link=None,
+         doc_title={"es": "Charla: de apps a plataformas cloud native", "en": "From Cloud-Native Apps to Platforms"}),
     dict(slug="kcd-colombia-2025", year="2025", venue_text={"es": "Kubernetes Community Days Colombia 2025 · Bogotá", "en": "Kubernetes Community Days Colombia 2025 · Bogotá"},
-         abs="pm16",
+         abs="pm16", short="pmS3",
          title="Enhancing Stability and Enabling Cloud-Native Capabilities for Private Cellular Networks",
-         tags=["KCD Colombia", "Kubernetes", "4G LTE", "5G NR", "pm17", "Cloud native"],
-         link=("https://github.com/lfarizav/techtalk-slides/blob/main/KCD%20Colombia%202025/EnhancingStabilityandEnabling%20CloudNativeCapabilitiesforPrivateCellularNetworks-KCDColombia2025.pdf", "slides"),
+         link=("https://raw.githubusercontent.com/lfarizav/techtalk-slides/main/KCD%20Colombia%202025/EnhancingStabilityandEnabling%20CloudNativeCapabilitiesforPrivateCellularNetworks-KCDColombia2025.pdf", "pm18"),
          doc_title={"es": "KCD Colombia 2025: redes celulares privadas", "en": "KCD Colombia 2025: Private Cellular Networks Talk"}),
-    dict(slug="5g-broadcast-colombia", year="", venue="pm21", badge="pm22", abs="pm24", title_key="pm23",
-         tags=["5G Broadcast", "FeMBMS", "5G MBS", "MinTIC", "Colombia", "pm25"],
-         link=("mailto:contacto@beanters.com?subject=Solicitud%20de%20la%20presentaci%C3%B3n%20del%20piloto%205G%20Broadcast", "pm26", "pm33"),
+    dict(slug="5g-broadcast-colombia", year="", venue="pm21", abs="pm24", short="pmS4", title_key="pm23",
+         link=("mailto", "pm26", "pm33"),
          pilot=True,
          doc_title={"es": "Primer piloto de 5G Broadcast en Colombia", "en": "First 5G Broadcast Pilot in Colombia"}),
 ]
 PROJECTS = [
     dict(slug="red-celular-900mhz", n="1", kicker=("pj1", PRJ), h1="pj2", body=["pj4", "pj5"], fine=None, fig="/assets/figures/projects/poster.svg?v=20261030c", alt="pj8",
-         doc_title={"es": "Red celular comunitaria en 900 MHz", "en": "Community Cellular Network on 900 MHz"}, meta="metaDesc"),
+         doc_title={"es": "Red celular comunitaria en 900 MHz", "en": "Community Cellular Network on 900 MHz"},
+         desc={"es": "Una red celular comunitaria en 900 MHz con servicios propios: radio y TV por IPTV, llamadas y videoconferencias locales, sin internet.",
+               "en": "A community cellular network on 900 MHz with its own services: IPTV radio and TV, local calls and video calls, without internet."}),
     dict(slug="ia-agentica-redes", n="2", kicker=("pk1", PRJ), h1="pk2", body=["pk3", "pk4"], fine="pk5", fig="/assets/figures/agentic-network/poster.svg?v=20261030h", alt="pk7",
-         doc_title={"es": "IA agéntica en redes 4G y 5G", "en": "Agentic AI on 4G and 5G Networks"}, meta=None),
+         doc_title={"es": "IA agéntica en redes 4G y 5G", "en": "Agentic AI on 4G and 5G Networks"},
+         desc={"es": "Un agente de IA ofrece servicios sobre redes 4G y 5G pedidos en lenguaje natural.",
+               "en": "An AI agent offers services on 4G and 5G networks, requested in natural language."}),
 ]
 
 NAV = {
-    "es": [("home", "/", "Inicio"), ("courses", "/courses/", "Cursos"), ("talks", "/presentations/", "Presentaciones"),
+    "es": [("services", "/#servicios", "Servicios"), ("courses", "/courses/", "Cursos"), ("talks", "/presentations/", "Presentaciones"),
            ("projects", "/projects/", "Proyectos"), ("books", "/books/", "Libros"), ("news", "/news/", "Novedades")],
-    "en": [("home", "/en/", "Home"), ("courses", "/en/courses/", "Courses"), ("talks", "/en/presentations/", "Presentations"),
+    "en": [("services", "/en/#servicios", "Services"), ("courses", "/en/courses/", "Courses"), ("talks", "/en/presentations/", "Presentations"),
            ("projects", "/en/projects/", "Projects"), ("books", "/en/books/", "Books"), ("news", "/en/news/", "News")],
 }
 UI = {
     "es": dict(skip="Saltar al contenido", brand="Beanters, inicio", main="Principal", langgrp="Idioma de la página", theme="Cambiar a tema oscuro",
-               menu="Abrir menú", site="Sitio", contact="Contacto", email="Correo", amazon="Página en Amazon", privacy="Privacidad", terms="Términos",
-               community="Comunidad", about="Sobre Luis", faq="Preguntas frecuentes",
-               foot="Formación en cloud-native, AI-native y telco, desde Bogotá, en español y en inglés.",
-               copy="© 2026 Luis Felipe Ariza Vesga. Todos los derechos reservados.", locale="es_ES", other="en_US"),
+               menu="Abrir menú", site="Sitio", contact="Contacto", home="Inicio", who="Quién enseña", privacy="Privacidad", terms="Términos",
+               faq="Preguntas frecuentes",
+               foot="Laboratorios 4G y 5G, formación e ingeniería telco cloud, desde Bogotá, en español y en inglés.",
+               copy="© 2026 Beanters. Todos los derechos reservados.", locale="es_ES", other="en_US"),
     "en": dict(skip="Skip to content", brand="Beanters, home", main="Main", langgrp="Page language", theme="Switch to dark theme",
-               menu="Open menu", site="Site", contact="Contact", email="Email", amazon="Amazon page", privacy="Privacy", terms="Terms",
-               community="Community", about="About Luis", faq="FAQ",
-               foot="Training in cloud-native, AI-native and telco, from Bogotá, in Spanish and English.",
-               copy="© 2026 Luis Felipe Ariza Vesga. All rights reserved.", locale="en_US", other="es_ES"),
+               menu="Open menu", site="Site", contact="Contact", home="Home", who="Who teaches", privacy="Privacy", terms="Terms",
+               faq="FAQ",
+               foot="4G and 5G labs, training and telco cloud engineering, from Bogotá, in Spanish and English.",
+               copy="© 2026 Beanters. All rights reserved.", locale="en_US", other="es_ES"),
 }
 LOGO = ('<svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/>'
         '<path d="M11 8v16h5.4c3.3 0 5.6-1.8 5.6-4.7 0-2-1.2-3.4-3-3.9 1.4-.6 2.3-1.8 2.3-3.4C21.3 9.5 19.3 8 16.2 8H11Z" fill="var(--nav-mark-ink)"/>'
@@ -186,6 +187,11 @@ def pre(lang):
 </script>""" % lang
 
 
+def contact_href(lang):
+    """The general email of the home page, subject and body included."""
+    return tx(HOME, "mailHref", lang)
+
+
 def nav_html(lang, current):
     u = UI[lang]
     links = "\n".join('      <a href="%s"%s>%s</a>' % (href, ' aria-current="page"' if key == current else "", label) for key, href, label in NAV[lang])
@@ -198,6 +204,7 @@ def nav_html(lang, current):
     </a>
     <nav class="nav__links" id="nav-links" aria-label="{u['main']}">
 {links}
+      <a class="nav__mail-item" href="{contact_href(lang)}">{u['contact']}</a>
     </nav>
     <div class="nav__tools">
       <div class="seg seg--sm" role="group" aria-label="{u['langgrp']}">
@@ -207,6 +214,7 @@ def nav_html(lang, current):
       <button type="button" class="icon-btn" id="theme-toggle" aria-label="{u['theme']}">
         {MOON}
       </button>
+      <a class="btn btn--primary nav__mail" href="{contact_href(lang)}">{u['contact']}</a>
       <button type="button" class="icon-btn nav__menu" aria-expanded="false" aria-controls="nav-links" aria-label="{u['menu']}">
         {BURGER}
       </button>
@@ -230,17 +238,10 @@ def footer_html(lang):
     </div>
     <nav class="footer__col" aria-label="{u['site']}">
       <h2>{u['site']}</h2>
-{chr(10).join('      <a href="%s">%s</a>' % (href, label) for key, href, label in NAV[lang])}
-      <a href="/colombia-openinfra-user-group/">{u['community']}</a>
-      <a href="{p}/about/">{u['about']}</a>
+      <a href="{home}">{u['home']}</a>
+{chr(10).join('      <a href="%s">%s</a>' % (href, label) for key, href, label in NAV[lang] if key != "services")}
       <a href="{p}/faq/">{u['faq']}</a>
-    </nav>
-    <nav class="footer__col" aria-label="{u['contact']}">
-      <h2>{u['contact']}</h2>
-      <a href="mailto:contacto@beanters.com">{u['email']}</a>
-      <a href="https://github.com/lfarizav" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://linkedin.com/in/lfarizav" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://www.amazon.com/stores/PhD-Luis-Felipe-Ariza-Vesga/author/B0HJT5N651" target="_blank" rel="noopener">{u['amazon']}</a>
+      <a href="{p}/about/">{u['who']}</a>
     </nav>
     <nav class="footer__col" aria-label="Legal">
       <h2>Legal</h2>
@@ -258,7 +259,7 @@ def page(lang, es_url, en_url, title, desc, body, current=None, og_image=None, o
     ld = ""
     for obj in (jsonld or []):
         ld += '<script type="application/ld+json">\n%s\n</script>\n' % json.dumps(obj, ensure_ascii=False, indent=2)
-    img = og_image or SITE + "/luis.jpg"
+    img = og_image or SITE + "/assets/site/og-home.png"
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -284,7 +285,7 @@ def page(lang, es_url, en_url, title, desc, body, current=None, og_image=None, o
 <meta property="og:image" content="{img}">
 <meta property="og:locale" content="{u['locale']}">
 <meta property="og:locale:alternate" content="{u['other']}">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -306,6 +307,7 @@ def page(lang, es_url, en_url, title, desc, body, current=None, og_image=None, o
 {footer_html(lang)}
 
 <script src="/assets/site/site.js?v={JS_V['site']}"></script>
+<script src="/assets/site/mail.js?v={JS_V['site']}" defer></script>
 <script src="/assets/site/counter.js?v={JS_V['counter']}" defer></script>
 </body>
 </html>
@@ -361,13 +363,13 @@ L = {
     "es": dict(books="LIBROS", step="PASO {n} DE {total}", series="Serie", topic="Tema", author="Autor", editions="Ediciones", formats="Formatos",
                eds_v="Español e inglés", fmt_v="Kindle, tapa blanda y tapa dura", about="De qué trata", buy="Dónde comprarlo",
                es_ed="Edición en español", en_ed="Edición en inglés", sample="Leer el capítulo 1 gratis (PDF)", labs="Laboratorios del libro",
-               more="Los otros libros de la serie", all="Ver toda la colección", whois="Sobre el autor", whom="Más sobre Luis",
+               more="Los otros libros de la serie", all="Ver toda la colección", whois="Sobre el autor", whom="Ver su trayectoria",
                path="Es el paso {n} de {total} de un recorrido sugerido para convertirse en Kubestronaut, de los fundamentos a la seguridad y la red.",
                opens=" (abre Amazon)", auth_page="Página del autor en Amazon"),
     "en": dict(books="BOOKS", step="STEP {n} OF {total}", series="Series", topic="Topic", author="Author", editions="Editions", formats="Formats",
                eds_v="Spanish and English", fmt_v="Kindle, paperback and hardcover", about="What it covers", buy="Where to buy it",
                es_ed="Spanish edition", en_ed="English edition", sample="Read chapter 1 free (PDF)", labs="Book labs",
-               more="The other books in the series", all="See the whole collection", whois="About the author", whom="More about Luis",
+               more="The other books in the series", all="See the whole collection", whois="About the author", whom="See his background",
                path="This is step {n} of {total} in a suggested path to become a Kubestronaut, from the basics to security and networking.",
                opens=" (opens Amazon)", auth_page="Author page on Amazon"),
 }
@@ -473,7 +475,7 @@ def build_book(b):
       <h2>{l['buy'] if on_sale(b) else l['editions']}</h2>
       <div class="dt-editions">{eds}</div>
       <div class="btn-row" style="margin-top:16px">{extras}</div>
-      <p class="dt-note">{esc(BT[lang]['footNote'])}</p>
+      <p class="dt-note">{esc(BT[lang]['footSamples'])}</p>
     </div>
 
     <div class="dt-sec">
@@ -493,32 +495,36 @@ def build_book(b):
     </div>
   </section>"""
         if lang == "es":
-            desc = "%s. Libro %d de la serie «Lo que pasa es que…» de Luis Felipe Ariza Vesga, en español y en inglés, %s." % (
-                b["subtitle"]["es"], b["step"], "a la venta en Amazon" if on_sale(b) else BT["es"]["nuevoSoon"].lower())
+            desc = "%s. Libro %d de «Lo que pasa es que…», en español y en inglés, %s." % (
+                b["subtitle"]["es"], b["step"], "a la venta en Amazon" if on_sale(b) else BT["es"]["nuevoSoon"].lower().replace("amazon", "Amazon"))
             title = {"kcna": "Libro: Kubernetes en lenguaje sencillo", "cka": "Libro: Administrar Kubernetes", "ckad": "Libro: Desarrollar en Kubernetes",
                      "cks": "Libro: Asegurar Kubernetes", "ckne": "Libro: La red de Kubernetes"}[b["id"]] + " | Beanters"
         else:
-            desc = "%s. Book %d of the “Here’s What’s Actually Going On…” series by Luis Felipe Ariza Vesga, in Spanish and English, %s." % (
-                b["subtitle"]["en"], b["step"], "sold on Amazon" if on_sale(b) else BT["en"]["nuevoSoon"].lower())
+            desc = "%s. Book %d of the series, in Spanish and English, %s." % (
+                b["subtitle"]["en"], b["step"], "sold on Amazon" if on_sale(b) else BT["en"]["nuevoSoon"].lower().replace("amazon", "Amazon"))
             title = {"kcna": "Kubernetes in Plain Language: Book", "cka": "Kubernetes Administration Book", "ckad": "Kubernetes App Development Book",
                      "cks": "Kubernetes Security Book", "ckne": "Kubernetes Networking Book"}[b["id"]] + " | Beanters"
         out[lang] = page(lang, es_url, en_url, title, desc, body, current="books",
-                         og_image=SITE + "/books/assets/covers/%s.jpg" % b["cover"][lang], og_type="book", jsonld=[book_jsonld(b, lang, url)])
+                         og_type="book", jsonld=[book_jsonld(b, lang, url)])
     add(es_url, en_url, out["es"], out["en"])
+
+
+# ---------------------------------------------------------------- structured data
+def breadcrumbs(lang, trail):
+    """BreadcrumbList from the home page down; trail is [(visible name, path)]."""
+    items = [(UI[lang]["home"], "/en/" if lang == "en" else "/")] + trail
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [{"@type": "ListItem", "position": i, "name": n, "item": SITE + u} for i, (n, u) in enumerate(items, 1)]}
 
 
 # ---------------------------------------------------------------- talks
 TL = {
-    "es": dict(kicker="PRESENTACIONES", who="Quién da la charla", free="✓ Gratis", all="Todas las presentaciones", more="Más sobre Luis",
-               tags="Temas", pilot="Piloto documentado por 5G-MAG", soon="Ver los detalles de la charla"),
-    "en": dict(kicker="PRESENTATIONS", who="Who gives the talk", free="✓ Free", all="All presentations", more="More about Luis",
-               tags="Topics", pilot="Pilot documented by 5G-MAG", soon="See the talk details"),
+    "es": dict(kicker="PRESENTACIONES", who="Quién da la charla", free="✓ Gratis", all="Todas las presentaciones", more="Ver su trayectoria",
+               apply="¿Quiere aplicar esto en su red? Ayudamos a desplegar y operar funciones de red sobre Kubernetes.", pilot="Piloto documentado por 5G-MAG", soon="Ver los detalles de la charla"),
+    "en": dict(kicker="PRESENTATIONS", who="Who gives the talk", free="✓ Free", all="All presentations", more="See his background",
+               apply="Want to do this on your network? We help you deploy and run network functions on Kubernetes.", pilot="Pilot documented by 5G-MAG", soon="See the talk details"),
 }
 G5MAG = "https://web.archive.org/web/20230928143851/https://www.5g-mag.com/post/lte-based-5g-broadcast-in-colombia-id-tol%C3%BA"
-
-
-def talk_tag(t, lang):
-    return tx(PRS, t, lang) if re.fullmatch(r"pm\d+", t) else t
 
 
 def build_talk(t):
@@ -530,22 +536,18 @@ def build_talk(t):
         venue = t["venue_text"][lang] if "venue_text" in t else tx(PRS, t["venue"], lang)
         badge = tx(PRS, t["badge"], lang) if "badge" in t else ""
         abstract = tx(PRS, t["abs"], lang)
-        pills = "".join('<li class="pill">%s</li>' % talk_tag(x, lang) for x in t["tags"])
         lk = t["link"]
-        if lk[1] == "slides":
-            label = tx(HOME, "slides", lang)
-            btn = '<a class="btn btn--primary" href="%s" target="_blank" rel="noopener">%s</a>' % (lk[0], label + (" (PDF)" if True else ""))
-        elif len(lk) == 3:
-            href = lk[0] if lang == "es" else tx(PRS, lk[2], "en")
-            btn = '<a class="btn btn--quiet" href="%s">%s</a>' % (href, tx(PRS, lk[1], lang))
-        else:
+        btn = ""
+        if lk and len(lk) == 3:
+            btn = '<a class="btn btn--quiet" href="%s">%s</a>' % (tx(PRS, lk[2], lang) if lang == "en" else es_text(PRS, lk[2]), tx(PRS, lk[1], lang))
+        elif lk:
             btn = '<a class="btn btn--primary" href="%s" target="_blank" rel="noopener">%s</a>' % (lk[0], tx(PRS, lk[1], lang))
         pilot = ""
         if t.get("pilot"):
             pilot = '<p class="prose">%s</p>' % (
-                ("Luis participó en la implementación del primer piloto de 5G Broadcast sobre LTE en Colombia (Santiago de Tolú, 2020–2021), "
+                ("Participamos en la implementación del primer piloto de 5G Broadcast sobre LTE en Colombia (Santiago de Tolú, 2020–2021), "
                  '<a href="%s" target="_blank" rel="noopener">piloto documentado por 5G-MAG</a>.' % G5MAG) if lang == "es" else
-                ("He took part in implementing the first LTE-based 5G Broadcast pilot in Colombia (Santiago de Tolú, 2020–2021), "
+                ("We took part in implementing the first LTE-based 5G Broadcast pilot in Colombia (Santiago de Tolú, 2020–2021), "
                  '<a href="%s" target="_blank" rel="noopener">pilot documented by 5G-MAG</a>.' % G5MAG))
         who = tx(HOME, "heroFacts", lang)
         badge_html = (' <span class="pill pill--accent">%s</span>' % badge) if badge else ""
@@ -554,8 +556,8 @@ def build_talk(t):
     <div class="dt-sec" style="margin-top:0">
       <p class="prose">{abstract}</p>
       {pilot}
-      <ul class="pills dt-tag" aria-label="{l['tags']}">{pills}</ul>
-      <div class="btn-row" style="margin-top:20px">{btn}<span class="pt__free" style="align-self:center">{l['free']}</span></div>
+      <p class="prose">{l['apply']} <a class="text-link" href="{tx(HOME, 'sCloudHref', lang)}">{tx(HOME, 'sCloudLink', lang)}</a></p>
+      {('<div class="btn-row" style="margin-top:20px">%s<span class="pt__free" style="align-self:center">%s</span></div>' % (btn, l['free'])) if btn else ''}
     </div>
     <div class="dt-sec">
       <h2>{l['who']}</h2>
@@ -567,15 +569,16 @@ def build_talk(t):
       <div class="dt-links" style="margin-top:12px"><a class="text-link" href="{path(lang, '/about/')}">{l['more']}</a><a class="text-link" href="{path(lang, '/presentations/')}">{l['all']}</a></div>
     </div>
   </section>"""
-        desc = clip(re.sub(r"<[^>]+>", "", abstract))
+        desc = tx(PRS, t["short"], lang)
         title = "%s | Beanters" % t["doc_title"][lang]
-        out[lang] = page(lang, es_url, en_url, title, desc, body, current="talks")
+        crumbs = breadcrumbs(lang, [(NAV[lang][2][2], NAV[lang][2][1]), (title_txt, path(lang, es_url))])
+        out[lang] = page(lang, es_url, en_url, title, desc, body, current="talks", jsonld=[crumbs])
     add(es_url, en_url, out["es"], out["en"])
 
 
 # ---------------------------------------------------------------- projects
-PL = {"es": dict(all="Todos los proyectos", model="Ver el modelo 3D interactivo en la página de proyectos", more="Más sobre Luis"),
-      "en": dict(all="All projects", model="See the interactive 3D model on the projects page", more="More about Luis")}
+PL = {"es": dict(all="Todos los proyectos", model="Ver el modelo 3D interactivo en la página de proyectos", more="Ver su trayectoria"),
+      "en": dict(all="All projects", model="See the interactive 3D model on the projects page", more="See his background")}
 
 
 def build_project(p):
@@ -599,11 +602,9 @@ def build_project(p):
       <figure class="dt-fig" style="margin:0"><img src="{p['fig']}" width="760" height="580" alt="{esc(alt)}"></figure>
     </div>
   </section>"""
-        if p["meta"]:
-            desc = tx(PRJ, p["meta"], lang) if lang == "en" else re.search(r'<meta name="description" content="([^"]*)"', read(PRJ)).group(1)
-        else:
-            desc = clip(first_sentence(tx(PRJ, p["body"][0], lang)))
-        out[lang] = page(lang, es_url, en_url, "%s | Beanters" % p["doc_title"][lang], desc, body, current="projects")
+        desc = p["desc"][lang]
+        crumbs = breadcrumbs(lang, [(NAV[lang][3][2], NAV[lang][3][1]), (p["doc_title"][lang], path(lang, es_url))])
+        out[lang] = page(lang, es_url, en_url, "%s | Beanters" % p["doc_title"][lang], desc, body, current="projects", jsonld=[crumbs])
     add(es_url, en_url, out["es"], out["en"])
 
 
@@ -611,15 +612,12 @@ def build_project(p):
 def build_about():
     es_url, en_url = "/about/", "/en/about/"
     out = {}
-    names = {"es": dict(kicker="SOBRE LUIS", h1="Luis Felipe Ariza Vesga", path="Trayectoria", areas="Tres áreas de acción", comm="Comunidad",
-                        offer="Qué ofrece", contact="Contacto", c_cur="Cursos", c_book="Libros", c_talk="Presentaciones", c_proj="Proyectos", faq="Preguntas frecuentes",
+    names = {"es": dict(kicker="SOBRE LUIS", h1="Luis Felipe Ariza Vesga", path="Trayectoria", comm="Comunidad",
                         alt="Luis Felipe Ariza Vesga"),
-             "en": dict(kicker="ABOUT LUIS", h1="Luis Felipe Ariza Vesga", path="Background", areas="Three areas of action", comm="Community",
-                        offer="What he offers", contact="Contact", c_cur="Courses", c_book="Books", c_talk="Presentations", c_proj="Projects", faq="FAQ",
+             "en": dict(kicker="ABOUT LUIS", h1="Luis Felipe Ariza Vesga", path="Background", comm="Community",
                         alt="Luis Felipe Ariza Vesga")}
     for lang in ("es", "en"):
         n = names[lang]
-        p = "/en" if lang == "en" else ""
         body = head_block(n["kicker"], n["h1"], tx(HOME, "heroLede", lang)) + f"""
   <section class="wrap dt">
     <div class="dt-about">
@@ -630,21 +628,12 @@ def build_about():
         <h2 class="sr-only">{n['path']}</h2>
         <p class="prose" style="margin-top:14px">{tx(HOME, 'bio1', lang)}</p>
         <p class="prose">{tx(HOME, 'bio2', lang)}</p>
+        <p class="prose">{tx(HOME, 'p3Body', lang)}</p>
         <div class="dt-links" style="margin-top:12px">
           <a class="text-link" href="https://github.com/lfarizav" target="_blank" rel="noopener">GitHub</a>
           <a class="text-link" href="https://linkedin.com/in/lfarizav" target="_blank" rel="noopener">LinkedIn</a>
           <a class="text-link" href="https://www.amazon.com/stores/PhD-Luis-Felipe-Ariza-Vesga/author/B0HJT5N651" target="_blank" rel="noopener">{tx(HOME, 'amazon', lang)}</a>
         </div>
-      </div>
-    </div>
-
-    <div class="dt-sec">
-      <h2>{tx(HOME, 'fieldsTitle', lang)}</h2>
-      <p class="prose" style="margin-bottom:16px">{tx(HOME, 'fieldsSub', lang)}</p>
-      <div class="dt-areas">
-        <div class="panel dt-area"><h3>Cloud-native</h3><p>{tx(HOME, 'p2Body', lang)}</p></div>
-        <div class="panel dt-area"><h3>AI-native</h3><p>{tx(HOME, 'p3Body', lang)}</p></div>
-        <div class="panel dt-area"><h3>Telco</h3><p>{tx(HOME, 'p1Body', lang)}</p></div>
       </div>
     </div>
 
@@ -655,33 +644,22 @@ def build_about():
     </div>
 
     <div class="dt-sec">
-      <h2>{n['offer']}</h2>
-      <p class="prose">{tx(HOME, 'trainSub', lang)}</p>
-      <div class="dt-links" style="margin-top:12px">
-        <a class="text-link" href="{p}/courses/">{n['c_cur']}</a>
-        <a class="text-link" href="{p}/books/">{n['c_book']}</a>
-        <a class="text-link" href="{p}/presentations/">{n['c_talk']}</a>
-        <a class="text-link" href="{p}/projects/">{n['c_proj']}</a>
-        <a class="text-link" href="{p}/faq/">{n['faq']}</a>
-      </div>
-    </div>
-
-    <div class="dt-sec">
       <h2>{tx(HOME, 'contactTitle', lang)}</h2>
+      <p class="prose">{tx(HOME, 'offer', lang)}</p>
       <p class="prose">{tx(HOME, 'contactBody', lang)}</p>
       <div class="btn-row" style="margin-top:14px">
-        <a class="btn btn--primary" href="{tx(HOME, 'mailHref', lang) if lang == 'en' else 'mailto:contacto@beanters.com?subject=Formaci%C3%B3n'}">{tx(HOME, 'ctaEmail', lang)}</a>
+        <a class="btn btn--primary" href="{contact_href(lang)}">{tx(HOME, 'ctaEmail', lang)}</a>
       </div>
       <p class="dt-note">contacto@beanters.com</p>
     </div>
   </section>"""
         if lang == "es":
             title = "Sobre Luis Felipe Ariza Vesga | Beanters"
-            desc = "Luis Felipe Ariza Vesga, instructor de Beanters: doctor en Ingeniería Eléctrica y Kubestronaut, con redes celulares de nueva generación desde 2014. Bogotá, en español y en inglés."
+            desc = "Instructor de Beanters: doctor en Ingeniería Eléctrica y Kubestronaut, en redes celulares de nueva generación desde 2014."
         else:
             title = "About Luis Felipe Ariza Vesga | Beanters"
-            desc = "Luis Felipe Ariza Vesga, Beanters instructor: PhD in Electrical Engineering and Kubestronaut, working on next-generation cellular networks since 2014. Bogotá, in Spanish and English."
-        out[lang] = page(lang, es_url, en_url, title, desc, body)
+            desc = "Beanters instructor: PhD in Electrical Engineering and Kubestronaut, working on next-generation cellular networks since 2014."
+        out[lang] = page(lang, es_url, en_url, title, desc, body, jsonld=[breadcrumbs(lang, [(UI[lang]["who"], path(lang, es_url))])])
     add(es_url, en_url, out["es"], out["en"])
 
 
@@ -690,73 +668,51 @@ def build_faq():
     es_url, en_url = "/faq/", "/en/faq/"
     out = {}
     for lang in ("es", "en"):
-        p = "/en" if lang == "en" else ""
         C = lambda k: tx(CRS, k, lang)
         Hm = lambda k: tx(HOME, k, lang)
         es = lang == "es"
-        usd = "USD"
-        progs = [
-            (Hm("c2Title"), "$249", C("cm61"), C("cm62")),
-            (Hm("c3Title"), "$199", C("cm74"), C("cm75")),
-            (Hm("c4Title"), "$149", C("cm85"), C("cm86")),
-            (Hm("c5Title").split(",")[0] if False else C("cm88"), "$279", C("cm99"), C("cm100")),
-            (C("cm102"), "$229", C("cm113"), C("cm114")),
-        ]
-        prog_li = "".join("<li>%s: $%s %s, %s</li>" % (n, a[1:], per, hrs) for n, a, per, hrs in progs)
-        prog_li += "<li>%s: %s</li>" % (Hm("wsTitle"), (C("wk8").replace("USD · desde, por persona", "desde $199 USD por persona") if es else "from $199 USD per person") + ", " + C("wk9"))
+        courses_li = "".join("<li>%s</li>" % x for x in (Hm("c1Title"), Hm("c2Title"), Hm("c3Title"), Hm("c4Title"), C("cm88"), C("cm102")))
         books_li = "".join('<li><a href="%s">%s</a></li>' % (book_url(b, lang), esc(b["title"][lang])) for b in BOOKS if on_sale(b))
-        courses_li = "".join("<li>%s</li>" % Hm(k) for k in ("c1Title", "c2Title", "c3Title", "c4Title", "c5Title"))
+        mail = '<a href="%s">contacto@beanters.com</a>' % contact_href(lang)
         if es:
             qa = [
                 ("¿Quién dicta los cursos y programas?",
-                 [f"Luis Felipe Ariza Vesga es el instructor de todos los programas. Es doctor en Ingeniería Eléctrica, Kubestronaut y ponente en KubeCon Europe 2026, y trabaja desde 2014 en redes celulares de nueva generación. Puede leer más en <a href=\"/about/\">Sobre Luis</a>."]),
+                 ["Luis Felipe Ariza Vesga es el instructor de todos los programas. Es doctor en Ingeniería Eléctrica, Kubestronaut y ponente en KubeCon Europe 2026, y trabaja desde 2014 en redes celulares de nueva generación. <a href=\"/about/\">Ver su trayectoria</a>."]),
                 ("¿Qué temas enseña Beanters?",
-                 [Hm("fieldsSub"), "Los cursos y programas son:", ("ul", courses_li), "El catálogo completo está en <a href=\"/courses/\">Cursos</a>."]),
+                 [Hm("fieldsSub"), "Los cursos y programas son:", ("ul", courses_li), "El catálogo completo está en <a href=\"/courses/\">Cursos</a>.",
+                  "También montamos laboratorios 4G y 5G y ayudamos a operar funciones de red sobre Kubernetes. Escríbanos a %s." % mail]),
                 ("¿En qué idiomas están los cursos y los libros?",
                  ["Los cursos y programas se dictan en español y en inglés. Los cuatro libros publicados también existen en los dos idiomas."]),
-                ("¿Qué formatos de formación hay?",
-                 [Hm("trainSub"), f"{Hm('c1Body')} {first_sentence(C('cmCap'))}", Hm("wsBody")]),
                 ("¿Cuánto cuesta el curso de redes celulares?",
-                 ["Tiene una vista previa gratuita con 3 módulos de entrada. El acceso completo (25 módulos, laboratorios y cuestionarios) cuesta $89 USD. El plan para equipos y universidades cuesta $490 USD, con 10 cupos y factura disponible. Los detalles están en la <a href=\"/courses/cellular-networks/\">página del curso</a>."]),
+                 ["Tiene una vista previa gratuita con 3 módulos de entrada. El acceso completo (25 módulos, laboratorios y cuestionarios) cuesta US$89, en un pago único. El plan para equipos y universidades cuesta US$490, con 10 cupos y factura disponible. Los detalles están en la <a href=\"/courses/cellular-networks/\">página del curso</a>."]),
                 ("¿Cuánto cuestan los programas en vivo?",
-                 ["Estos son los precios publicados en la página de <a href=\"/courses/\">Cursos</a>:", ("ul", prog_li),
+                 ["Los programas en vivo cuestan entre US$149 y US$279 por persona. Vea módulos y precios en <a href=\"/courses/\">Cursos</a>.",
                   "La preparación para CKA, CKAD y CKS no garantiza la aprobación del examen."]),
-                ("¿Hay precios para equipos y universidades?",
-                 [f"{Hm('a1Body')} Cada programa tiene un enlace para pedir el precio para equipos por correo. {C('cmCap')}"]),
                 ("¿Cómo me inscribo y cómo se paga?", [C("cm115")]),
                 ("¿Qué libros hay y dónde se compran?",
-                 [Hm("booksSub"), ("ul", books_li), f"Cada libro se vende en Kindle, tapa blanda y tapa dura. {BT['es']['footNote']} Vea la <a href=\"/books/\">colección completa</a>."]),
-                ("¿Dónde puedo ver las charlas?",
-                 [Hm("talksSub") + " Están en <a href=\"/presentations/\">Presentaciones</a>."]),
-                ("¿Cuánto cuesta la revisión de seguridad de apps hechas con IA?", [Hm("rvBody")]),
-                ("¿Cómo contacto a Luis?",
-                 [f"{Hm('contactBody')} Correo: contacto@beanters.com. Beanters trabaja desde Bogotá."]),
+                 [Hm("booksSub"), ("ul", books_li), f"Cada libro se vende en Kindle, tapa blanda y tapa dura. {BT['es']['footSamples']} Vea la <a href=\"/books/\">colección completa</a>."]),
+                ("¿Cómo los contacto?",
+                 [Hm("offer"), Hm("contactBody"), "Correo: %s. Beanters trabaja desde Bogotá." % mail]),
             ]
         else:
             qa = [
                 ("Who teaches the courses and programs?",
-                 ["Luis Felipe Ariza Vesga is the instructor for all programs. He holds a PhD in Electrical Engineering, is a Kubestronaut and spoke at KubeCon Europe 2026, and has worked since 2014 on next-generation cellular networks. Read more on <a href=\"/en/about/\">About Luis</a>."]),
+                 ["Luis Felipe Ariza Vesga is the instructor for all programs. He holds a PhD in Electrical Engineering, is a Kubestronaut and spoke at KubeCon Europe 2026, and has worked since 2014 on next-generation cellular networks. <a href=\"/en/about/\">See his background</a>."]),
                 ("What topics does Beanters teach?",
-                 [Hm("fieldsSub"), "The courses and programs are:", ("ul", courses_li), "The full catalog is on <a href=\"/en/courses/\">Courses</a>."]),
+                 [Hm("fieldsSub"), "The courses and programs are:", ("ul", courses_li), "The full catalog is on <a href=\"/en/courses/\">Courses</a>.",
+                  "We also set up 4G and 5G labs and help run network functions on Kubernetes. Write to %s." % mail]),
                 ("In which languages are the courses and the books?",
                  ["The courses and programs are taught in Spanish and English. The four published books also exist in both languages."]),
-                ("What training formats are there?",
-                 [Hm("trainSub"), f"{Hm('c1Body')} {first_sentence(C('cmCap'))}", Hm("wsBody")]),
                 ("How much does the cellular networks course cost?",
-                 ["It has a free preview with 3 starter modules. Full access (25 modules, labs and quizzes) costs $89 USD. The team and university plan costs $490 USD, with 10 seats and an invoice available. The details are on the <a href=\"/en/courses/cellular-networks/\">course page</a>."]),
+                 ["It has a free preview with 3 starter modules. Full access (25 modules, labs and quizzes) costs US$89, as a one-time payment. The team and university plan costs US$490, with 10 seats and an invoice available. The details are on the <a href=\"/en/courses/cellular-networks/\">course page</a>."]),
                 ("How much do the live programs cost?",
-                 ["These are the prices published on the <a href=\"/en/courses/\">Courses</a> page:", ("ul", prog_li),
+                 ["The live programs cost between US$149 and US$279 per person. See modules and prices in <a href=\"/en/courses/\">Courses</a>.",
                   "The CKA, CKAD and CKS preparation does not guarantee that you pass the exam."]),
-                ("Are there prices for teams and universities?",
-                 [f"{Hm('a1Body')} Each program has a link to ask for team pricing by email. {C('cmCap')}"]),
                 ("How do I enroll and how do I pay?", [C("cm115")]),
                 ("Which books are there and where can I buy them?",
-                 [Hm("booksSub"), ("ul", books_li), f"Each book is sold as a Kindle edition, paperback and hardcover. {BT['en']['footNote']} See the <a href=\"/en/books/\">whole collection</a>."]),
-                ("Where can I see the talks?",
-                 [Hm("talksSub") + " They are on <a href=\"/en/presentations/\">Presentations</a>."]),
-                ("How much does the security review of apps built with AI cost?", [Hm("rvBody")]),
-                ("How do I contact Luis?",
-                 [f"{Hm('contactBody')} Email: contacto@beanters.com. Beanters works from Bogotá."]),
+                 [Hm("booksSub"), ("ul", books_li), f"Each book is sold as a Kindle edition, paperback and hardcover. {BT['en']['footSamples']} See the <a href=\"/en/books/\">whole collection</a>."]),
+                ("How do I contact you?",
+                 [Hm("offer"), Hm("contactBody"), "Email: %s. Beanters works from Bogotá." % mail]),
             ]
         items = ""
         for q, parts in qa:
@@ -773,9 +729,12 @@ def build_faq():
                 "Answers about who teaches, what is taught, what it costs and how to enroll, based on the information published on this site.")
         body = head_block(kicker, h1, lede) + f'\n  <section class="wrap dt">\n    <div class="faq">\n{items}    </div>\n  </section>'
         title = "Preguntas frecuentes: cursos, precios y libros | Beanters" if es else "FAQ: Courses, Prices and Books | Beanters"
-        desc = ("Quién enseña, qué temas cubre, en qué idiomas, cuánto cuestan los cursos y programas, cómo se inscribe y qué libros hay en Beanters." if es else
-                "Who teaches, which topics are covered, in which languages, what the courses and programs cost, how to enroll and which books Beanters has.")
-        out[lang] = page(lang, es_url, en_url, title, desc, body)
+        desc = ("Quién enseña, qué temas, en qué idiomas, cuánto cuestan los cursos, cómo inscribirse y qué libros hay en Beanters." if es else
+                "Who teaches, topics, languages, what the courses cost, how to enroll and which books Beanters has.")
+        text = lambda parts: " ".join(re.sub(r"<[^>]+>", " " if isinstance(x, tuple) else "", x[1] if isinstance(x, tuple) else x).strip() for x in parts)
+        faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+                  "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"\s+", " ", text(parts))}} for q, parts in qa]}
+        out[lang] = page(lang, es_url, en_url, title, desc, body, jsonld=[faq_ld, breadcrumbs(lang, [(UI[lang]["faq"], path(lang, es_url))])])
     add(es_url, en_url, out["es"], out["en"])
 
 
@@ -846,7 +805,7 @@ def opening_block(lang):
     o = OPENING[lang]
     return f"""<section class="opening" id="hero" aria-labelledby="hero-title">
     <h1 class="sr-only" id="hero-title">{esc(o["h1"])}</h1>
-    <iframe class="opening__frame" title="{esc(o["title"])}" src="{o["src"]}" data-opening></iframe>
+    <iframe class="opening__frame" title="{esc(o["title"])}" src="{o["src"]}" tabindex="-1" data-opening></iframe>
     <noscript><p class="sr-only">{esc(o["lede"])}</p></noscript>
   </section>
   """
@@ -1008,9 +967,8 @@ def build_books():
     d = dict(BT["en"])
     en = BEN.translate(en, d)
     en = en.replace('<html lang="es">', '<html lang="en">', 1)
-    en = re.sub(r"<title>.*?</title>", "<title>Here’s What’s Actually Going On: cloud, AI and telecom books | Beanters</title>", en, count=1, flags=re.S)
-    desc_en = ("The “Here’s What’s Actually Going On…” series by Luis Felipe Ariza Vesga: cloud, artificial intelligence and telecommunications topics "
-               "explained through everyday stories, in Spanish and English. Four Kubernetes books are already on Amazon; the others are coming soon.")
+    en = re.sub(r"<title>.*?</title>", "<title>Cloud, AI and telecom books | Beanters</title>", en, count=1, flags=re.S)
+    desc_en = ("Cloud, AI and telecom topics explained through everyday stories, in Spanish and English. Four Kubernetes books are on Amazon.")
     en = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + H.escape(desc_en) + m.group(2), en, count=1)
     en = re.sub(r'(<meta property="og:title" content=")[^"]*(")', lambda m: m.group(1) + "“Here’s What’s Actually Going On…”: cloud, AI and telecom" + m.group(2), en, count=1)
     en = re.sub(r'(<meta property="og:description" content=")[^"]*(")', lambda m: m.group(1) + "Cloud, AI and telecommunications topics explained through everyday stories, in Spanish and English. Four Kubernetes books are already on Amazon; the others are coming soon." + m.group(2), en, count=1)
@@ -1026,6 +984,7 @@ def build_books():
     en = en.replace('href="/books/samples/lo-que-pasa-es-que-kubernetes-es-sample.pdf"', 'href="/books/samples/lo-que-pasa-es-que-kubernetes-en-sample.pdf"')
     en = re.sub(re.escape(CARDS_START) + r".*?" + re.escape(CARDS_END), lambda m: cards_section("en"), en, count=1, flags=re.S)
     en = re.sub(re.escape(STAGE_START) + r".*?" + re.escape(STAGE_END), lambda m: stage_block("en"), en, count=1, flags=re.S)
+    en = BEN.fix_toggle(en)  # static labels, for pages read without JavaScript
     # internal links stay in English
     en = rewrite_en_links(en)
     # noscript list: English edition links

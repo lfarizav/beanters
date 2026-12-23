@@ -12,9 +12,9 @@
     "es": "La página de la Linux Foundation lista cinco dominios (15, 25, 20, 25 y 15 %), 2 horas, validez de 2 años y un precio de examen de 445 USD impreso en la página.",
     "en": "The Linux Foundation page lists five domains (15, 25, 20, 25, 15 percent), 2 hours, 2-year validity, and a printed exam price of 445 USD."
    },
+   "verified_on": "2026-11-26",
    "source_url": "https://training.linuxfoundation.org/certification/certified-kubernetes-network-engineer-ckne/",
    "source_name": "Linux Foundation Training",
-   "verified_on": "2026-11-26",
    "label": "VERIFIED"
   },
   {
@@ -29,9 +29,9 @@
     "es": "La página oficial indica que el examen CKA usa Kubernetes v1.37, dura 2 horas y cuesta 445 USD solo el examen. El PDF de currículo enlazado se llama v1.35.",
     "en": "The official page says the CKA exam is based on Kubernetes v1.37, lasts 2 hours and costs 445 USD exam only. The linked curriculum PDF is named v1.35."
    },
+   "verified_on": "2026-11-26",
    "source_url": "https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/",
    "source_name": "Linux Foundation Training",
-   "verified_on": "2026-11-26",
    "label": "VERIFIED"
   },
   {
@@ -43,11 +43,9 @@
     "en": "New: labs for the Kubernetes networking book (CKNE)"
    },
    "summary": {
-    "es": "Repositorio público con los laboratorios del nuevo libro de redes en Kubernetes. El libro llegará pronto a Amazon.",
-    "en": "Public repository with the labs of the new Kubernetes networking book. The book is coming to Amazon soon."
+    "es": "Laboratorios del nuevo libro de redes en Kubernetes. El libro llegará pronto a Amazon.",
+    "en": "Labs of the new Kubernetes networking book. The book is coming to Amazon soon."
    },
-   "source_url": "https://github.com/lfarizav/lo-que-pasa-es-que-redes-kubernetes",
-   "source_name": "GitHub",
    "verified_on": "2026-11-26",
    "label": "VERIFIED"
   },
@@ -63,9 +61,9 @@
     "es": "El equipo adelanta cambios de v1.38: se eliminan variables de entorno de kubectl para WebSockets, los runtimes deben informar el cgroup driver y el soporte cgroup v1 sigue en retirada.",
     "en": "The release team previews v1.38: kubectl WebSocket opt-out variables go away, container runtimes must report the cgroup driver, and cgroup v1 support keeps being phased out."
    },
+   "verified_on": "2026-11-26",
    "source_url": "https://kubernetes.io/blog/2026/11/23/kubernetes-v1-38-sneak-peek/",
    "source_name": "Kubernetes Blog",
-   "verified_on": "2026-11-26",
    "label": "VERIFIED"
   },
   {
@@ -80,9 +78,9 @@
     "es": "SIG Network planea eliminar el modo ipvs en Kubernetes 1.40; está obsoleto desde 1.35. Quien lo use debe migrar a nftables o iptables.",
     "en": "SIG Network plans to remove the ipvs backend in Kubernetes 1.40; it has been deprecated since 1.35. Users should migrate to nftables or iptables."
    },
+   "verified_on": "2026-11-26",
    "source_url": "https://kubernetes.io/blog/2026/11/16/ipvs-removal/",
    "source_name": "Kubernetes Blog",
-   "verified_on": "2026-11-26",
    "label": "VERIFIED"
   },
   {
@@ -97,9 +95,9 @@
     "es": "Repositorio público del curso: Kubernetes no tiene que ser complicado si lo combinamos con la IA.",
     "en": "Public course repository: Kubernetes does not have to be complicated when combined with AI."
    },
+   "verified_on": "2026-11-26",
    "source_url": "https://github.com/lfarizav/topicos-especiales",
    "source_name": "GitHub",
-   "verified_on": "2026-11-26",
    "label": "VERIFIED"
   },
   {
@@ -114,9 +112,9 @@
     "es": "CNCF anunció la graduación de NATS, sistema de mensajería para nube, local y borde. Tuvo auditoría de seguridad de Trail of Bits y cifras de adopción: más de 2.000 empresas y 6.377 contribuyentes.",
     "en": "CNCF announced the graduation of NATS, a messaging system for cloud, on-prem and edge. It passed a Trail of Bits security audit and reports over 2,000 adopting companies and 6,377 contributors."
    },
+   "verified_on": "2026-11-26",
    "source_url": "https://www.cncf.io/announcements/2026/11/10/cncf-announces-nats-graduation-solidifying-a-production-ready-foundation-for-messaging-across-cloud-and-edge/",
    "source_name": "CNCF",
-   "verified_on": "2026-11-26",
    "label": "VERIFIED"
   },
   {
@@ -131,9 +129,9 @@
     "es": "El balance de CNCF menciona HAMi, CloudNativePG, K8gb, Meshery y Open Cluster Management en incubación, y llm-d, OpenShell y Agent Substrate como nuevos proyectos Sandbox. El portafolio suma 231.",
     "en": "CNCF lists HAMi, CloudNativePG, K8gb, Meshery and Open Cluster Management at incubation, and llm-d, OpenShell and Agent Substrate as new Sandbox projects. The portfolio totals 231 projects."
    },
+   "verified_on": "2026-11-26",
    "source_url": "https://www.cncf.io/announcements/2026/11/10/cncf-hits-major-milestones-with-global-community-growth-record-industry-investment-and-a-new-generation-of-projects-to-build-ai-systems-in-production/",
    "source_name": "CNCF",
-   "verified_on": "2026-11-26",
    "label": "VERIFIED"
   },
   {
@@ -148,9 +146,9 @@
     "es": "CNCF indicó que prevé dos certificaciones adicionales en 2027: Kubernetes AI Associate (KAIA) y Certified Kubernetes Inference Engineer (CKIE). Aún no hay examen, currículo ni precio publicados.",
     "en": "CNCF said it plans two more certifications in 2027: Kubernetes AI Associate (KAIA) and Certified Kubernetes Inference Engineer (CKIE). No exam, curriculum or price is published yet."
    },
+   "verified_on": "2026-11-26",
    "source_url": "https://www.cncf.io/announcements/2026/11/10/cncf-launches-certified-kubernetes-network-engineer-certification-ckne-to-advance-production-ready-networking-skills-for-ai-era/",
    "source_name": "CNCF",
-   "verified_on": "2026-11-26",
    "label": "VERIFIED"
   },
   {
@@ -165,9 +163,9 @@
     "es": "CNCF anunció la disponibilidad global de Certified Kubernetes Network Engineer: examen práctico de 120 minutos sobre redes en Kubernetes, con cinco dominios y una ruta de cinco módulos de formación.",
     "en": "CNCF announced global availability of Certified Kubernetes Network Engineer: a 120-minute hands-on exam on Kubernetes networking, five domains, and a five-module training pathway."
    },
+   "verified_on": "2026-11-26",
    "source_url": "https://www.cncf.io/announcements/2026/11/10/cncf-launches-certified-kubernetes-network-engineer-certification-ckne-to-advance-production-ready-networking-skills-for-ai-era/",
    "source_name": "CNCF",
-   "verified_on": "2026-11-26",
    "label": "VERIFIED"
   },
   {
@@ -182,9 +180,9 @@
     "es": "Repositorio público con los laboratorios del libro sobre GitOps.",
     "en": "Public repository with the labs of the GitOps book."
    },
+   "verified_on": "2026-11-26",
    "source_url": "https://github.com/lfarizav/lo-que-pasa-es-que-gitops",
    "source_name": "GitHub",
-   "verified_on": "2026-11-26",
    "label": "VERIFIED"
   },
   {
@@ -199,9 +197,9 @@
     "es": "Repositorio público con los laboratorios del libro sobre Kyverno.",
     "en": "Public repository with the labs of the Kyverno book."
    },
+   "verified_on": "2026-11-26",
    "source_url": "https://github.com/lfarizav/lo-que-pasa-es-que-kyverno",
    "source_name": "GitHub",
-   "verified_on": "2026-11-26",
    "label": "VERIFIED"
   },
   {
@@ -213,12 +211,12 @@
     "en": "Supported Kubernetes releases"
    },
    "summary": {
-    "es": "Hoy se mantienen 1.37 (parche 1.37.2, fin de vida 2027-10-28), 1.36 (1.36.6, 2027-06-28) y 1.35 (1.35.10, 2027-02-28). Los últimos parches salieron el 13 de octubre de 2026.",
+    "es": "Al 13 de octubre de 2026 se mantienen 1.37 (parche 1.37.2, fin de vida 2027-10-28), 1.36 (1.36.6, 2027-06-28) y 1.35 (1.35.10, 2027-02-28). Los últimos parches salieron el 13 de octubre de 2026.",
     "en": "Three minors are supported: 1.37 (patch 1.37.2, end of life 2027-10-28), 1.36 (1.36.6, 2027-06-28) and 1.35 (1.35.10, 2027-02-28). Latest patches shipped on 2026-10-13."
    },
+   "verified_on": "2026-11-26",
    "source_url": "https://kubernetes.io/releases/",
    "source_name": "Kubernetes Releases",
-   "verified_on": "2026-11-26",
    "label": "VERIFIED"
   },
   {
@@ -233,9 +231,9 @@
     "es": "La versión 1.37 trae 67 mejoras: escalar a cero con HPA (beta), políticas de admisión desde archivos en disco (beta), KYAML y la API metrics.k8s.io pasan a estable.",
     "en": "Version 1.37 ships 67 enhancements: HPA scale to zero (beta), admission policies loaded from disk manifests (beta), and KYAML plus the metrics.k8s.io API reaching stable."
    },
+   "verified_on": "2026-11-26",
    "source_url": "https://kubernetes.io/blog/2026/08/26/kubernetes-v1-37-release/",
    "source_name": "Kubernetes Blog",
-   "verified_on": "2026-11-26",
    "label": "VERIFIED",
    "highlights": [
     {
@@ -272,9 +270,9 @@
     "es": "Deutsche Telekom aportó StratoWeave, plataforma abierta para automatizar redes complejas multi-proveedor. Entró a LF Networking como proyecto candidato.",
     "en": "Deutsche Telekom contributed StratoWeave, an open platform for automating large multi-vendor networks. It joined LF Networking as a Candidate project."
    },
+   "verified_on": "2026-11-26",
    "source_url": "https://lfnetworking.org/lf-networking-expands-portfolio-with-new-stratoweave-project-contributed-by-deutsche-telekom-to-advance-open-ai-native-transport-network-automation/",
    "source_name": "LF Networking",
-   "verified_on": "2026-11-26",
    "label": "VERIFIED"
   },
   {
@@ -289,9 +287,9 @@
     "es": "El campo .spec.externalIPs de Service queda formalmente obsoleto en 1.36 por riesgos de seguridad (CVE-2020-8554). Una versión futura retirará su soporte en kube-proxy.",
     "en": "The Service .spec.externalIPs field is formally deprecated in 1.36 because of security risks (CVE-2020-8554). A future minor release is expected to drop its kube-proxy implementation."
    },
+   "verified_on": "2026-11-26",
    "source_url": "https://kubernetes.io/blog/2026/05/14/kubernetes-v1-36-deprecation-and-removal-of-service-externalips/",
    "source_name": "Kubernetes Blog",
-   "verified_on": "2026-11-26",
    "label": "VERIFIED"
   },
   {
@@ -306,9 +304,9 @@
     "es": "La versión 1.36 incluye 70 mejoras: autorización fina de la API del kubelet (estable), snapshots de grupos de volúmenes (estable) y planificación por cargas de trabajo (alfa).",
     "en": "Version 1.36 includes 70 enhancements: fine-grained kubelet API authorization (stable), volume group snapshots (stable) and workload-aware scheduling (alpha)."
    },
+   "verified_on": "2026-11-26",
    "source_url": "https://kubernetes.io/blog/2026/04/22/kubernetes-v1-36-release/",
    "source_name": "Kubernetes Blog",
-   "verified_on": "2026-11-26",
    "label": "VERIFIED",
    "highlights": [
     {
@@ -343,7 +341,6 @@
    },
    "series": "lo-que-pasa-es-que",
    "published_on_amazon": false,
-   "labs_repo": "https://github.com/lfarizav/lo-que-pasa-es-que-redes-kubernetes",
    "repo_updated_at": "2026-11-24T13:27:08Z",
    "lab_count": 6,
    "is_new": true
@@ -356,10 +353,10 @@
    },
    "series": "lo-que-pasa-es-que",
    "published_on_amazon": false,
-   "labs_repo": "https://github.com/lfarizav/lo-que-pasa-es-que-gitops",
    "repo_updated_at": "2026-10-29T03:46:36Z",
    "lab_count": 5,
-   "is_new": true
+   "is_new": true,
+   "labs_repo": "https://github.com/lfarizav/lo-que-pasa-es-que-gitops"
   },
   {
    "book_id": "kca-comico",
@@ -369,10 +366,10 @@
    },
    "series": "lo-que-pasa-es-que",
    "published_on_amazon": false,
-   "labs_repo": "https://github.com/lfarizav/lo-que-pasa-es-que-kyverno",
    "repo_updated_at": "2026-10-28T14:07:52Z",
    "lab_count": 5,
-   "is_new": true
+   "is_new": true,
+   "labs_repo": "https://github.com/lfarizav/lo-que-pasa-es-que-kyverno"
   },
   {
    "book_id": "cks-comico",
@@ -382,10 +379,10 @@
    },
    "series": "lo-que-pasa-es-que",
    "published_on_amazon": true,
-   "labs_repo": "https://github.com/lfarizav/lo-que-pasa-es-que-asegurar-kubernetes",
    "repo_updated_at": "2026-10-12T00:44:10Z",
    "lab_count": 6,
    "is_new": false,
+   "labs_repo": "https://github.com/lfarizav/lo-que-pasa-es-que-asegurar-kubernetes",
    "amazon_url": {
     "es": "https://www.amazon.com/dp/B0HNR8PQ1L",
     "en": "https://www.amazon.com/dp/B0HNR47KKX"
@@ -399,10 +396,10 @@
    },
    "series": "lo-que-pasa-es-que",
    "published_on_amazon": true,
-   "labs_repo": "https://github.com/lfarizav/lo-que-pasa-es-que-desarrollar-en-kubernetes",
    "repo_updated_at": "2026-10-10T02:03:38Z",
    "lab_count": 5,
    "is_new": false,
+   "labs_repo": "https://github.com/lfarizav/lo-que-pasa-es-que-desarrollar-en-kubernetes",
    "amazon_url": {
     "es": "https://www.amazon.com/dp/B0HMS8J1X2",
     "en": "https://www.amazon.com/dp/B0GX2X91VP"
@@ -416,10 +413,10 @@
    },
    "series": "lo-que-pasa-es-que",
    "published_on_amazon": true,
-   "labs_repo": "https://github.com/lfarizav/lo-que-pasa-es-que-administrar-kubernetes",
    "repo_updated_at": "2026-10-03T02:37:57Z",
    "lab_count": 5,
    "is_new": false,
+   "labs_repo": "https://github.com/lfarizav/lo-que-pasa-es-que-administrar-kubernetes",
    "amazon_url": {
     "es": "https://www.amazon.com/dp/B0HLXX1RQJ",
     "en": "https://www.amazon.com/dp/B0HLXXJBKW"
@@ -433,10 +430,10 @@
    },
    "series": "lo-que-pasa-es-que",
    "published_on_amazon": true,
-   "labs_repo": "https://github.com/lfarizav/lo-que-pasa-es-que-kubernetes",
    "repo_updated_at": "2026-09-11T03:26:04Z",
    "lab_count": 4,
    "is_new": false,
+   "labs_repo": "https://github.com/lfarizav/lo-que-pasa-es-que-kubernetes",
    "amazon_url": {
     "es": "https://www.amazon.com/dp/B0HJKPLLMN",
     "en": "https://www.amazon.com/dp/B0HJFKYX8Z"

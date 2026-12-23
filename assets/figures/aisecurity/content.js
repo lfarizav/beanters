@@ -4,15 +4,15 @@
 // Sentences that start "En la maqueta" / "In the model" describe the figure, not the course.
 
 export const COURSE = {
-  es: { title: "IA y seguridad para telco cloud native", level: "Avanzado · 48+ horas" },
-  en: { title: "AI & Security for Cloud-Native Telco", level: "Advanced · 48+ hours" },
+  es: { title: "IA y seguridad para telco cloud native", level: "Avanzado" },
+  en: { title: "AI & Security for Cloud-Native Telco", level: "Advanced" },
 };
 
 export const CHAPTERS = [
   {
     id: "M1", part: "racks",
-    es: { name: "IA en las operaciones de telco", hours: "8 h", idea: "Automatización con IA en entornos 4G/5G de producción.", lines: ["El programa es para ingenieros que operan esa automatización.", "Abre el programa con 8 de sus 48+ horas.", "En la maqueta, las cargas de IA corren en racks dentro de una jaula aislada."] },
-    en: { name: "AI in Telco Operations", hours: "8 h", idea: "AI-driven automation in production 4G/5G environments.", lines: ["The program is for engineers who operate that automation.", "It opens the program with 8 of its 48+ hours.", "In the model, AI workloads run in racks inside a sandbox cage."] },
+    es: { name: "IA en las operaciones de telco", hours: "8 h", idea: "Automatización con IA en entornos 4G/5G de producción.", lines: ["El programa es para ingenieros que operan esa automatización.", "Abre el programa con 8 horas.", "En la maqueta, las cargas de IA corren en racks dentro de una jaula aislada."] },
+    en: { name: "AI in Telco Operations", hours: "8 h", idea: "AI-driven automation in production 4G/5G environments.", lines: ["The program is for engineers who operate that automation.", "It opens the program with 8 hours.", "In the model, AI workloads run in racks inside a sandbox cage."] },
   },
   {
     id: "M2", part: "belt",
@@ -36,8 +36,8 @@ export const CHAPTERS = [
   },
   {
     id: "M6", part: "lamp",
-    es: { name: "NIST AI RMF y cumplimiento", hours: "6 h", idea: "Cumplimiento del NIST AI RMF.", lines: ["El programa cierra con el NIST AI RMF y el cumplimiento.", "En total, 48+ horas de nivel avanzado en seis módulos.", "En la maqueta, la luz de riesgo sigue en verde mientras la cuarentena hace su trabajo."] },
-    en: { name: "NIST AI RMF & Compliance", hours: "6 h", idea: "Compliance with the NIST AI RMF.", lines: ["The program closes with the NIST AI RMF and compliance.", "In all, 48+ hours at advanced level over six modules.", "In the model, the risk light stays green while quarantine does its job."] },
+    es: { name: "NIST AI RMF y cumplimiento", hours: "6 h", idea: "Cumplimiento del NIST AI RMF.", lines: ["El programa cierra con el NIST AI RMF y el cumplimiento.", "En total, seis módulos de nivel avanzado.", "En la maqueta, la luz de riesgo sigue en verde mientras la cuarentena hace su trabajo."] },
+    en: { name: "NIST AI RMF & Compliance", hours: "6 h", idea: "Compliance with the NIST AI RMF.", lines: ["The program closes with the NIST AI RMF and compliance.", "In all, six modules at advanced level.", "In the model, the risk light stays green while quarantine does its job."] },
   },
 ];
 

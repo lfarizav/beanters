@@ -4,8 +4,8 @@
 export const CHAPTERS = [
   {
     id: "01",
-    es: { name: "Fundamentos de LLM", sub: "Módulo de 8 h", idea: "La primera herramienta del estante: los fundamentos de los LLM.", lines: ["Abre un programa avanzado de 66+ horas.", "El programa va de los fundamentos de los LLM a la orquestación multiagente con el AEF.", "En la mesa, el brazo planea, actúa con esta herramienta y anota el resultado."] },
-    en: { name: "LLM Fundamentals", sub: "8 h module", idea: "The first tool on the rack: LLM fundamentals.", lines: ["It opens an advanced program of 66+ hours.", "The program runs from LLM fundamentals to multi-agent orchestration with the AEF.", "On the bench, the arm plans, acts with this tool and logs the result."] },
+    es: { name: "Fundamentos de LLM", sub: "Módulo de 8 h", idea: "La primera herramienta del estante: los fundamentos de los LLM.", lines: ["Abre un programa avanzado.", "El programa va de los fundamentos de los LLM a la orquestación multiagente con el AEF.", "En la mesa, el brazo planea, actúa con esta herramienta y anota el resultado."] },
+    en: { name: "LLM Fundamentals", sub: "8 h module", idea: "The first tool on the rack: LLM fundamentals.", lines: ["It opens an advanced program.", "The program runs from LLM fundamentals to multi-agent orchestration with the AEF.", "On the bench, the arm plans, acts with this tool and logs the result."] },
   },
   {
     id: "02",

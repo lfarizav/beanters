@@ -4,8 +4,8 @@
 // Sentences that start "En la maqueta" / "In the model" describe the figure, not the course.
 
 export const COURSE = {
-  es: { title: "Gestión del riesgo para telco e IA cloud native", level: "Intermedio → Avanzado · 40+ horas" },
-  en: { title: "Risk Management for Telco & Cloud-Native AI", level: "Intermediate → Advanced · 40+ hours" },
+  es: { title: "Gestión del riesgo para telco e IA cloud native", level: "Intermedio → Avanzado" },
+  en: { title: "Risk Management for Telco & Cloud-Native AI", level: "Intermediate → Advanced" },
 };
 
 export const CHAPTERS = [
@@ -36,8 +36,8 @@ export const CHAPTERS = [
   },
   {
     id: "M6",
-    es: { name: "Continuidad del negocio en cloud native", hours: "4 h", idea: "Continuidad del negocio en despliegues cloud native.", lines: ["Cierra el programa con 4 de sus 40+ horas.", "Nivel intermedio a avanzado.", "En la maqueta, la palanca de control lleva las fichas hacia la zona verde; el riesgo residual no desaparece."] },
-    en: { name: "Business Continuity for Cloud-Native", hours: "4 h", idea: "Business continuity for cloud-native deployments.", lines: ["It closes the program with 4 of its 40+ hours.", "Intermediate to advanced level.", "In the model, the control lever moves the tokens toward the green zone; residual risk does not vanish."] },
+    es: { name: "Continuidad del negocio en cloud native", hours: "4 h", idea: "Continuidad del negocio en despliegues cloud native.", lines: ["Cierra el programa con 4 horas.", "Nivel intermedio a avanzado.", "En la maqueta, la palanca de control lleva las fichas hacia la zona verde; el riesgo residual no desaparece."] },
+    en: { name: "Business Continuity for Cloud-Native", hours: "4 h", idea: "Business continuity for cloud-native deployments.", lines: ["It closes the program with 4 hours.", "Intermediate to advanced level.", "In the model, the control lever moves the tokens toward the green zone; residual risk does not vanish."] },
   },
 ];
 

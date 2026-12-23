@@ -7,8 +7,8 @@ const IN_EN = "Includes timed mock exams, live cluster scenarios and common exam
 export const CHAPTERS = [
   {
     id: "CKA",
-    es: { name: "CKA", sub: "Administración de clústeres", idea: "La primera llave abre el cajón de la administración de clústeres.", lines: ["Preparación centrada en el examen, unas 30 horas por ruta.", IN_ES, "Dictado por un Kubestronaut certificado que aprobó las tres."] },
-    en: { name: "CKA", sub: "Cluster Administration", idea: "The first key opens the cluster-administration drawer.", lines: ["Exam-focused preparation, about 30 hours per track.", IN_EN, "Taught by a certified Kubestronaut who has passed all three."] },
+    es: { name: "CKA", sub: "Administración de clústeres", idea: "La primera llave abre el cajón de la administración de clústeres.", lines: ["Preparación centrada en el examen.", IN_ES, "Dictado por un Kubestronaut certificado que aprobó las tres."] },
+    en: { name: "CKA", sub: "Cluster Administration", idea: "The first key opens the cluster-administration drawer.", lines: ["Exam-focused preparation.", IN_EN, "Taught by a certified Kubestronaut who has passed all three."] },
   },
   {
     id: "CKAD",
@@ -17,8 +17,8 @@ export const CHAPTERS = [
   },
   {
     id: "CKS",
-    es: { name: "CKS", sub: "Especialista en seguridad", idea: "La tercera llave abre el cajón del especialista en seguridad.", lines: ["La tercera certificación de la preparación.", "Cada ruta: unas 30 horas.", "En la escena, el dial de arriba marca los simulacros cronometrados."] },
-    en: { name: "CKS", sub: "Security Specialist", idea: "The third key opens the security-specialist drawer.", lines: ["The third certification of the prep.", "Each track: about 30 hours.", "In the model, the dial on top marks the timed mock exams."] },
+    es: { name: "CKS", sub: "Especialista en seguridad", idea: "La tercera llave abre el cajón del especialista en seguridad.", lines: ["La tercera certificación de la preparación.", "Cada certificación tiene su ruta.", "En la escena, el dial de arriba marca los simulacros cronometrados."] },
+    en: { name: "CKS", sub: "Security Specialist", idea: "The third key opens the security-specialist drawer.", lines: ["The third certification of the prep.", "Each certification has its own track.", "In the model, the dial on top marks the timed mock exams."] },
   },
 ];
 export const PARTS = {

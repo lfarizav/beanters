@@ -63,7 +63,7 @@
     es: Versiones de Kubernetes con soporte
     en: Supported Kubernetes releases
   summary:
-    es: Hoy se mantienen 1.37 (parche 1.37.2, fin de vida 2027-10-28), 1.36 (1.36.6, 2027-06-28) y 1.35 (1.35.10, 2027-02-28). Los últimos parches salieron el 13 de octubre de 2026.
+    es: Al 13 de octubre de 2026 se mantienen 1.37 (parche 1.37.2, fin de vida 2027-10-28), 1.36 (1.36.6, 2027-06-28) y 1.35 (1.35.10, 2027-02-28). Los últimos parches salieron el 13 de octubre de 2026.
     en: 'Three minors are supported: 1.37 (patch 1.37.2, end of life 2027-10-28), 1.36 (1.36.6, 2027-06-28) and 1.35 (1.35.10, 2027-02-28). Latest patches shipped on 2026-10-13.'
   source_url: https://kubernetes.io/releases/
   source_name: Kubernetes Releases
@@ -206,10 +206,8 @@
     es: 'Nuevo: laboratorios de Lo que pasa es que la red de Kubernetes (CKNE)'
     en: 'New: labs for the Kubernetes networking book (CKNE)'
   summary:
-    es: Repositorio público con los laboratorios del nuevo libro de redes en Kubernetes. El libro llegará pronto a Amazon.
-    en: Public repository with the labs of the new Kubernetes networking book. The book is coming to Amazon soon.
-  source_url: https://github.com/lfarizav/lo-que-pasa-es-que-redes-kubernetes
-  source_name: GitHub
+    es: Laboratorios del nuevo libro de redes en Kubernetes. El libro llegará pronto a Amazon.
+    en: Labs of the new Kubernetes networking book. The book is coming to Amazon soon.
   verified_on: '2026-11-26'
   label: VERIFIED
 - id: repo-gitops

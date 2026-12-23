@@ -57,8 +57,8 @@
 .pj-pin[data-pin="sena"] { transform: translate(-30%, -100%); align-items: flex-start; }
 .pj-pin[data-pin="sena"] i { margin-left: 30%; }
 
-.pj-bar { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.pj-dial { display: inline-flex; padding: 3px; gap: 2px; background: var(--track); border-radius: var(--r-pill); }
+.pj-bar { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.pj-dial { display: inline-flex; flex-wrap: wrap; padding: 3px; gap: 2px; background: var(--track); border-radius: var(--r-pill); }
 .pj-dial button, .pj-pause {
   border: 0; background: transparent; cursor: pointer; color: var(--muted); font-size: 14px; font-weight: 600;
   min-width: 44px; min-height: 44px; border-radius: var(--r-pill); transition: background-color .25s, color .25s, box-shadow .25s;

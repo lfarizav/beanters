@@ -4,8 +4,8 @@
 export const CHAPTERS = [
   {
     id: "01",
-    es: { name: "Contenedores y fundamentos de K8s", sub: "Módulo de 12 h", idea: "El plano de control reparte las cajas entre los nodos.", lines: ["Abre un programa de 50+ horas, de intermedio a avanzado.", "Aprendizaje por roles para desarrolladores, ingenieros de plataforma y SRE.", "El programa cubre la arquitectura de Kubernetes."] },
-    en: { name: "Containers + K8s Basics", sub: "12 h module", idea: "The control plane hands the crates out to the nodes.", lines: ["It opens a 50+ hour program, intermediate to advanced.", "Role-based learning for developers, platform engineers and SREs.", "The program covers Kubernetes architecture."] },
+    es: { name: "Contenedores y fundamentos de K8s", sub: "Módulo de 12 h", idea: "El plano de control reparte las cajas entre los nodos.", lines: ["Abre un programa de intermedio a avanzado.", "Aprendizaje por roles para desarrolladores, ingenieros de plataforma y SRE.", "El programa cubre la arquitectura de Kubernetes."] },
+    en: { name: "Containers + K8s Basics", sub: "12 h module", idea: "The control plane hands the crates out to the nodes.", lines: ["It opens an intermediate to advanced program.", "Role-based learning for developers, platform engineers and SREs.", "The program covers Kubernetes architecture."] },
   },
   {
     id: "02",

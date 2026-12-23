@@ -11,6 +11,8 @@
 }
 .chead .lede { margin-top: 22px; }
 .chead .btn-row { margin-top: 28px; }
+.chead .lede a { color: var(--link); }
+.prog[id], #s-prog, #s-cell { scroll-margin-top: 8px; }
 
 .section--first { padding-top: clamp(40px, 6vw, 72px); }
 .section h3 { font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; }
@@ -20,8 +22,9 @@
   display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 32px;
   padding: clamp(22px, 3.4vw, 36px);
 }
-.course__title { font-size: clamp(24px, 2.8vw, 32px); margin-top: 12px; }
-.course__head .pills { margin-top: 14px; }
+.course__line { font-size: 17px; line-height: 1.6; color: var(--body); max-width: 52ch; }
+.course__explore { margin-top: 12px; }
+.course__cta .btn, .enroll__side .btn, #s-enr ~ .btn-row .btn { padding-block: 8px; text-align: center; line-height: 1.3; }
 .course__cta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .course__fig { padding: 0 clamp(22px, 3.4vw, 36px) clamp(22px, 3.4vw, 36px); }
 .course__fig [data-mast-embed] { display: block; min-height: 120px; cursor: auto; }
@@ -38,7 +41,7 @@
 .two { display: grid; grid-template-columns: 1fr 1fr; }
 .two > * { padding: clamp(22px, 3.4vw, 36px); }
 .two > * + * { border-left: 1px solid var(--hairline); }
-.two h4 { margin: 0 0 12px; font-size: 15px; font-weight: 650; letter-spacing: -0.01em; color: var(--ink); }
+.two h3 { margin: 0 0 12px; font-size: 15px; font-weight: 650; letter-spacing: -0.01em; color: var(--ink); }
 .checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
 .checks li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; font-size: 15.5px; line-height: 1.5; color: var(--body); }
 .checks li::before { content: ""; width: 10px; height: 6px; margin-top: 6px; border-left: 2px solid var(--link); border-bottom: 2px solid var(--link); transform: rotate(-45deg) scale(.9); }
@@ -68,12 +71,32 @@
 .prog { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 20px clamp(24px, 4vw, 56px); padding: clamp(22px, 3.4vw, 36px); }
 .prog__level { font-size: 14px; color: var(--muted); font-weight: 500; }
 .prog h3 { margin-top: 6px; font-size: clamp(21px, 2.3vw, 26px); }
+.prog--line { display: block; }
+.prog--line p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; font-size: 16px; color: var(--body); }
 .prog__tag { margin-top: 6px; font-size: 16.5px; font-weight: 550; color: var(--ink-2); letter-spacing: -0.01em; }
 .prog__desc { margin-top: 12px; font-family: var(--serif); font-size: 16px; line-height: 1.8; color: var(--body); max-width: 64ch; }
 .prog .pills { margin-top: 16px; }
+.prog .pill { white-space: normal; }
 .prog .btn-row { margin-top: 20px; }
 .prog__fig { grid-column: 1 / -1; min-width: 0; }
 .prog__fig > div { display: block; min-height: 120px; cursor: auto; }
+/* Each figure loads late: with scripts on, hold its final height so nothing below moves and #prog links land.
+   Height = figure width x stage ratio + corner labels, buttons and the sentence under it. */
+@media (scripting: enabled) {
+  .prog__fig { container-type: inline-size; }
+  .prog__fig > [data-agentic-embed], .prog__fig > [data-certprep-embed] { height: calc(min(100cqw, 640px) * .8667 + 120px); }
+  .prog__fig > [data-kubernetes-embed] { height: calc(min(100cqw, 640px) * .8 + 122px); }
+  .prog__fig > [data-aisec-embed] { height: calc(min(100cqw, 640px) * .75 + 147px); }
+  .prog__fig > [data-risk-embed] { height: calc(min(100cqw, 640px) * .8125 + 146px); }
+}
+@media (scripting: enabled) and (max-width: 339px) {
+  .prog__fig > [data-risk-embed] { height: calc(100cqw * .8125 + 169px); }
+}
+@media (scripting: enabled) and (min-width: 640px) {
+  .prog__fig > [data-agentic-embed], .prog__fig > [data-certprep-embed] { height: calc(min(100cqw, 640px) * .8667 + 128px); }
+  .prog__fig > [data-kubernetes-embed] { height: calc(min(100cqw, 640px) * .8 + 131px); }
+  .prog__fig > [data-aisec-embed], .prog__fig > [data-risk-embed] { height: calc(min(100cqw, 760px) * .8125 + 152px); }
+}
 .prog__price { text-align: right; align-self: start; }
 .prog__amount { font-size: clamp(34px, 4vw, 48px); font-weight: 650; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; color: var(--ink); }
 .prog__per { margin-top: 8px; font-size: 14.5px; color: var(--muted); }
@@ -125,7 +148,7 @@
 
 @media (max-width: 860px) {
   .prog { grid-template-columns: minmax(0, 1fr); }
-  .prog__price { text-align: left; order: -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+  .prog__price { text-align: left; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
   .prog__per { margin-top: 0; }
   .enroll { grid-template-columns: 1fr; }
 }

@@ -1,9 +1,10 @@
 // Home page, "areas of action": one live isometric scene at the top of each pillar card.
 // Markup: <div class="ar" data-area data-src="/assets/figures/area-x/live.js?v=..." data-poster="..."> with an
 // <img class="ar-poster"> inside. The poster stays until the scene's script loads (and if it fails).
-// Each scene loads only when its card comes near the viewport, loops through its phases by itself (the
-// engine's idle tour), pauses offscreen (the engine's IntersectionObserver) and holds a still pose under
-// prefers-reduced-motion. Labels are HTML pins, bilingual, re-rendered when the page language changes.
+// Each scene loads only when its card comes near the viewport, plays through its phases once (the engine's
+// idle tour) and stops, pauses offscreen (the engine's IntersectionObserver) and holds a still pose under
+// prefers-reduced-motion. A pause button shows while it plays. Labels are HTML pins, bilingual,
+// re-rendered when the page language changes.
 import { mountFigure, langNow, darkNow, css } from "../agentic/engine.js";
 
 const V = "?v=20261030b";
@@ -19,7 +20,7 @@ const UI = {
 function card(root) {
   root.classList.add("iso"); // the kit palette and scene tokens are scoped to .iso
   const poster = root.getAttribute("data-poster");
-  let def = null, ctl = null, lang = null, ch = 0, paused = false, inked = false;
+  let def = null, ctl = null, lang = null, ch = 0, paused = false, inked = false, played = false, last = 0;
 
   async function setup() {
     try { [def] = await Promise.all([def || import(root.getAttribute("data-src")).then((m) => m.default), css(KIT_CSS), css(SCENE_CSS)]); } catch (e) { return; } // keep the poster
@@ -36,11 +37,11 @@ function card(root) {
         }).join("")}</div>
       </div>
       <div class="ar-bar">
-        <p class="ar-cap" aria-live="polite"><b></b> <span></span></p>
         <button type="button" class="ar-pause" aria-pressed="${paused}" aria-label="${paused ? UI[lang].play : UI[lang].pause}"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-pause" d="M7 5v10M13 5v10"/><path class="i-play" d="M7 5.2v9.6L14.6 10z"/></svg></button>
       </div>`;
     const btn = root.querySelector(".ar-pause");
     btn.hidden = still.matches;
+    if (played) btn.style.visibility = "hidden"; // keeps the bar's height
     btn.addEventListener("click", () => {
       paused = !paused;
       btn.setAttribute("aria-pressed", String(paused));
@@ -48,7 +49,7 @@ function card(root) {
       ctl?.hold(paused);
     });
     const start = still.matches ? def.still : ch;
-    ctl = mountFigure(root.querySelector(".ar-stage"), def, { lang, chapter: start, idle: true, still: paused, onChapter: show });
+    ctl = mountFigure(root.querySelector(".ar-stage"), def, { lang, chapter: start, idle: !played, still: paused || played, onChapter: show });
     show(ctl.chapter);
     if (!inked && !still.matches) { inked = true; ctl.ink(); }
     root.setAttribute("data-live", "");
@@ -57,10 +58,15 @@ function card(root) {
   function show(i) {
     ch = i;
     const G = def.chapters[i];
-    root.querySelector(".ar-cap b").textContent = `${i + 1}/${def.chapters.length}`;
-    root.querySelector(".ar-cap span").textContent = G[lang].name;
+    /* The last phase has had its time: stop there, once and for all. */
+    if (i === def.chapters.length - 1 && !played && !still.matches && !last) last = setTimeout(stop, def.dwell(i));
     root.querySelectorAll(".ar-pin").forEach((p) => p.toggleAttribute("data-on", G.pins.includes(p.dataset.pin)));
     root.dataset.chapter = String(i);
+  }
+  function stop() {
+    played = true;
+    ctl?.hold(true);
+    const b = root.querySelector(".ar-pause"); if (b) b.style.visibility = "hidden";
   }
   const io = new IntersectionObserver((entries) => {
     if (entries.some((e) => e.isIntersecting)) { io.disconnect(); setup(); }
@@ -77,3 +83,11 @@ function card(root) {
 }
 
 document.querySelectorAll("[data-area]").forEach(card);
+
+/* A card with a still poster only: show the poster's own dark version, like its live siblings. */
+document.querySelectorAll(".ar--still .ar-poster").forEach((img) => {
+  const src = img.getAttribute("src");
+  const paint = () => { img.src = src + (darkNow() ? "#dark" : ""); };
+  new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  paint();
+});

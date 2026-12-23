@@ -109,7 +109,7 @@ h1, h2, h3, p { margin: 0; }
   max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); height: 60px;
   display: flex; align-items: center; gap: 20px;
 }
-.brand { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; font-weight: 650; letter-spacing: -0.015em; font-size: 16px; }
+.brand { display: inline-flex; align-items: center; min-height: 44px; gap: 9px; color: var(--ink); text-decoration: none; font-weight: 650; letter-spacing: -0.015em; font-size: 16px; }
 .brand__mark { width: 26px; height: 26px; color: var(--ink); flex: none; }
 .nav__links { display: flex; gap: 4px; margin-left: 8px; }
 .nav__links a {
@@ -119,8 +119,11 @@ h1, h2, h3, p { margin: 0; }
 .nav__links a:hover { color: var(--ink); background: var(--track); }
 .nav__links a[aria-current="page"] { color: var(--ink); font-weight: 600; }
 .nav__tools { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+/* Contact: a small dark button where the full menu shows, the last menu item below that. */
+.nav__mail { min-height: 44px; padding: 0 16px; font-size: 14px; }
+.nav__links a.nav__mail-item { display: none; }
 .icon-btn {
-  width: 40px; height: 40px; border-radius: var(--r-pill); border: 0; background: transparent;
+  width: 44px; height: 44px; border-radius: var(--r-pill); border: 0; background: transparent;
   display: grid; place-items: center; cursor: pointer; color: var(--ink);
   transition: background-color .2s, transform .1s;
 }
@@ -169,11 +172,12 @@ h1, h2, h3, p { margin: 0; }
 
 /* ---------- Footer ---------- */
 .footer { margin-top: var(--section); border-top: 1px solid var(--hairline); padding: 48px 0 40px; font-size: 14px; color: var(--muted); }
-.footer__in { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; }
+.footer__in { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; }
 .footer__note { margin-top: 14px; max-width: 40ch; line-height: 1.6; }
+.footer__note + .footer__note { margin-top: 8px; font-size: 13px; }
 .footer__col { display: flex; flex-direction: column; gap: 4px; }
 .footer__col h2 { font-size: 13px; font-weight: 650; color: var(--ink); margin-bottom: 6px; }
-.footer__col a { color: var(--muted); text-decoration: none; min-height: 32px; display: inline-flex; align-items: center; }
+.footer__col a { color: var(--muted); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
 .footer__col a:hover { color: var(--ink); }
 .footer__copy { grid-column: 1 / -1; padding-top: 22px; border-top: 1px solid var(--hairline); font-size: 13px; }
 
@@ -188,7 +192,7 @@ h1, h2, h3, p { margin: 0; }
   display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: var(--r-pill);
   background: var(--track); color: var(--body); font-size: 13px; font-weight: 550; white-space: nowrap;
 }
-.text-link { color: var(--link); font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; min-height: 36px; }
+.text-link { color: var(--link); font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
 .text-link:hover { text-decoration: underline; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
 .btn svg { width: 18px; height: 18px; flex: none; }
@@ -216,7 +220,9 @@ h1, h2, h3, p { margin: 0; }
 .nav__menu .i-close { display: none; }
 .nav.is-open .nav__menu .i-close { display: block; }
 .nav.is-open .nav__menu .i-open { display: none; }
-@media (max-width: 760px) {
+@media (max-width: 1023px) {
+  .site .nav__mail { display: none; }
+  .site .nav__links a.nav__mail-item { display: flex; }
   .site .nav__in { gap: 10px; }
   .site .nav__menu { display: grid; }
   .site .nav__links {
@@ -229,6 +235,12 @@ h1, h2, h3, p { margin: 0; }
   .site .nav.is-open .nav__links { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
   .site .nav__links a { font-size: 16px; padding: 0 14px; min-height: 48px; display: flex; align-items: center; border-radius: var(--r-thumb); }
   .site .nav__links a[aria-current="page"] { background: var(--track); }
+}
+
+/* Narrowest phones: the header tools close up so the 44 px menu button stays on screen. */
+@media (max-width: 359px) {
+  .site .nav__in, body:not(.site) .nav__in { gap: 6px; }
+  .nav__tools { gap: 0; }
 }
 
 /* ---------- Responsive ---------- */

@@ -18,10 +18,7 @@
 .pill--accent { background: var(--ink); color: var(--ground); }
 .pt__free { font-size: 13px; font-weight: 600; color: var(--link); }
 .pt--featured { box-shadow: var(--sh-panel), inset 0 0 0 1px var(--hairline-2); }
-.pt-more { padding: clamp(22px, 3.2vw, 34px) clamp(18px, 3.4vw, 36px); }
-.pt-more h2 { font-size: clamp(20px, 2.2vw, 25px); font-weight: 650; letter-spacing: -0.022em; }
-.pt-more p { margin-top: 8px; color: var(--muted); max-width: 64ch; }
-.pt-more .btn-row { margin-top: 16px; }
+.pt-invite .btn-row { justify-content: center; }
 
 /* ---------- Legal ---------- */
 .legal { padding-top: clamp(36px, 7vw, 80px); }
@@ -52,3 +49,4 @@
 /* Year headings on the presentations page */
 .yr { font-size: clamp(26px, 3.2vw, 36px); font-weight: 650; letter-spacing: -0.03em; line-height: 1.1; margin-top: clamp(14px, 2vw, 24px); font-variant-numeric: tabular-nums; }
 .yr:first-child { margin-top: 0; }
+.dt-about .prose + .prose { margin-top: 12px; }

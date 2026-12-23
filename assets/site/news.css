@@ -92,3 +92,4 @@
 @media (max-width: 620px) {
   .nw-grid, .nw-grid--2 { grid-template-columns: minmax(0, 1fr); }
 }
+.nw-checked { margin-top: 12px; font-size: 14px; color: var(--muted); }

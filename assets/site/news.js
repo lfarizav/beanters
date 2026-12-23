@@ -9,7 +9,7 @@
   var L = document.documentElement.getAttribute("lang") === "en" ? "en" : "es";
   var T = {
     es: {
-      all: "Todas", verified: "Verificado el", source: "Fuente", more: "Puntos clave",
+      all: "Todas", verified: "Verificado el", checked: "Revisamos cada fuente el ", source: "Fuente", more: "Puntos clave",
       count: function (n, t) { return n === t ? t + (t === 1 ? " novedad" : " novedades") : n + " de " + t + " novedades"; },
       labs: function (n) { return n + (n === 1 ? " laboratorio" : " laboratorios"); },
       updated: "Repositorio actualizado el", repo: "Laboratorios en GitHub", amazon: "Ver en Amazon",
@@ -20,7 +20,7 @@
       labels: { VERIFIED: "Fuente revisada", "VENDOR CLAIM": "Dato del proveedor", SPECULATIVE: "Por confirmar" }
     },
     en: {
-      all: "All", verified: "Verified on", source: "Source", more: "Key points",
+      all: "All", verified: "Verified on", checked: "We checked every source on ", source: "Source", more: "Key points",
       count: function (n, t) { return n === t ? t + (t === 1 ? " item" : " items") : n + " of " + t + " items"; },
       labs: function (n) { return n + (n === 1 ? " lab" : " labs"); },
       updated: "Repository updated on", repo: "Labs on GitHub", amazon: "See on Amazon",
@@ -87,6 +87,7 @@
   var count = document.getElementById("nw-count");
   var empty = document.getElementById("nw-empty");
   var news = [], state = { cat: "", q: "" };
+  var oneCheck = null; /* the check date, when every note shares it: said once at the top */
 
   function newsCard(it) {
     var c = catOf(it.category);
@@ -119,7 +120,7 @@
     var lab = it.label && T.labels[String(it.label).toUpperCase()];
     stamp.appendChild(document.createTextNode((lab ? lab + " · " : "") + T.verified + " "));
     stamp.appendChild(timeEl(it.verified_on, "tnum"));
-    foot.appendChild(stamp);
+    if (!(oneCheck && String(it.label).toUpperCase() === "VERIFIED")) foot.appendChild(stamp);
     li.appendChild(foot);
     li._text = fold([pick(it.title), pick(it.summary), it.source_name, c[L], hl.map(pick).join(" ")].join(" "));
     return li;
@@ -242,7 +243,7 @@
     var src = safe(it.source_url);
     if (src) row.appendChild(extLink(src, T.soonCta, amz ? "text-link" : "btn btn--quiet"));
     li.appendChild(row);
-    if (it.verified_on) {
+    if (it.verified_on && it.verified_on !== oneCheck) {
       var st = el("p", "nw-stamp");
       st.appendChild(document.createTextNode(T.verified + " "));
       st.appendChild(timeEl(it.verified_on, "tnum"));
@@ -262,6 +263,15 @@
     news = (data.novedades || []).slice().sort(function (a, b) {
       return String(b.date).localeCompare(String(a.date));
     });
+    var dates = news.concat(data.proximamente || []).map(function (it) { return it.verified_on; });
+    oneCheck = dates.length && dates.every(function (d) { return d && d === dates[0]; }) ? dates[0] : null;
+    var said = document.getElementById("nw-checked");
+    if (oneCheck && said) {
+      said.textContent = T.checked;
+      said.appendChild(timeEl(oneCheck, "tnum"));
+      said.appendChild(document.createTextNode("."));
+      said.hidden = false;
+    }
     feed.textContent = "";
     news.forEach(function (it) { feed.appendChild(newsCard(it)); });
     buildFilters();

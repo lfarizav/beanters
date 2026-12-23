@@ -1,4 +1,4 @@
-/* Home welcome, once per browser session.
+/* Home welcome, once per browser session, and never in a session that showed the holiday card.
    A round window opens in the hero. A small robot climbs into it over the sill (one slip,
    then it makes it), walks to the middle, greets by the visitor's local time and asks its
    question. A drone arrives, hooks the robot's antenna loop and flies off with it; the
@@ -11,20 +11,18 @@
    - ?welcome=1 replays it even when this session has already seen it. */
 
 const KEY = "bt-welcome";
-const CSS_URL = new URL("./welcome.css?v=20261030e", import.meta.url).href;
+const CSS_URL = new URL("./welcome.css?v=20261223c", import.meta.url).href;
 
 const TEXT = {
   es: {
     morning: "¡Buenos días!", afternoon: "¡Buenas tardes!", evening: "¡Buenas noches!",
-    ask: "¿Quieres aprender de tecnologías cloud-native, AI-native y Physical AI para telcos?",
-    go: "¡Vámonos! Necesitamos optimizar y agregar nuevos servicios a una infraestructura telco.",
-    bye: "¡Cuídate!", close: "Cerrar la bienvenida",
+    ask: "¿Quiere montar un laboratorio 5G o formar a su equipo?",
+    bye: "¡Hasta pronto!", close: "Cerrar la bienvenida",
   },
   en: {
     morning: "Good morning!", afternoon: "Good afternoon!", evening: "Good evening!",
-    ask: "Want to learn cloud-native, AI-native and Physical AI technologies for telcos?",
-    go: "Let's go! We need to optimize and add new services to a telco infrastructure.",
-    bye: "Take care!", close: "Close the welcome",
+    ask: "Want to set up a 5G lab or train your team?",
+    bye: "See you soon!", close: "Close the welcome",
   },
 };
 const lang = () => (document.documentElement.getAttribute("lang") === "en" ? "en" : "es");
@@ -35,6 +33,8 @@ function greetingKey(d = new Date()) {
 }
 
 function seen() { try { return sessionStorage.getItem(KEY) === "1"; } catch (e) { return false; } }
+/* The holiday card (assets/fiestas) sets this: one greeting per session is enough. */
+function greeted() { try { return sessionStorage.getItem("fiestas") === "1"; } catch (e) { return false; } }
 function markSeen() { try { sessionStorage.setItem(KEY, "1"); } catch (e) {} }
 function forced() { try { return new URLSearchParams(location.search).get("welcome") === "1"; } catch (e) { return false; } }
 function webgl() {
@@ -122,7 +122,7 @@ const lerp = (a, b, k) => a + (b - a) * k;
 const T = {
   open: 0.0, jump: [0.35, 0.7], pull1: [0.75, 1.45], slip: [1.45, 1.65], pull2: [2.0, 2.7],
   leg: [2.4, 2.85], heave: [3.0, 3.5], walk: [3.7, 4.6], greet: [4.7, 6.8], ask: [7.1, 10.4],
-  droneIn: [9.9, 11.3], hook: [11.3, 11.8], go: [11.5, 15.4], lift: [11.9, 12.6], bye: [13.4, 15.4],
+  droneIn: [9.9, 11.3], hook: [11.3, 11.8], lift: [11.9, 12.6], bye: [13.4, 15.4],
   away: [14.3, 16.0], close: 16.0, end: 16.7,
 };
 
@@ -137,11 +137,10 @@ async function play() {
   root.innerHTML =
     '<div class="bw-port"></div><canvas class="bw-canvas" aria-hidden="true"></canvas>' +
     '<div class="bw-bubble" data-who="robot" aria-hidden="true"></div>' +
-    '<div class="bw-bubble" data-who="drone" aria-hidden="true"></div>' +
     `<button type="button" class="bw-close">${closeSvg}</button>` +
     '<p class="sr-only" aria-live="polite"></p>';
   const port = root.querySelector(".bw-port"), canvas = root.querySelector("canvas");
-  const bRobot = root.querySelector('[data-who="robot"]'), bDrone = root.querySelector('[data-who="drone"]');
+  const bRobot = root.querySelector('[data-who="robot"]');
   const closeBtn = root.querySelector(".bw-close"), live = root.querySelector("[aria-live]");
   closeBtn.setAttribute("aria-label", t("close")); closeBtn.title = t("close");
   document.body.appendChild(root);
@@ -334,7 +333,7 @@ async function play() {
     return { x: cam.left + (v3.x * 0.5 + 0.5) * cam.cw, y: cam.top + (-v3.y * 0.5 + 0.5) * cam.ch };
   }
   const said = new Set();
-  function bubble(el, key, on, anchor, below) {
+  function bubble(el, key, on, anchor) {
     if (!on) { el.classList.remove("is-on"); return; }
     const txt = key === "greet" ? t(greetingKey()) : t(key);
     if (el.dataset.key !== key || el.dataset.lang !== lang()) {
@@ -348,11 +347,10 @@ async function play() {
     const w = el.offsetWidth, h = el.offsetHeight;
     const x = Math.max(minL, portLeft - 14 - w);
     const navB = (document.getElementById("nav")?.getBoundingClientRect().bottom || 0) + scrollY + 8;
-    const y = Math.max(navB, L.cy - L.R - 10, below || 0, anchor.y - h / 2);
+    const y = Math.max(navB, L.cy - L.R - 10, anchor.y - h / 2);
     el.style.left = x + "px"; el.style.top = y + "px";
     el.style.setProperty("--tail", Math.max(14, Math.min(h - 14, anchor.y - y)) + "px");
     el.classList.add("is-on");
-    return y + h;
   }
 
   /* ---------- Animation ---------- */
@@ -515,18 +513,15 @@ async function play() {
     robotPose(s); dronePose(s);
     renderer.render(scene, camera);
     const head = robot.root.position, hy = head.y + 0.95 * RS;
-    const rp = toPage(head.x, hy, head.z), dp = toPage(drone.root.position.x, drone.root.position.y, drone.root.position.z);
-    const dOn = s > T.go[0] && s < T.go[1];
-    const dBottom = dOn ? bubble(bDrone, "go", true, dp) + 8 : 0;
-    if (!dOn) bubble(bDrone, "go", false);
+    const rp = toPage(head.x, hy, head.z);
     const line = s > T.greet[0] && s < T.greet[1] ? "greet" : s > T.ask[0] && s < T.ask[1] ? "ask" : s > T.bye[0] && s < T.bye[1] ? "bye" : null;
-    if (line) bubble(bRobot, line, true, rp, dBottom); else bubble(bRobot, null, false);
+    if (line) bubble(bRobot, line, true, rp); else bubble(bRobot, null, false);
     if (s > T.close) finish();
   }
   function finish() {
     if (done) return; done = true;
     root.classList.add("is-closing");
-    bRobot.classList.remove("is-on"); bDrone.classList.remove("is-on");
+    bRobot.classList.remove("is-on");
     document.removeEventListener("keydown", onKey);
     removeEventListener("resize", onResize);
     if (root.contains(document.activeElement) && opener && opener.focus) opener.focus({ preventScroll: true });
@@ -550,7 +545,7 @@ async function play() {
 }
 
 function start() {
-  if (seen() && !forced()) return;
+  if ((seen() || greeted()) && !forced()) return;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { markSeen(); loadCss().then(staticNote); return; }
   if (!webgl()) return;
   markSeen();

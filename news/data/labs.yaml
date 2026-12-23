@@ -68,7 +68,6 @@
     en: Here's What's Actually Going On with Kubernetes Networking
   series: lo-que-pasa-es-que
   published_on_amazon: false
-  labs_repo: https://github.com/lfarizav/lo-que-pasa-es-que-redes-kubernetes
   repo_updated_at: '2026-11-24T13:27:08Z'
   lab_count: 6
   is_new: true

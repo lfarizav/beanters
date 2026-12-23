@@ -183,8 +183,9 @@
             <div class="staticrypt-page">
                 <div class="staticrypt-form">
                     <div class="staticrypt-instructions">
-                        <p class="staticrypt-title">Llave Maestra</p>
-                        <p>Esta vista previa está protegida. Ingresa tu llave maestra de acceso o <a href="mailto:contacto@beanters.com?subject=Solicitud%20Llave%20Maestra%20%E2%80%94%20Redes%20Celulares%202G%20a%206G&body=Hola%20Luis%2C%0A%0AMe%20interesa%20la%20vista%20previa%20del%20curso%20de%20Redes%20Celulares%20(2G%20a%206G).%0A%0ANombre%3A%20%0AEmpresa%2FUniversidad%3A%20%0ACorreo%3A%20%0A%0AGracias." style="color:#00D9FF">solicita una aqu&#237;</a>.</p>
+                        <p class="staticrypt-title">Llave de acceso</p>
+                        <p>Esta vista previa está protegida. Ingrese su llave de acceso o <a href="mailto:contacto@beanters.com?subject=Solicitud%20de%20llave%20de%20acceso%3A%20Redes%20Celulares%202G%20a%206G&body=Hola%2C%0A%0AMe%20interesa%20la%20vista%20previa%20del%20curso%20de%20Redes%20Celulares%20%282G%20a%206G%29.%0A%0ANombre%3A%20%0AEmpresa%2FUniversidad%3A%20%0ACorreo%3A%20%0A%0AGracias." style="color:#00D9FF">pídala por correo</a>.</p>
+                        <p lang="en">This preview is protected. Enter your access key or <a href="mailto:contacto@beanters.com?subject=Access%20key%20request%3A%20Cellular%20Networks%202G%20to%206G&body=Hello%2C%0A%0AI%20am%20interested%20in%20the%20preview%20of%20the%20Cellular%20Networks%20course%20%282G%20to%206G%29.%0A%0AName%3A%20%0ACompany%2FUniversity%3A%20%0AEmail%3A%20%0A%0AThanks." style="color:#00D9FF">request it by email</a>.</p>
                     </div>
 
                     <hr class="staticrypt-hr" />
@@ -195,7 +196,7 @@
                                 id="staticrypt-password"
                                 type="password"
                                 name="password"
-                                placeholder="Password"
+                                placeholder="Llave"
                                 autofocus
                             />
 
@@ -209,10 +210,10 @@
 
                         <label id="staticrypt-remember-label" class="staticrypt-remember hidden">
                             <input id="staticrypt-remember" type="checkbox" name="remember" />
-                            Remember me
+                            Recordarme
                         </label>
 
-                        <input type="submit" class="staticrypt-decrypt-button" value="Acceder con llave maestra" />
+                        <input type="submit" class="staticrypt-decrypt-button" value="Acceder con la llave" />
                     </form>
                 </div>
             </div>
@@ -816,7 +817,7 @@ exports.init = init;
 
   return exports;
 })());
-            const templateError = "Bad password!",
+            const templateError = "Llave incorrecta",
                 templateToggleAltShow = "Show password",
                 templateToggleAltHide = "Hide password",
                 isRememberEnabled = true,
@@ -894,5 +895,7 @@ exports.init = init;
                 }
             });
         </script>
-    </body>
+    <style>.mail{width:min(384px,calc(100vw - 32px));margin:auto;padding:28px;border:0;border-radius:22px;background:#111f2e;color:#eaf0f6;font-family:system-ui,sans-serif}.mail[open]{display:flex;flex-direction:column;gap:12px}.mail::backdrop{background:rgba(6,13,22,.55)}.mail h2,.mail p{margin:0;text-align:center}.mail a,.mail button{min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid #2b3d50;border-radius:999px;background:none;color:inherit;font:inherit;text-decoration:none;cursor:pointer}</style>
+<script src="/assets/site/mail.js?v=20261223c" defer></script>
+</body>
 </html>

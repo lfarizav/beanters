@@ -149,7 +149,6 @@ window.BOOKS = [
       es: "/books/samples/lo-que-pasa-es-que-redes-kubernetes-es-sample.pdf",
       en: "/books/samples/lo-que-pasa-es-que-redes-kubernetes-en-sample.pdf"
     },
-    labs: "https://github.com/lfarizav/lo-que-pasa-es-que-redes-kubernetes",
     /* Kubestronaut fact for the reading order (CNCF, cncf.io/training/kubestronaut/, read 2026-11-26). */
     cert: {
       es: "CKNE es la 6.ª certificación del título Kubestronaut: obligatoria desde el 15 de febrero de 2027.",

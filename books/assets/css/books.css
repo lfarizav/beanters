@@ -98,7 +98,7 @@
 .buy--main { background: var(--hue); color: #fff; box-shadow: none; }
 .buy--main:hover { background: var(--hue); box-shadow: var(--sh-lift); }
 .item__extra { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 6px 22px; }
-.extra-link { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; font-size: 14.5px; font-weight: 550; color: var(--link); text-decoration: none; }
+.extra-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14.5px; font-weight: 550; color: var(--link); text-decoration: none; }
 .extra-link:hover { text-decoration: underline; }
 .extra-link svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .extra-link .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
@@ -179,7 +179,7 @@
 .shelf__detail .item { padding: 0; }
 .shelf__detail h3:focus { outline: none; }
 .shelf__close {
-  position: absolute; z-index: 2; top: 18px; right: 0; width: 40px; height: 40px; border: 0; border-radius: var(--r-pill);
+  position: absolute; z-index: 2; top: 18px; right: 0; width: 44px; height: 44px; border: 0; border-radius: var(--r-pill);
   display: grid; place-items: center; background: var(--track, transparent); color: var(--ink); cursor: pointer;
 }
 .shelf__close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
