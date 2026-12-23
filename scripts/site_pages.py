@@ -81,8 +81,14 @@ def es_text(rel, key):
     sys.exit("missing Spanish text %s in %s" % (key, rel))
 
 
+# Texts used by About, FAQ and the talk pages that the home page no longer carries (or words differently).
+PROFILE = json.loads(read("scripts/profile.json"))
+
+
 def tx(rel, key, lang):
     """The site's own sentence for key, in the requested language (raw HTML)."""
+    if rel == "index.html" and key in PROFILE[lang]:
+        return PROFILE[lang][key]
     if lang == "es":
         return es_text(rel, key)
     d = en_dict(rel)

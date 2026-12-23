@@ -56,7 +56,10 @@
   function build() {
     box.innerHTML = "";
     box.setAttribute("role", "group");
+    /* data-counters="visits" shows only that counter; empty shows all. */
+    var only = box.getAttribute("data-counters");
     [["visits", "visits"], ["books", "books_opened"]].forEach(function (p) {
+      if (only && only !== p[0]) return;
       var item = document.createElement("p");
       item.className = "counter";
       var num = document.createElement("span");
