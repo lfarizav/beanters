@@ -61,6 +61,6 @@ export const UI = {
 };
 
 export const ENROLL = {
-  es: "mailto:lfarizav@gmail.com?subject=Gesti%C3%B3n%20del%20riesgo%20para%20telco%20e%20IA%20cloud%20native%3A%20229%20USD&body=Hola%20Luis%2C%0A%0AQuiero%20inscribirme%20(USD%20229).%0A%0ANombre%3A%20%0AEmpresa%2FUniversidad%3A%20%0ACargo%3A%20%0AInicio%20preferido%3A%20%0A%0AGracias.",
-  en: "mailto:lfarizav@gmail.com?subject=Risk%20Management%20Telco%20%26%20Cloud-Native%20AI%3A%20229%20USD&body=Hi%20Luis%2C%0A%0AI%27d%20like%20to%20enroll%20(USD%20229).%0A%0AName%3A%20%0ACompany%2FUniversity%3A%20%0ARole%3A%20%0APreferred%20start%3A%20%0A%0AThanks.",
+  es: "mailto:contacto@beanters.com?subject=Gesti%C3%B3n%20del%20riesgo%20para%20telco%20e%20IA%20cloud%20native%3A%20229%20USD&body=Hola%20Luis%2C%0A%0AQuiero%20inscribirme%20(USD%20229).%0A%0ANombre%3A%20%0AEmpresa%2FUniversidad%3A%20%0ACargo%3A%20%0AInicio%20preferido%3A%20%0A%0AGracias.",
+  en: "mailto:contacto@beanters.com?subject=Risk%20Management%20Telco%20%26%20Cloud-Native%20AI%3A%20229%20USD&body=Hi%20Luis%2C%0A%0AI%27d%20like%20to%20enroll%20(USD%20229).%0A%0AName%3A%20%0ACompany%2FUniversity%3A%20%0ARole%3A%20%0APreferred%20start%3A%20%0A%0AThanks.",
 };

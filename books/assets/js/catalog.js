@@ -114,7 +114,7 @@
   };
 
   /* The one contact address for books without a sample; every invitation reads it from here. */
-  var MAIL = "lfarizav@gmail.com";
+  var MAIL = "contacto@beanters.com";
   /* mailto: with a prefilled, URL-encoded subject (page language, full title); no body. */
   function mailHref(g) { return "mailto:" + MAIL + "?subject=" + encodeURIComponent(t("mailSubject") + g.title[state.lang]); }
   function inviteHTML(g) {

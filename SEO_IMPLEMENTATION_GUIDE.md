@@ -31,7 +31,7 @@
   "contactPoint": {
     "@type": "ContactPoint",
     "contactType": "Sales",
-    "telephone": "+57-313-398-0338",
+    "email": "contacto@beanters.com",
     "email": "luis@beanters.com",
     "url": "https://beanters.com/#contact"
   },
@@ -362,4 +362,4 @@
 
 See `/README.md` for full documentation.
 
-Contact: luis@beanters.com | WhatsApp: +57 313-398-0338
+Contact: luis@beanters.com

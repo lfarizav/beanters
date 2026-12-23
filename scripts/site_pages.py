@@ -132,7 +132,7 @@ TALKS = [
          doc_title={"es": "KCD Colombia 2025: redes celulares privadas", "en": "KCD Colombia 2025: Private Cellular Networks Talk"}),
     dict(slug="5g-broadcast-colombia", year="", venue="pm21", badge="pm22", abs="pm24", title_key="pm23",
          tags=["5G Broadcast", "FeMBMS", "5G MBS", "MinTIC", "Colombia", "pm25"],
-         link=("mailto:lfarizav@gmail.com?subject=Solicitud%20de%20la%20presentaci%C3%B3n%20del%20piloto%205G%20Broadcast", "pm26", "pm33"),
+         link=("mailto:contacto@beanters.com?subject=Solicitud%20de%20la%20presentaci%C3%B3n%20del%20piloto%205G%20Broadcast", "pm26", "pm33"),
          pilot=True,
          doc_title={"es": "Primer piloto de 5G Broadcast en Colombia", "en": "First 5G Broadcast Pilot in Colombia"}),
 ]
@@ -237,8 +237,7 @@ def footer_html(lang):
     </nav>
     <nav class="footer__col" aria-label="{u['contact']}">
       <h2>{u['contact']}</h2>
-      <a href="https://wa.me/573133980338" target="_blank" rel="noopener">WhatsApp</a>
-      <a href="mailto:lfarizav@gmail.com">{u['email']}</a>
+      <a href="mailto:contacto@beanters.com">{u['email']}</a>
       <a href="https://github.com/lfarizav" target="_blank" rel="noopener">GitHub</a>
       <a href="https://linkedin.com/in/lfarizav" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://www.amazon.com/stores/PhD-Luis-Felipe-Ariza-Vesga/author/B0HJT5N651" target="_blank" rel="noopener">{u['amazon']}</a>
@@ -671,10 +670,9 @@ def build_about():
       <h2>{tx(HOME, 'contactTitle', lang)}</h2>
       <p class="prose">{tx(HOME, 'contactBody', lang)}</p>
       <div class="btn-row" style="margin-top:14px">
-        <a class="btn btn--primary" href="{tx(HOME, 'waHref', lang) if lang == 'en' else 'https://wa.me/573133980338?text=Hola%20Luis%2C%20quiero%20hablar%20sobre%20formaci%C3%B3n%20para%20mi%20equipo.'}" target="_blank" rel="noopener">{tx(HOME, 'ctaWhatsapp', lang)}</a>
-        <a class="btn btn--quiet" href="{tx(HOME, 'mailHref', lang) if lang == 'en' else 'mailto:lfarizav@gmail.com?subject=Formaci%C3%B3n'}">{tx(HOME, 'ctaEmail', lang)}</a>
+        <a class="btn btn--primary" href="{tx(HOME, 'mailHref', lang) if lang == 'en' else 'mailto:contacto@beanters.com?subject=Formaci%C3%B3n'}">{tx(HOME, 'ctaEmail', lang)}</a>
       </div>
-      <p class="dt-note">+57 313 398 0338 / lfarizav@gmail.com</p>
+      <p class="dt-note">contacto@beanters.com</p>
     </div>
   </section>"""
         if lang == "es":
@@ -732,7 +730,7 @@ def build_faq():
                  [Hm("talksSub") + " Están en <a href=\"/presentations/\">Presentaciones</a>."]),
                 ("¿Cuánto cuesta la revisión de seguridad de apps hechas con IA?", [Hm("rvBody")]),
                 ("¿Cómo contacto a Luis?",
-                 [f"{Hm('contactBody')} Por WhatsApp o por correo: +57 313 398 0338 y lfarizav@gmail.com. Beanters trabaja desde Bogotá."]),
+                 [f"{Hm('contactBody')} Correo: contacto@beanters.com. Beanters trabaja desde Bogotá."]),
             ]
         else:
             qa = [
@@ -758,7 +756,7 @@ def build_faq():
                  [Hm("talksSub") + " They are on <a href=\"/en/presentations/\">Presentations</a>."]),
                 ("How much does the security review of apps built with AI cost?", [Hm("rvBody")]),
                 ("How do I contact Luis?",
-                 [f"{Hm('contactBody')} By WhatsApp or email: +57 313 398 0338 and lfarizav@gmail.com. Beanters works from Bogotá."]),
+                 [f"{Hm('contactBody')} Email: contacto@beanters.com. Beanters works from Bogotá."]),
             ]
         items = ""
         for q, parts in qa:

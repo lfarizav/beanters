@@ -8,7 +8,7 @@ export default stageScene({
   title: { es: "Preparación CKA / CKAD / CKS", en: "CKA / CKAD / CKS Certification Prep" },
   chapters: CHAPTERS,
   // enrolment mail from courses/index.html (the program's "Inscribirme" button); no free preview page exists
-  enroll: "mailto:lfarizav@gmail.com?subject=Preparaci%C3%B3n%20para%20la%20certificaci%C3%B3n%20CKA%3A%20149%20USD&body=Hola%20Luis%2C%0A%0AQuiero%20inscribirme%20(USD%20149).%0A%0ANombre%3A%20%0ACertificaci%C3%B3n%20objetivo%3A%20%0AFecha%20objetivo%20del%20examen%3A%20%0A%0AGracias.",
+  enroll: "mailto:contacto@beanters.com?subject=Preparaci%C3%B3n%20para%20la%20certificaci%C3%B3n%20CKA%3A%20149%20USD&body=Hola%20Luis%2C%0A%0AQuiero%20inscribirme%20(USD%20149).%0A%0ANombre%3A%20%0ACertificaci%C3%B3n%20objetivo%3A%20%0AFecha%20objetivo%20del%20examen%3A%20%0A%0AGracias.",
   preview: null,
   css: HERE + "certprep.css",
   maxWidth: 720,
