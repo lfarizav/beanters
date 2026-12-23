@@ -30,8 +30,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://beanters.com"
-CSS_V = {"site": "20261031a", "pages": "20261030a", "detail": "20261126a"}
-JS_V = {"site": "20261101a", "counter": "20261031a"}
+CSS_V = {"site": "20261223a", "pages": "20261030a", "detail": "20261126a"}
+JS_V = {"site": "20261223a", "counter": "20261031a"}
 BOOKS_V = {"data": "20261103a", "catalog": "20261103a"}
 
 
